@@ -35,6 +35,51 @@ function showRandomShahnameh(){
 $('#next-shahnameh')?.addEventListener('click',showRandomShahnameh);
 showRandomShahnameh();
 
+const donationUrl="https://www.coffeebede.com/amiralisatvati";
+const interpretationReady=fetch("./data/interpretations.json",{cache:"force-cache"}).then(r=>r.ok?r.json():[]).then(d=>Array.isArray(d)?d:[]).catch(()=>[]);
+async function interpretationText(poem){
+  const entries=await interpretationReady;
+  const id=poem?.id||(poem?.apiId?"hafez-"+poem.apiId:"");
+  const entry=entries.find(x=>x.poemId===id)||(poem?.sourceUrl?entries.find(x=>x.sourceUrl===poem.sourceUrl):null);
+  return entry?.interpretation||"این غزل را می‌توان دعوتی به مکث، نگاه دوباره به موقعیت و پیدا کردن معنایی شخصی از میان تصویرهای شاعر دانست. این برداشت ادبی است، نه پیش‌بینی آینده.";
+}
+async function fillInterpretation(target,poem){
+  if(!target)return;
+  const title=document.createElement("strong"),copy=document.createElement("p");
+  title.textContent="برداشت ادبی نقطه‌مکث";
+  copy.textContent=await interpretationText(poem);
+  target.replaceChildren(title,copy);
+  target.hidden=false;
+}
+function addDonation(target){
+  if(!target)return;
+  target.hidden=false;
+}
+let audioContext=null;
+function playPomegranateSound(){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    audioContext=audioContext||new Ctx();
+    const ctx=audioContext;
+    if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+    const now=ctx.currentTime;
+    const tone=(from,to,delay,duration,volume,type)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=type;osc.frequency.setValueAtTime(from,now+delay);
+      osc.frequency.exponentialRampToValueAtTime(to,now+delay+duration);
+      gain.gain.setValueAtTime(.0001,now+delay);
+      gain.gain.exponentialRampToValueAtTime(volume,now+delay+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+delay);osc.stop(now+delay+duration+.02);
+    };
+    tone(185,92,0,.24,.075,"triangle");
+    tone(920,560,.035,.42,.045,"sine");
+    tone(1260,820,.17,.48,.025,"sine");
+  }catch(error){console.debug("Yalda sound is unavailable in this browser.",error);}
+}
+
 let fallbacks=[];
 const fruit=$("#pomegranate"),reveal=$("#pomegranate-reveal");
 async function openFruit(){
@@ -44,20 +89,29 @@ async function openFruit(){
   fruit.setAttribute("aria-label",on?"بستن انار":"باز کردن انار");
   reveal.hidden=!on;
   if(!on)return;
+  playPomegranateSound();
   reveal.textContent="دانه‌ها که پیدا شدند، حافظ هم از راه می‌رسد…";
   reveal.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
   try{
     const poem=await getRandomFaal(fallbacks);
     const text=document.createElement("span");
+    text.className="pomegranate-poem-text";
     text.style.whiteSpace="pre-line";
     text.textContent=poem.text;
+    const interpretation=document.createElement("aside");
+    interpretation.className="poem-interpretation";
+    await fillInterpretation(interpretation,poem);
     const source=document.createElement("a");
     source.className="source-link";
     source.href=poem.sourceUrl||"https://ganjoor.net";
     source.target="_blank";
     source.rel="noopener noreferrer";
     source.textContent="حافظ · "+(poem.title||"غزل")+" ↗";
-    reveal.replaceChildren(text,document.createElement("br"),source);
+    const donate=document.createElement("a");
+    donate.className="yalda-donate";
+    donate.href=donationUrl;donate.target="_blank";donate.rel="noopener noreferrer";
+    donate.textContent="حمایت از ادامهٔ نقطه‌مکث ☕";
+    reveal.replaceChildren(text,document.createElement("br"),interpretation,source,donate);
   }catch{reveal.textContent="این بار فال گشوده نشد؛ کمی بعد دوباره امتحان کن.";}
 }
 fruit?.addEventListener("click",openFruit);
@@ -69,11 +123,31 @@ function localFaal(){if(!fallbacks.length)return null;const f=fallbacks[Math.flo
 
 function status(t){$("#group-status").textContent=t;}
 function renderTurn(){$("#group-current-name").textContent=people[turn]||"—";$("#group-turn-count").textContent="نفر "+(turn+1).toLocaleString("fa-IR")+" از "+people.length.toLocaleString("fa-IR");}
-async function drawFaal(){const btn=$("#next-person");btn.disabled=true;renderTurn();$("#group-book").classList.remove("is-open");$("#group-poem-title").textContent="لحظه‌ای برای نیت";$("#group-poem-text").textContent="چند لحظه مکث کن…";status("در حال گشودن فال حافظ");try{await Promise.race([fallbackReady,wait(1500)]);const p=(await Promise.race([getRandomFaal(fallbacks),wait(7000).then(()=>localFaal())]))||await getRandomFaal(fallbacks);results[turn]={name:people[turn],title:p.title,text:p.text,sourceUrl:p.sourceUrl};$("#group-poem-title").textContent="فالِ "+people[turn]+" · "+p.title;$("#group-poem-text").textContent=p.text;$("#group-poem-source").href=p.sourceUrl||"https://ganjoor.net";$("#group-book").classList.add("is-open");status(p.offlineFallback?"اتصال برقرار نشد؛ از غزل پشتیبان استفاده شد.":"فال از گنجور دریافت شد.");}catch{status("فال دریافت نشد؛ اتصال را بررسی کن و دوباره تلاش کن.");}finally{btn.disabled=false;}}
+async function drawFaal(){
+ const btn=$("#next-person");btn.disabled=true;renderTurn();$("#group-book").classList.remove("is-open");
+ $("#group-poem-title").textContent="لحظه‌ای برای نیت";$("#group-poem-text").textContent="چند لحظه مکث کن…";
+ const interpretation=$("#group-poem-interpretation"),donate=$("#group-donate");
+ if(interpretation){interpretation.hidden=true;interpretation.replaceChildren();}
+ if(donate)donate.hidden=true;
+ status("در حال گشودن فال حافظ");
+ try{
+  await Promise.race([fallbackReady,wait(1500)]);
+  const p=(await Promise.race([getRandomFaal(fallbacks),wait(7000).then(()=>localFaal())]))||await getRandomFaal(fallbacks);
+  results[turn]={name:people[turn],title:p.title,text:p.text,sourceUrl:p.sourceUrl};
+  $("#group-poem-title").textContent="فالِ "+people[turn]+" · "+p.title;
+  $("#group-poem-text").textContent=p.text;
+  $("#group-poem-source").href=p.sourceUrl||"https://ganjoor.net";
+  await fillInterpretation(interpretation,p);
+  addDonation(donate);
+  $("#group-book").classList.add("is-open");
+  status(p.offlineFallback?"اتصال برقرار نشد؛ از غزل پشتیبان استفاده شد.":"فال از گنجور دریافت شد.");
+ }catch{status("فال دریافت نشد؛ اتصال را بررسی کن و دوباره تلاش کن.");}
+ finally{btn.disabled=false;}
+}
 $("#start-group")?.addEventListener("click",()=>{const names=[...new Set($("#group-names").value.split(/[،,؛;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,20);if(!names.length){$("#group-names").focus();status("حداقل نام یک نفر را وارد کن.");return;}people=names;turn=0;results=[];$("#group-setup").hidden=true;$("#group-session").hidden=false;drawFaal();});
 $("#next-person")?.addEventListener("click",()=>{if(!people.length)return;turn=(turn+1)%people.length;drawFaal();});
 $("#reset-group")?.addEventListener("click",()=>{people=[];results=[];turn=0;$("#group-session").hidden=true;$("#group-setup").hidden=false;$("#group-names").focus();status("");});
-$("#share-group")?.addEventListener("click",async()=>{const summary=results.filter(Boolean).map(x=>"فالِ "+x.name+"\n"+x.title+"\n"+x.text+"\n"+x.sourceUrl).join("\n\n");if(!summary){status("هنوز فالی برای اشتراک‌گذاری ندارید.");return;}const value="شب‌نشینی یلدای ما در نقطه‌مکث\n\n"+summary+"\n\nhttps://amiralisatvati.github.io/noqte-maks/yalda.html";try{await navigator.clipboard.writeText(value);status("فال‌های این جمع کپی شدند.");}catch{status("کپی خودکار ممکن نشد؛ متن فال‌ها را می‌توانی انتخاب کنی.");}});
+$("#share-group")?.addEventListener("click",async()=>{const summary=results.filter(Boolean).map(x=>"فالِ "+x.name+"\n"+x.title+"\n"+x.text+"\n"+x.sourceUrl).join("\n\n");if(!summary){status("هنوز فالی برای اشتراک‌گذاری ندارید.");return;}const value="شب‌نشینی یلدای ما در نقطه‌مکث\n\n"+summary+"\n\nhttps://amiralisatvati.github.io/noqte-maks/yalda.html";try{await navigator.clipboard.writeText(value);status("فال‌های این جمع کپی شدند.");addDonation($("#group-donate"));}catch{status("کپی خودکار ممکن نشد؛ متن فال‌ها را می‌توانی انتخاب کنی.");}});
 const canvas=$("#yalda-canvas"),ctx=canvas?.getContext("2d"),recipient=$("#recipient-name");
 const CARD_POEMS=[
  {text:"به نام خداوند جان و خرد\nکز این برتر اندیشه برنگذرد",by:"فردوسی · شاهنامه",url:"https://ganjoor.net/ferdousi/shahname/aghaz/sh1"},
@@ -133,7 +207,7 @@ $("#make-greeting")?.addEventListener("click",newCard);
 recipient?.addEventListener("input",drawCard);
 function download(blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="noqte-maks-yalda.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $("#download-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(b=>{if(b)download(b);},"image/png");});
-$("#share-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(async b=>{if(!b)return;const file=new File([b],"noqte-maks-yalda.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){try{await navigator.share({title:"شب یلدا مبارک",text:"یک کارت یلدایی از نقطه‌مکث",files:[file]});}catch(e){if(e.name!=="AbortError")download(b);}}else download(b);},"image/png");});
+$("#share-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(async b=>{if(!b)return;const file=new File([b],"noqte-maks-yalda.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){try{await navigator.share({title:"شب یلدا مبارک",text:"یک کارت یلدایی از نقطه‌مکث",files:[file]});addDonation($("#card-donate"));}catch(e){if(e.name!=="AbortError")download(b);}}else download(b);},"image/png");});
 newCard();
 if(document.fonts?.ready)document.fonts.ready.then(drawCard);
 function particles(){const c=$("#night-particles"),p=c?.getContext("2d");if(!p||reduce)return;let w=0,h=0,frame=0,pointer={x:-1000,y:-1000};addEventListener("pointermove",e=>{pointer={x:e.clientX,y:e.clientY};},{passive:true});const dots=Array.from({length:42},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.5,s:Math.random()*.24+.08,a:Math.random()*7}));function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;p.setTransform(d,0,0,d,0,0);}resize();addEventListener("resize",resize,{passive:true});function draw(){if(!document.hidden){p.clearRect(0,0,w,h);frame++;for(const q of dots){q.y-=q.s;if(q.y< -4){q.y=h+4;q.x=Math.random()*w;}const dx=q.x-pointer.x,dy=q.y-pointer.y,dist=Math.hypot(dx,dy);if(dist>0&&dist<105){q.x+=(dx/dist)*(105-dist)*.018;q.y+=(dy/dist)*(105-dist)*.018;}p.beginPath();p.fillStyle="rgba(242,198,130,"+(.25+(Math.sin(frame*.012+q.a)+1)*.22)+")";p.arc(q.x,q.y,q.r,0,Math.PI*2);p.fill();}}requestAnimationFrame(draw);}requestAnimationFrame(draw);}particles();
