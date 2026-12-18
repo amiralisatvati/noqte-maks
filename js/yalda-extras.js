@@ -134,7 +134,7 @@ const addEmoji=value=>{
  if(customItems.some(x=>x.e===emoji)){note.textContent='این ایموجی از قبل به سفره اضافه شده است.';return;}
  if(customItems.length>=8){note.textContent='حداکثر ۸ ایموجی دلخواه می‌توانی اضافه کنی.';return;}
  const it={e:emoji,n:'نشانهٔ دلخواه '+fa(customItems.length+1),t:'ایموجی انتخابی تو برای سفرهٔ یلدا.'};
- customItems.push(it);renderChip(it);chosen.add(it.n);place();draw();emojiInput.value='';
+ customItems.push(it);chosen.add(it.n);renderChip(it);place();draw();emojiInput.value='';
  note.textContent=it.n+' به سفره اضافه شد.';
 };
 emojiNames.forEach(emoji=>{
