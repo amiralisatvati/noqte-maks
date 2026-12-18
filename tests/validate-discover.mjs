@@ -34,8 +34,10 @@ assert.equal(matchesDiscoveryFilters({
   searchableText: "شعری دربارهٔ آزادی"
 }), false);
 assert.ok(discoverScript.includes("matchesDiscoveryFilters"), "discover UI must use tested search logic");
+assert.ok(appScript.includes("function revealQuoteWords") && appScript.includes("function setupQuoteSwipe"), "home quote must reveal words and support swipe navigation");
 assert.ok(home.includes('<div class="stage">') && home.includes('<svg class="mandala"'), "the home quote must have a decorative mandala stage");
 assert.ok(stylesheet.includes("@keyframes spin") && stylesheet.includes("animation: spin 120s"), "the mandala must rotate slowly");
+assert.ok(stylesheet.includes("@keyframes orbit-point") && stylesheet.includes("offset-path:ellipse"), "the heading accent point must orbit around the title");
 assert.ok(stylesheet.includes("@keyframes pulse") && stylesheet.includes("@keyframes intent"), "the Hafez star must pulse and animate during intention");
 assert.ok(stylesheet.includes("translateY(10px) scale(.98)") && appScript.includes("}, 220);"), "the quote card must fade and move when content changes");
 assert.ok(hafezHome.includes('class="prompt-ornament star" id="star"'), "the Hafez intention star must be present");
