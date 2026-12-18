@@ -45,7 +45,37 @@ $("#reset-group")?.addEventListener("click",()=>{people=[];results=[];turn=0;$("
 $("#share-group")?.addEventListener("click",async()=>{const summary=results.filter(Boolean).map(x=>"فالِ "+x.name+"\n"+x.title+"\n"+x.text+"\n"+x.sourceUrl).join("\n\n");if(!summary){status("هنوز فالی برای اشتراک‌گذاری ندارید.");return;}const value="شب‌نشینی یلدای ما در نقطه‌مکث\n\n"+summary+"\n\nhttps://amiralisatvati.github.io/noqte-maks/yalda.html";try{await navigator.clipboard.writeText(value);status("فال‌های این جمع کپی شدند.");}catch{status("کپی خودکار ممکن نشد؛ متن فال‌ها را می‌توانی انتخاب کنی.");}});
 const canvas=$("#yalda-canvas"),ctx=canvas?.getContext("2d"),recipient=$("#recipient-name"),verse=$("#greeting-verse");
 function wrap(context,text,max){const rows=[];for(const p of String(text).split("\n")){let line="";for(const word of p.split(/\s+/)){const candidate=line?line+" "+word:word;if(line&&context.measureText(candidate).width>max){rows.push(line);line=word;}else line=candidate;}if(line)rows.push(line);}return rows;}
-function drawCard(){if(!ctx)return;const w=canvas.width,h=canvas.height,g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#321c32");g.addColorStop(.52,"#6b293e");g.addColorStop(1,"#1c2b43");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(238,195,126,.75)";ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);ctx.strokeStyle="rgba(238,195,126,.25)";ctx.strokeRect(46,46,w-92,h-92);ctx.textAlign="center";ctx.direction="rtl";ctx.fillStyle="#f3c77f";ctx.font="700 40px Vazirmatn,Tahoma,sans-serif";ctx.fillText("شب یلدا مبارک",w/2,145);ctx.fillStyle="#f7e7d2";ctx.font="400 24px Vazirmatn,Tahoma,sans-serif";ctx.fillText(recipient.value.trim()?"برای "+recipient.value.trim():"برای تو که این شب را روشن می‌کنی",w/2,210);ctx.fillStyle="#e5bd84";ctx.font='500 32px "Noto Naskh Arabic",Vazirmatn,serif';const rows=wrap(ctx,verse.value,390),line=66,start=(h-rows.length*line)/2+35;rows.slice(0,7).forEach((x,i)=>ctx.fillText(x,w/2,start+i*line,420));ctx.fillStyle="#edcf9f";ctx.font="400 19px Vazirmatn,Tahoma,sans-serif";ctx.fillText("نقطه‌مکث · برای لحظه‌هایی که به یک کلمه نیاز داری",w/2,h-92);ctx.font="400 14px Arial,sans-serif";ctx.direction="ltr";ctx.fillText("amiralisatvati.github.io/noqte-maks",w/2,h-56);ctx.fillStyle="#e5b66e";for(let i=0;i<18;i++){const a=Math.PI*2*i/18;ctx.beginPath();ctx.arc(w/2+Math.cos(a)*205,h/2+Math.sin(a)*225,i%3===0?4:2,0,Math.PI*2);ctx.fill();}}
+function drawCard(){
+if(!ctx)return;
+const w=canvas.width,h=canvas.height;
+const palette=window.__yaldaTheme||["#321c32","#6b293e","#1c2b43"];
+const gradient=ctx.createLinearGradient(0,0,w,h);
+gradient.addColorStop(0,palette[0]);gradient.addColorStop(.52,palette[1]);gradient.addColorStop(1,palette[2]);
+ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+ctx.strokeStyle="rgba(238,195,126,.82)";ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
+ctx.strokeStyle="rgba(238,195,126,.3)";ctx.lineWidth=2;ctx.strokeRect(46,46,w-92,h-92);
+ctx.textAlign="center";ctx.direction="rtl";ctx.fillStyle="#f3c77f";
+ctx.font='700 40px "Vazirmatn",Tahoma,sans-serif';ctx.fillText("شب یلدا مبارک",w/2,135);
+ctx.fillStyle="#f7e7d2";ctx.font='400 23px "Vazirmatn",Tahoma,sans-serif';
+ctx.fillText(recipient.value.trim()?"برای "+recipient.value.trim():"برای تو که این شب را روشن می‌کنی",w/2,198);
+const family=window.__yaldaFont||'"Noto Naskh Arabic",serif';
+let size=32,rows=[];
+const content=verse.value||"شب یلدا مبارک";
+const makeRows=()=>{ctx.font="500 "+size+"px "+family;return wrap(ctx,content,430);};
+rows=makeRows();
+while(rows.length>6&&size>20){size-=2;rows=makeRows();}
+const line=Math.min(62,Math.max(44,Math.round(size*1.72)));
+const blockHeight=rows.length*line;
+const start=265+Math.max(0,(250-blockHeight)/2)+line*.55;
+ctx.fillStyle="#f2ca91";ctx.font="500 "+size+"px "+family;
+rows.slice(0,7).forEach((row,i)=>ctx.fillText(row,w/2,start+i*line,438));
+ctx.fillStyle="#edcf9f";ctx.font='400 18px "Vazirmatn",Tahoma,sans-serif';
+ctx.fillText("نقطه‌مکث · برای لحظه‌هایی که به یک کلمه نیاز داری",w/2,h-92);
+ctx.font="400 14px Arial,sans-serif";ctx.direction="ltr";
+ctx.fillText("amiralisatvati.github.io/noqte-maks",w/2,h-56);
+ctx.direction="rtl";ctx.fillStyle="#e5b66e";
+for(let i=0;i<18;i++){const a=Math.PI*2*i/18;ctx.beginPath();ctx.arc(w/2+Math.cos(a)*205,h/2+Math.sin(a)*225,i%3===0?4:2,0,Math.PI*2);ctx.fill();}
+}
 $("#make-greeting")?.addEventListener("click",drawCard);recipient?.addEventListener("input",drawCard);verse?.addEventListener("change",drawCard);
 function download(blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="noqte-maks-yalda.png";a.click();URL.revokeObjectURL(url);}
 $("#download-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(b=>{if(b)download(b);},"image/png");});
