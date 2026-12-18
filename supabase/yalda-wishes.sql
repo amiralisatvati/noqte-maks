@@ -1,6 +1,6 @@
--- Run this once in Supabase SQL Editor.
--- Wishes are accepted immediately, but SELECT is blocked until Yalda begins.
--- Initial reveal: 30 Azar 1405 / 21 Dec 2026 at 17:00 Asia/Tehran.
+-- Run this file in Supabase SQL Editor.
+-- Public visitors may see the number of wishes and display names only.
+-- The wish text is never granted to anon/authenticated clients.
 
 create table if not exists public.yalda_wishes (
   id uuid primary key default gen_random_uuid(),
@@ -13,8 +13,11 @@ create table if not exists public.yalda_wishes (
 );
 
 alter table public.yalda_wishes enable row level security;
-revoke all on table public.yalda_wishes from anon, authenticated;
-grant insert, select on table public.yalda_wishes to anon, authenticated;
+
+-- Remove the earlier table-wide SELECT grant and leave only safe columns readable.
+revoke all on table public.yalda_wishes from public, anon, authenticated;
+grant insert on table public.yalda_wishes to anon, authenticated;
+grant select (id, display_name, created_at) on table public.yalda_wishes to anon, authenticated;
 
 drop policy if exists "Anyone may submit a Yalda wish" on public.yalda_wishes;
 create policy "Anyone may submit a Yalda wish"
@@ -28,11 +31,12 @@ with check (
 );
 
 drop policy if exists "Wishes become public on Yalda" on public.yalda_wishes;
-create policy "Wishes become public on Yalda"
+drop policy if exists "Public may read Yalda wish names" on public.yalda_wishes;
+create policy "Public may read Yalda wish names"
 on public.yalda_wishes
 for select
 to anon, authenticated
-using (now() >= timestamptz '2026-12-21 17:00:00+03:30');
+using (true);
 
--- Do not create UPDATE or DELETE policies for public visitors.
--- For next year's Yalda, update the timestamp in this policy and in js/yalda-wishes.js.
+-- No public UPDATE or DELETE policy is created.
+-- Public clients cannot SELECT the wish column, even after the Yalda date.
