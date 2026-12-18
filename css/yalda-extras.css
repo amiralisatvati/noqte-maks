@@ -1,0 +1,33 @@
+/* css/yalda-extras.css : به صفحه‌ی yalda.html اضافه شود */
+.xp-panel{overflow:hidden}
+.xp-body{display:grid;gap:16px}
+.xp-note{color:#d2c7b9;font-size:13px;margin:0;text-align:center;min-height:22px}
+.xp-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.xp-chip{border:1px solid rgba(226,189,120,.35);background:rgba(18,30,49,.4);color:#f5ecdf;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.xp-chip:hover,.xp-chip[aria-pressed=true]{background:rgba(226,189,120,.2);border-color:#e2bd78;color:#ffe3a9}
+.xp-input{width:100%;max-width:340px;border:1px solid rgba(215,195,169,.28);background:rgba(18,30,49,.55);color:#fff1df;border-radius:10px;padding:10px 14px;font:inherit}
+.xp-table{position:relative;width:min(100%,360px);aspect-ratio:1;margin:auto;border-radius:50%;border:2px dashed rgba(226,189,120,.4);background:radial-gradient(circle,rgba(190,55,72,.22),rgba(18,30,49,.4))}
+.xp-plate{position:absolute;font-size:34px;transform:translate(50%,-50%);animation:xp-pop .4s ease both;background:none;border:0;cursor:pointer}
+@keyframes xp-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+.xp-canvas{display:block;width:100%;max-width:440px;margin:auto;border-radius:14px;border:1px solid rgba(226,189,120,.3)}
+.xp-progress{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;max-width:520px;margin:auto;width:100%}
+.xp-progress i{display:block;height:100%;background:linear-gradient(90deg,#e7bd77,#c45b69);transition:width .8s}
+.xp-big{font-size:clamp(22px,4vw,32px);color:#ffd58c;text-align:center;margin:0}
+.xp-q{font:500 clamp(20px,3.4vw,28px)/2.1 'Noto Naskh Arabic',serif;text-align:center;color:#f4e3c9;margin:0}
+.xp-opts{display:grid;gap:10px;max-width:640px;margin:auto;width:100%}
+.xp-opt{text-align:center;border:1px solid rgba(226,189,120,.3);background:rgba(18,30,49,.4);color:#f5ecdf;border-radius:12px;padding:12px;font:500 18px/1.9 'Noto Naskh Arabic',serif;cursor:pointer}
+.xp-opt:hover:not(:disabled){border-color:#e2bd78}
+.xp-opt.ok{background:rgba(80,160,110,.3);border-color:#79c590}
+.xp-opt.bad{background:rgba(190,55,72,.3);border-color:#d9707c}
+.xp-card{min-height:150px;display:grid;place-items:center;text-align:center;padding:24px;border-radius:16px;background:linear-gradient(135deg,#f3e5cd,#e8d2b2);color:#352a2a;font:500 clamp(18px,3vw,24px)/2.1 'Noto Naskh Arabic',serif;max-width:620px;margin:auto;width:100%}
+.xp-plan{list-style:none;margin:0 auto;padding:0;max-width:560px;width:100%;display:grid;gap:8px}
+.xp-plan label{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid rgba(219,192,153,.2);border-radius:12px;background:rgba(18,30,49,.3);cursor:pointer}
+.xp-plan input:checked+span{text-decoration:line-through;opacity:.55}
+.xp-plan b{color:#e4bd7d;min-width:56px;font-variant-numeric:tabular-nums}
+canvas.xp-sky{width:100%;height:260px;border-radius:14px;background:linear-gradient(#0b1630,#1d2450);cursor:crosshair;border:1px solid rgba(226,189,120,.3)}
+.xp-dialog{width:min(94vw,720px);border:1px solid #c5ad7f;border-radius:14px;background:#17213a;color:#f5ecdf;padding:26px;text-align:center}
+.xp-dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.xp-read{font:500 clamp(24px,5vw,40px)/2.3 'Noto Naskh Arabic',serif;margin:22px 0;min-height:200px;display:grid;place-items:center;color:#ffe3a9;white-space:pre-line}
+.xp-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+.xp-banner{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:96;padding:22px 34px;border-radius:18px;background:rgba(23,33,58,.95);border:1px solid #e2bd78;color:#ffd58c;font-size:clamp(22px,5vw,34px);text-align:center;animation:xp-pop .6s ease both}
+@media(prefers-reduced-motion:reduce){.xp-plate,.xp-banner{animation:none}.xp-progress i{transition:none}}

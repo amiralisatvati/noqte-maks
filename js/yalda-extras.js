@@ -1,0 +1,101 @@
+/* js/yalda-extras.js : در yalda.html بعد از yalda.js بارگذاری شود (نوع module) */
+const $=(s,r=document)=>r.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);}for(const c of kids.flat())if(c!=null)e.append(c&&c.nodeType?c:document.createTextNode(c));return e;};
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+const store={get(k,d){try{const v=localStorage.getItem('noqte-maks:'+k);return v==null?d:JSON.parse(v);}catch{return d;}},set(k,v){try{localStorage.setItem('noqte-maks:'+k,JSON.stringify(v));}catch{}}};
+function persianParts(date=new Date()){const p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);return Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));}
+const main=$('.yalda-main')||document.body;
+const mount=el=>{const f=$('.yalda-footer',main);f?f.before(el):main.append(el);};
+function panel(id,eyebrow,title,desc){const body=h('div',{class:'xp-body'});const s=h('section',{class:'night-panel xp-panel',id,'aria-labelledby':id+'-t'},h('div',{class:'section-heading'},h('p',{class:'eyebrow',text:eyebrow}),h('h2',{id:id+'-t',text:title}),h('p',{text:desc})),body);mount(s);return body;}
+
+/* ۱) سفره‌ی یلدای تعاملی */
+const ITEMS=[
+{e:'🍉',n:'هندوانه',t:'میوه‌ی همیشگی سفره‌ی یلدا و نماد روشنایی و سرزندگی.'},
+{e:'🍒',n:'انار',t:'دانه‌های سرخ انار نماد زندگی و روشنایی است.'},
+{e:'🥜',n:'آجیل',t:'آجیل و تنقلات، همراه شب‌نشینی‌های طولانی.'},
+{e:'🕯️',n:'شمع',t:'یک نور کوچک در بلندترین شب سال.'},
+{e:'📖',n:'دیوان حافظ',t:'فال گرفتن با دیوان حافظ از رسم‌های این شب است.'},
+{e:'🍬',n:'شیرینی',t:'شیرینیِ دور هم بودن.'}];
+function sofre(){const body=panel('xp-sofre','یک سفره، یک شب','سفره‌ی یلدایت را بچین','چیزهایی را که روی سفره‌ات هست انتخاب کن و تصویر آن را برای دوستانت بفرست.');
+const chosen=new Set();const note=h('p',{class:'xp-note',text:'یکی از چیزها را بزن.'});
+const table=h('div',{class:'xp-table','aria-label':'سفره'});const name=h('input',{class:'xp-input',placeholder:'نام (اختیاری)',maxlength:'24','aria-label':'نام برای تصویر سفره'});
+const cv=h('canvas',{class:'xp-canvas',width:'540',height:'540','aria-label':'پیش‌نمایش تصویر سفره'});
+const place=()=>{table.replaceChildren();const list=ITEMS.filter(i=>chosen.has(i.n));list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;const b=h('button',{class:'xp-plate',type:'button','aria-label':it.n,text:it.e});b.style.left=(50+Math.cos(a)*34)+'%';b.style.top=(50+Math.sin(a)*34)+'%';b.addEventListener('click',()=>{note.textContent=it.n+': '+it.t;});table.append(b);});};
+const draw=()=>{const g=cv.getContext('2d'),W=cv.width,H=cv.height,gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#321c32');gr.addColorStop(.5,'#6b293e');gr.addColorStop(1,'#1c2b43');g.fillStyle=gr;g.fillRect(0,0,W,H);g.strokeStyle='rgba(238,195,126,.7)';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);g.textAlign='center';g.direction='rtl';g.fillStyle='#f3c77f';g.font='700 38px Vazirmatn,Tahoma,sans-serif';g.fillText(name.value.trim()?'سفره‌ی یلدای '+name.value.trim():'سفره‌ی یلدا',W/2,92);const list=ITEMS.filter(i=>chosen.has(i.n));g.font='60px serif';list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;g.fillText(it.e,W/2+Math.cos(a)*150,H/2+22+Math.sin(a)*150);});g.fillStyle='#edcf9f';g.font='400 18px Vazirmatn,Tahoma,sans-serif';g.fillText('نقطه‌مکث · شب یلدا مبارک',W/2,H-52);};
+const chips=ITEMS.map(it=>{const c=h('button',{class:'xp-chip',type:'button','aria-pressed':'false',text:it.e+' '+it.n});c.addEventListener('click',()=>{const on=!chosen.has(it.n);on?chosen.add(it.n):chosen.delete(it.n);c.setAttribute('aria-pressed',String(on));place();draw();note.textContent=on?it.n+': '+it.t:'';});return c;});
+const save=h('button',{class:'button button-yalda',type:'button',text:'ذخیره‌ی تصویر سفره',onclick:()=>{draw();cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=h('a',{href:u,download:'sofre-yalda.png'});a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');}});
+name.addEventListener('input',draw);body.append(h('div',{class:'xp-row'},chips),table,note,name,cv,h('div',{class:'xp-row'},save));draw();}
+
+/* ۲) چله‌شمار */
+const DAY_LINES=['امروز یک کار کوچک و خوب بکن.','یک بیت بخوان و کمی مکث کن.','به کسی که دوستش داری پیام بده.','امروز آرام‌تر قدم بزن.','یک چای گرم بنوش و بی‌عجله بنشین.','به آسمان نگاه کن.','چیزی را که دوست داشتی دوباره بخوان.','یک نفس عمیق بکش و ادامه بده.'];
+function chelle(){const body=panel('xp-chelle','چله‌ی بزرگ','چله‌شمار','از اول دی تا دهم بهمن، چهل روز؛ هر روز یک قدم کوچک.');
+const big=h('p',{class:'xp-big'}),bar=h('div',{class:'xp-progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':'40'},h('i')),line=h('p',{class:'xp-note'});body.append(big,bar,line);
+const update=()=>{const p=persianParts();let day=0;if(p.month===10)day=p.day;else if(p.month===11&&p.day<=10)day=30+p.day;
+bar.setAttribute('aria-valuenow',String(day));$('i',bar).style.width=(day/40*100)+'%';
+if(day>0){big.textContent='روز '+fa(day)+' از '+fa(40)+' روز چله‌ی بزرگ';line.textContent=DAY_LINES[(day-1)%DAY_LINES.length];}
+else if(p.month===9&&p.day===30){big.textContent='امشب شب یلداست ✦';line.textContent='فردا چله‌ی بزرگ آغاز می‌شود.';}
+else if(p.month===11&&p.day>10||p.month===12){big.textContent='چله‌ی بزرگ تمام شده است';line.textContent='تا یلدای بعدی، قصه و شعر می‌مانند.';}
+else{big.textContent='چله‌ی بزرگ هنوز شروع نشده';line.textContent='از اول دی آغاز می‌شود.';}};
+update();setInterval(update,60000);}
+
+/* ۳) مسابقه‌ی تکمیل مصرع (بیت‌های دوران عمومی) */
+const VERSES=[
+['الا یا ایّها الساقی ادر کأساً و ناولها','که عشق آسان نمود اوّل ولی افتاد مشکل‌ها','حافظ'],
+['بنی‌آدم اعضای یکدیگرند','که در آفرینش ز یک گوهرند','سعدی'],
+['بشنو این نی چون حکایت می‌کند','از جدایی‌ها شکایت می‌کند','مولانا'],
+['توانا بود هر که دانا بود','ز دانش دل پیر برنا بود','فردوسی'],
+['دوش دیدم که ملایک در میخانه زدند','گل آدم بسرشتند و به پیمانه زدند','حافظ'],
+['یوسف گم‌گشته بازآید به کنعان غم مخور','کلبه‌ی احزان شود روزی گلستان غم مخور','حافظ'],
+['بیا تا گل برافشانیم و می در ساغر اندازیم','فلک را سقف بشکافیم و طرحی نو دراندازیم','حافظ'],
+['به نام خداوند جان و خرد','کزین برتر اندیشه برنگذرد','فردوسی']];
+function quiz(){const body=panel('xp-quiz','بازی خانوادگی','مصرع بعدی چیست؟','مصرع اول را می‌خوانی؛ مصرع دوم را از میان چهار گزینه پیدا کن.');
+let score=0,total=0,cur=null;const q=h('p',{class:'xp-q'}),opts=h('div',{class:'xp-opts'}),info=h('p',{class:'xp-note'}),next=h('button',{class:'button button-yalda',type:'button',text:'سؤال بعدی'});body.append(q,opts,info,h('div',{class:'xp-row'},next));
+const ask=()=>{cur=pick(VERSES);const others=shuffle(VERSES.filter(v=>v!==cur)).slice(0,3).map(v=>v[1]);const all=shuffle([cur[1],...others]);q.textContent=cur[0]+' …';opts.replaceChildren(...all.map(t=>{const b=h('button',{class:'xp-opt',type:'button',text:t});b.addEventListener('click',()=>{total++;const ok=t===cur[1];if(ok)score++;[...opts.children].forEach(x=>{x.disabled=true;if(x.textContent===cur[1])x.classList.add('ok');});if(!ok)b.classList.add('bad');info.textContent=(ok?'درست گفتی! ':'این بار نشد. ')+'از '+cur[2]+' · امتیاز: '+fa(score)+' از '+fa(total);});return b;}));info.textContent='';};
+next.addEventListener('click',ask);ask();}
+
+/* ۴) حافظ‌خوانی نوبتی */
+function reader(){const body=panel('xp-reader','برای بلندخوانی','حالت خواندن','بیت‌ها با حروف درشت، یکی‌یکی؛ برای وقتی که یک نفر می‌خواند و بقیه گوش می‌دهند.');
+const d=h('dialog',{class:'xp-dialog','aria-label':'حالت خواندن'});const v=h('div',{class:'xp-read','aria-live':'polite'}),by=h('p',{class:'xp-note'});let i=0,timer=null;
+const show=()=>{const x=VERSES[i];v.textContent=x[0]+'\n'+x[1];by.textContent=x[2]+' · '+fa(i+1)+' از '+fa(VERSES.length);};
+const go=n=>{i=(i+n+VERSES.length)%VERSES.length;show();};
+const auto=h('button',{class:'button button-outline',type:'button',text:'خواندن خودکار','aria-pressed':'false'});
+auto.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;auto.setAttribute('aria-pressed','false');auto.textContent='خواندن خودکار';}else{timer=setInterval(()=>go(1),9000);auto.setAttribute('aria-pressed','true');auto.textContent='توقف';}});
+d.addEventListener('close',()=>{clearInterval(timer);timer=null;auto.setAttribute('aria-pressed','false');auto.textContent='خواندن خودکار';});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1);});
+d.append(v,by,h('div',{class:'xp-row'},h('button',{class:'button button-outline',type:'button',text:'قبلی',onclick:()=>go(-1)}),auto,h('button',{class:'button button-outline',type:'button',text:'بعدی',onclick:()=>go(1)}),h('button',{class:'button button-yalda',type:'button',text:'بستن',onclick:()=>d.close()})));
+document.body.append(d);body.append(h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'شروع حافظ‌خوانی',onclick:()=>{show();d.showModal();}})));}
+
+/* ۵) کارت‌های «یک خاطره بگو» */
+const PROMPTS=['بهترین یلدای زندگی‌ات کدام بود و چرا؟','اولین خاطره‌ات از شب یلدا چیست؟','اگر امشب یک آرزو می‌توانستی بخواهی، برای که بود؟','کدام بیت یا جمله همیشه در ذهنت می‌ماند؟','یک چیز کوچک که امسال تو را شاد کرد چه بود؟','مهم‌ترین درسی که امسال گرفتی چه بود؟','از میان انار و هندوانه و آجیل، کدام را اول برمی‌داری؟','کسی که امشب دلت می‌خواست اینجا بود، کیست؟','یک خاطره‌ی کوتاه از بچگی‌ات تعریف کن.','اگر شب یلدا یک رنگ داشت، چه رنگی بود؟','سال بعد دوست داری امشب کجا باشی؟','چه کسی را امشب باید یادآوری کنی که دوستش داری؟','یک غذای خانوادگی که بوی یلدا می‌دهد چیست؟','کدام لحظه‌ی امسال را دوباره زندگی می‌کردی؟','یک نفر را در جمع نام ببر و بگو چه چیزش را دوست داری.','کوچک‌ترین کاری که می‌تواند فردا را بهتر کند چیست؟'];
+function memories(){const body=panel('xp-mem','دور هم','یک خاطره بگو','هر بار یک پرسش؛ نوبتی جواب بدهید.');let deck=shuffle(PROMPTS),i=0;const card=h('div',{class:'xp-card','aria-live':'polite'});const nx=()=>{if(i>=deck.length){deck=shuffle(PROMPTS);i=0;}card.textContent=deck[i++];};
+body.append(card,h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'پرسش بعدی',onclick:nx})));nx();}
+
+/* ۶) برنامه‌ی شب (با ذخیره در مرورگر) */
+const PLAN=[['۱۸:۰۰','چیدن سفره و روشن کردن شمع'],['۱۹:۳۰','دور هم نشستن و خوردن انار و هندوانه'],['۲۱:۰۰','فال حافظ'],['۲۲:۰۰','شاهنامه‌خوانی یا قصه'],['۲۳:۰۰','مسابقه و خاطره‌گویی'],['۰۰:۰۰','جشن نیمه‌شب'],['بعد از نیمه‌شب','چای و گپ تا سپیده']];
+function plan(){const body=panel('xp-plan','یک برنامه‌ی ساده','برنامه‌ی شب','هر کدام را که انجام دادی تیک بزن؛ در همین مرورگر ذخیره می‌شود.');const done=new Set(store.get('plan',[]));
+const ul=h('ul',{class:'xp-plan'},PLAN.map((p,idx)=>{const cb=h('input',{type:'checkbox'});cb.checked=done.has(idx);cb.addEventListener('change',()=>{cb.checked?done.add(idx):done.delete(idx);store.set('plan',[...done]);});return h('li',{},h('label',{},cb,h('span',{},h('b',{text:p[0]}),' '+p[1])));}));
+body.append(ul,h('div',{class:'xp-row'},h('button',{class:'button button-outline',type:'button',text:'پاک کردن تیک‌ها',onclick:()=>{done.clear();store.set('plan',[]);ul.querySelectorAll('input').forEach(c=>c.checked=false);}})));}
+
+/* ۷) جشن نیمه‌شب */
+function confetti(){if(reduce)return;const c=h('canvas',{class:'xp-confetti','aria-hidden':'true'});document.body.append(c);const g=c.getContext('2d');const W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#e7bd77','#c45b69','#f3e5cd','#8bdde9'];const ps=Array.from({length:140},()=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:Math.random()*2-1,vy:Math.random()*2.5+1.5,s:Math.random()*7+4,r:Math.random()*6,k:pick(cols)}));const t0=performance.now();
+const loop=t=>{g.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=.08;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.k;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore();}if(t-t0<4500)requestAnimationFrame(loop);else c.remove();};requestAnimationFrame(loop);}
+function celebrate(){const b=h('div',{class:'xp-banner',role:'status',text:'نیمه‌شب شد؛ یلدا مبارک ✦'});document.body.append(b);confetti();setTimeout(()=>b.remove(),6000);}
+function midnight(){const body=panel('xp-mid','نیمه‌شب','جشن نیمه‌شب','ساعت ۰۰:۰۰ شبِ یلدا، یک پیام و کمی کاغذرنگی برایت می‌آید. پیش‌نمایش را همین‌جا ببین.');body.append(h('div',{class:'xp-row'},h('button',{class:'button button-outline',type:'button',text:'پیش‌نمایش جشن',onclick:celebrate})));
+setInterval(()=>{const n=new Date(),p=persianParts(n);const key=p.year+'-'+p.month+'-'+p.day;if(p.month===10&&p.day===1&&n.getHours()===0&&n.getMinutes()<5&&store.get('mid')!==key){store.set('mid',key);celebrate();}},20000);}
+
+/* ۸) آسمان آرزوها */
+function sky(){const body=panel('xp-sky','یک آرزو','آسمان آرزوها','روی آسمان بزن؛ برای هر آرزو یک ستاره روشن می‌شود.');
+const cv=h('canvas',{class:'xp-sky',height:'260','aria-label':'آسمان شب؛ برای افزودن ستاره کلیک کن'}),count=h('p',{class:'xp-note',text:'هنوز ستاره‌ای روشن نکرده‌ای.'});body.append(cv,count);
+const g=cv.getContext('2d');let W=600;const H=260;const stars=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*6,w:false}));let wishes=0,shoot=null,vis=true,t=0;
+const size=()=>{W=cv.width=cv.clientWidth||600;cv.height=H;};size();addEventListener('resize',size);
+const draw=()=>{g.clearRect(0,0,W,H);for(const s of stars){const a=s.w?1:.35+Math.sin(t*.03+s.p)*.3;g.beginPath();g.fillStyle=s.w?'rgba(255,213,140,'+a+')':'rgba(255,240,210,'+a+')';g.arc(s.x*W,s.y*H,s.r,0,6.283);g.fill();if(s.w){g.strokeStyle='rgba(255,213,140,.4)';g.beginPath();g.arc(s.x*W,s.y*H,s.r+4+Math.sin(t*.05)*1.5,0,6.283);g.stroke();}}
+if(shoot){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.moveTo(shoot.x,shoot.y);g.lineTo(shoot.x-40,shoot.y-14);g.stroke();shoot.x+=9;shoot.y+=3;if(shoot.x>W+50)shoot=null;}else if(!reduce&&Math.random()<.004)shoot={x:Math.random()*W*.5,y:Math.random()*H*.4};};
+const loop=()=>{if(!vis)return;t++;draw();if(!reduce)requestAnimationFrame(loop);};
+new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)loop();}).observe(cv);
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();stars.push({x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height,r:3.2,p:0,w:true});wishes++;count.textContent=fa(wishes)+' آرزو در آسمان روشن شد ✦';if(reduce)draw();});
+loop();}
+
+[sofre,chelle,quiz,reader,memories,plan,midnight,sky].forEach(f=>{try{f();}catch(e){console.warn('yalda-extras:',f.name,e);}});
