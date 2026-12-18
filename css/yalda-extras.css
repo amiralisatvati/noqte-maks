@@ -170,3 +170,12 @@ canvas.xp-sky{
  .xp-plate-name{font-size:8px}
  .xp-emoji-presets{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* Table labels use Nastaliq display; interaction remains readable in B Nazanin. */
+.xp-table-core strong{font-family:"IranNastaliq","B Nazanin","Noto Naskh Arabic",serif!important;font-size:clamp(18px,2.4vw,27px);line-height:1.7}
+.xp-table-core span,.xp-plate-name,.xp-chip-label{font-family:"B Nazanin","BNazanin","Noto Naskh Arabic","Vazirmatn",Tahoma,serif}
+.xp-plate-name{font-size:12px;line-height:1.4}
+.xp-plate{touch-action:none}
+.xp-emoji-tray .xp-emoji-preset{transition:transform .18s,border-color .18s,background .18s}
+.xp-emoji-tray .xp-emoji-preset:active{transform:scale(.91)}
+@media(max-width:680px){.xp-plate-name{font-size:10px}}
