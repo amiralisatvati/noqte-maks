@@ -17,7 +17,7 @@ for (const item of content) {
   const route = "p/" + id + "/";
   const pageUrl = new URL(route, base).href;
   const title = item.author + " | نقطه‌مکث";
-  const description = String(item.text).replace(/\\s+/g, " ").slice(0, 155);
+  const description = String(item.text).replace(/\s+/g, " ").slice(0, 155);
   const attribution = item.sourceUrl
     ? '<a href="' + escapeHtml(item.sourceUrl) + '" rel="noopener noreferrer">مشاهدهٔ منبع</a>'
     : "متن تألیفی نقطه‌مکث";
@@ -54,7 +54,7 @@ for (const item of content) {
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-urls.map((url) => '  <url><loc>' + escapeHtml(url) + '</loc></url>').join("\\n") +
+urls.map((url) => '  <url><loc>' + escapeHtml(url) + '</loc></url>').join("\n") +
 '\n</urlset>\n';
 await writeFile(path.join(root, "sitemap.xml"), sitemap, "utf8");
 console.log("Generated " + content.length + " static content pages.");
