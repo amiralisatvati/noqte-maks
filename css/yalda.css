@@ -123,14 +123,8 @@
   .book-cover::after,.book-cover span,.book-stage.is-open .group-poem{animation:none!important}
 }
 
-/* Compact Yalda quick actions */
-.yalda-quickbar{
- position:sticky;top:78px;z-index:24;display:flex;justify-content:center;gap:8px;
- width:min(100% - 32px,620px);margin:8px auto 0;padding:7px;
- border:1px solid rgba(226,189,120,.32);border-radius:999px;
- background:rgba(15,24,44,.88);backdrop-filter:blur(16px);
- box-shadow:0 10px 24px rgba(0,0,0,.18);overflow-x:auto;scrollbar-width:none
-}
+/* The separate quickbar is replaced by the integrated night-gathering menu. */
+.yalda-quickbar{display:none!important}
 .yalda-quickbar::-webkit-scrollbar{display:none}
 .yalda-quick{
  display:flex;align-items:center;justify-content:center;gap:8px;flex:1 0 auto;min-width:110px;
@@ -195,3 +189,40 @@
 .yalda-page .classic-verse,.yalda-page .group-poem blockquote,.yalda-page .story-card blockquote,.yalda-page .xp-q,.yalda-page .xp-read{font-family:"Noto Naskh Arabic","Aref Ruqaa",serif}
 
 @media(max-width:760px){.yalda-quickbar{top:64px}}
+
+/* One compact menu groups all Yalda night-gathering activities. */
+.yalda-gathering-menu{position:relative;display:inline-block;z-index:35}
+.yalda-gathering-menu>summary{display:inline-flex;align-items:center;gap:9px;list-style:none;cursor:pointer}
+.yalda-gathering-menu>summary::-webkit-details-marker{display:none}
+.gathering-caret{font-size:15px;opacity:.7;transition:transform .2s}
+.yalda-gathering-menu[open] .gathering-caret{transform:rotate(180deg)}
+.yalda-gathering-panel{
+ position:absolute;top:calc(100% + 12px);inset-inline-end:0;z-index:55;
+ width:min(520px,calc(100vw - 28px));padding:16px;
+ border:1px solid rgba(226,189,120,.35);border-radius:18px;
+ background:linear-gradient(145deg,rgba(24,28,49,.98),rgba(48,31,54,.98));
+ box-shadow:0 22px 55px rgba(0,0,0,.35);backdrop-filter:blur(20px);
+}
+.gathering-menu-title{margin:0 0 12px;color:#f6d79e;font-size:13px;font-weight:700}
+.gathering-menu-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.gathering-menu-actions button,.gathering-menu-links a{
+ min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+ padding:9px 7px;border:1px solid rgba(226,189,120,.17);border-radius:11px;
+ background:rgba(255,255,255,.035);color:#f3e3ce;font:500 11px/1.7 "Vazirmatn",Tahoma,sans-serif;
+ text-align:center;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;
+}
+.gathering-menu-actions button:hover,.gathering-menu-links a:hover{background:rgba(226,189,120,.13);border-color:rgba(226,189,120,.52);transform:translateY(-1px)}
+.gathering-menu-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gathering-sound-toggle{
+ display:block;width:100%;margin-top:12px;padding:9px;border:1px solid rgba(226,189,120,.24);
+ border-radius:10px;background:rgba(226,189,120,.07);color:#f6d79e;
+ font:500 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer
+}
+@media(max-width:560px){
+ .yalda-hero-actions{gap:8px}
+ .yalda-gathering-menu{width:100%;max-width:290px}
+ .yalda-gathering-menu>summary{width:100%;justify-content:center}
+ .yalda-gathering-panel{inset-inline-end:50%;transform:translateX(50%);width:calc(100vw - 28px)}
+ .gathering-menu-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gathering-menu-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
