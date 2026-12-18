@@ -57,6 +57,7 @@ function addDonation(target){
 }
 let audioContext=null;
 function playPomegranateSound(){
+  if(window.__yaldaSoundEnabled===false)return;
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
