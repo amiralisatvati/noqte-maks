@@ -25,6 +25,7 @@ for (const item of content) {
 '<html lang="fa" dir="rtl">\n<head>\n' +
 '<meta charset="utf-8">\n' +
 '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+'<link rel="stylesheet" href="../../css/style.css">\n' +
 '<meta name="robots" content="index,follow">\n' +
 '<title>' + escapeHtml(title) + '</title>\n' +
 '<meta name="description" content="' + escapeHtml(description) + '">\n' +
