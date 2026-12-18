@@ -11,18 +11,47 @@ const main=$('.yalda-main')||document.body;
 const mount=el=>{const f=$('.yalda-footer',main);f?f.before(el):main.append(el);};
 function panel(id,eyebrow,title,desc){const body=h('div',{class:'xp-body'});const s=h('section',{class:'night-panel xp-panel',id,'aria-labelledby':id+'-t'},h('div',{class:'section-heading'},h('p',{class:'eyebrow',text:eyebrow}),h('h2',{id:id+'-t',text:title}),h('p',{text:desc})),body);mount(s);return body;}
 
+const SHAHNAMEH_LINES=[
+['به نام خداوند جان و خرد','کز این برتر اندیشه برنگذرد'],
+['خداوند نام و خداوند جای','خداوند روزی‌ده رهنمای'],
+['خداوند کیوان و گردان سپهر','فروزندهٔ ماه و ناهید و مهر'],
+['ز نام و نشان و گمان برتر است','نگارندهٔ برشده پیکر است'],
+['به بینندگان آفریننده را','نبینی مرنجان دو بیننده را'],
+['نیابد بدو نیز اندیشه راه','که او برتر از نام و از جایگاه'],
+['سخن هر چه زین گوهران بگذرد','نیابد بدو راه جان و خرد'],
+['خرد گر سخن برگزیند همی','همان را گزیند که بیند همی']
+];
+function shahnameh(){
+ const verse=$('.classic-verse'),button=$('#new-shahnameh-lines');
+ if(!verse)return;
+ const render=()=>{
+  const lines=shuffle(SHAHNAMEH_LINES).slice(0,3);
+  verse.textContent=lines.map(pair=>pair.join('\n')).join('\n\n');
+ };
+ button?.addEventListener('click',render);
+ render();
+}
+
 /* ۱) سفره‌ی یلدای تعاملی */
 const ITEMS=[
-{e:'🍉',icon:'watermelon',n:'هندوانه',t:'میوه‌ی همیشگی سفره‌ی یلدا و نماد روشنایی و سرزندگی.'},
-{e:'🍒',n:'انار',t:'دانه‌های سرخ انار نماد زندگی و روشنایی است.'},
-{e:'🥜',n:'آجیل',t:'آجیل و تنقلات، همراه شب‌نشینی‌های طولانی.'},
-{e:'🕯️',icon:'candle',n:'شمع',t:'یک نور کوچک در بلندترین شب سال.'},
-{e:'📖',n:'دیوان حافظ',t:'فال گرفتن با دیوان حافظ از رسم‌های این شب است.'},
-{e:'🍬',n:'شیرینی',t:'شیرینیِ دور هم بودن.'}];
+{icon:'watermelon',n:'هندوانه',t:'قاچ هندوانه؛ یکی از نشانه‌های آشنای شب یلدا.'},
+{icon:'pomegranate',n:'انار',t:'انار سرخ و دانه‌هایش؛ نماد برکت و فراوانی.'},
+{e:'🥜',n:'آجیل شب یلدا',t:'آجیل و مغزها برای دورهم‌نشینی طولانی.'},
+{icon:'candle',n:'شمع',t:'نور شمع برای روشن نگه‌داشتن شب بلند.'},
+{icon:'book',n:'دیوان حافظ',t:'برای فال گرفتن و شعرخوانی کنار خانواده.'},
+{e:'🍬',n:'شیرینی و نقل',t:'شیرینی و نقل برای کامِ شیرین شب یلدا.'},
+{e:'🍊',n:'خرمالو',t:'میوهٔ پاییزیِ خوش‌رنگ و شیرین.'},
+{e:'🍎',n:'سیب',t:'میوه‌ای برای کامل‌تر شدن سفره.'},
+{e:'🍇',n:'کشمش و میوهٔ خشک',t:'خشکبار و میوه‌های خشک در کنار آجیل.'},
+{e:'🍵',n:'چای و دمنوش',t:'یک استکان نوشیدنی گرم برای شب‌نشینی.'},
+{e:'🌻',n:'تخمه',t:'تخمه و تنقلات برای گپ‌وگفت طولانی.'}
+];
 function itemArt(it){
 const wrap=h('span',{class:'xp-chip-art','aria-hidden':'true'});
 if(it.icon==='watermelon')wrap.innerHTML='<svg viewBox="0 0 100 76"><path d="M8 53 Q50 -13 92 53 Q50 75 8 53Z" fill="#397b58"/><path d="M14 52 Q50 -3 86 52 Q50 68 14 52Z" fill="#b9cc70"/><path d="M20 50 Q50 7 80 50 Q50 61 20 50Z" fill="#e85163"/><g fill="#4a1828"><ellipse cx="38" cy="36" rx="2.5" ry="5"/><ellipse cx="51" cy="27" rx="2.5" ry="5"/><ellipse cx="64" cy="36" rx="2.5" ry="5"/></g></svg>';
+else if(it.icon==='pomegranate')wrap.innerHTML='<svg viewBox="0 0 100 90"><path d="M37 23 L31 10 L45 18 L50 4 L56 18 L70 10 L64 25 Q84 37 81 59 Q78 82 50 85 Q22 82 19 59 Q16 37 37 23Z" fill="#b8203c" stroke="#ef8794" stroke-width="2"/><path d="M37 24 Q50 31 64 24" fill="none" stroke="#f6b1a6" stroke-width="3"/><g fill="#ffd7a3"><path d="M35 42 Q42 34 46 43 Q42 51 35 42Z"/><path d="M52 39 Q60 33 64 42 Q60 50 52 39Z"/><path d="M29 56 Q36 49 41 58 Q36 66 29 56Z"/><path d="M46 57 Q52 49 58 58 Q52 67 46 57Z"/><path d="M63 56 Q69 49 73 58 Q68 66 63 56Z"/></g></svg>';
 else if(it.icon==='candle')wrap.innerHTML='<svg viewBox="0 0 60 82"><path d="M30 3 C43 20 40 29 30 33 C18 30 19 18 30 3Z" fill="#f3a64f"/><path d="M30 13 Q38 25 30 29 Q24 26 30 13Z" fill="#ffe5a0"/><path d="M30 31V39" stroke="#573448" stroke-width="2.5"/><rect x="18" y="38" width="24" height="37" rx="5" fill="#e9c98e" stroke="#fff0c8" stroke-width="1.5"/><path d="M18 45Q30 50 42 45" fill="none" stroke="#c69a62" stroke-width="2"/></svg>';
+else if(it.icon==='book')wrap.innerHTML='<svg viewBox="0 0 100 76"><path d="M8 16 Q30 8 49 22 V65 Q29 52 8 59Z" fill="#a83c4b" stroke="#efcc91" stroke-width="3"/><path d="M92 16 Q70 8 51 22 V65 Q71 52 92 59Z" fill="#7c3143" stroke="#efcc91" stroke-width="3"/><path d="M50 22 V66" stroke="#f5dcad" stroke-width="3"/><path d="M17 25 Q31 22 42 31 M17 35 Q31 32 42 41 M58 31 Q72 22 84 25 M58 41 Q72 32 84 35" fill="none" stroke="#f5dcad" stroke-width="2"/></svg>';
 else wrap.textContent=it.e;
 return wrap;
 }
@@ -38,6 +67,12 @@ g.beginPath();g.moveTo(-34,13);g.quadraticCurveTo(0,-43,34,13);g.quadraticCurveT
 g.beginPath();g.moveTo(-28,12);g.quadraticCurveTo(0,-34,28,12);g.quadraticCurveTo(0,25,-28,12);g.closePath();g.fillStyle='#b9cc70';g.fill();
 g.beginPath();g.moveTo(-23,10);g.quadraticCurveTo(0,-27,23,10);g.quadraticCurveTo(0,20,-23,10);g.closePath();g.fillStyle='#e85163';g.fill();
 g.fillStyle='#4a1828';[[-10,-2],[0,-12],[10,-2],[-5,8],[7,8]].forEach(([sx,sy])=>{g.beginPath();g.ellipse(sx,sy,2.2,4.2,-.2,0,Math.PI*2);g.fill();});
+}else if(it.icon==='pomegranate'){
+g.beginPath();g.moveTo(-26,-20);g.lineTo(-34,-37);g.lineTo(-12,-27);g.lineTo(0,-43);g.lineTo(12,-27);g.lineTo(34,-37);g.lineTo(26,-18);g.quadraticCurveTo(43,-4,36,23);g.quadraticCurveTo(0,49,-36,23);g.quadraticCurveTo(-43,-4,-26,-20);g.closePath();g.fillStyle='#b8203c';g.fill();g.strokeStyle='#ef8794';g.lineWidth=2;g.stroke();
+g.fillStyle='#ffd7a3';[[-16,-3],[-3,-13],[12,-7],[-18,14],[1,8],[20,14]].forEach(([sx,sy])=>{g.beginPath();g.arc(sx,sy,4,0,Math.PI*2);g.fill();});
+}else if(it.icon==='book'){
+g.fillStyle='#a83c4b';g.strokeStyle='#efcc91';g.lineWidth=3;g.beginPath();g.moveTo(-38,-26);g.quadraticCurveTo(-15,-34,0,-18);g.lineTo(0,34);g.quadraticCurveTo(-17,18,-38,26);g.closePath();g.fill();g.stroke();
+g.fillStyle='#7c3143';g.beginPath();g.moveTo(38,-26);g.quadraticCurveTo(15,-34,0,-18);g.lineTo(0,34);g.quadraticCurveTo(17,18,38,26);g.closePath();g.fill();g.stroke();
 }else if(it.icon==='candle'){
 g.shadowColor='rgba(255,190,100,.32)';g.shadowBlur=15;g.beginPath();g.ellipse(0,28,19,5,0,0,Math.PI*2);g.fillStyle='#b88752';g.fill();g.shadowBlur=0;
 g.beginPath();g.moveTo(-12,-8);g.lineTo(-12,25);g.quadraticCurveTo(-12,31,0,31);g.quadraticCurveTo(12,31,12,25);g.lineTo(12,-8);g.closePath();g.fillStyle='#e9c98e';g.fill();
@@ -81,19 +116,57 @@ let score=0,total=0,cur=null;const q=h('p',{class:'xp-q'}),opts=h('div',{class:'
 const ask=()=>{cur=pick(VERSES);const others=shuffle(VERSES.filter(v=>v!==cur)).slice(0,3).map(v=>v[1]);const all=shuffle([cur[1],...others]);q.textContent=cur[0]+' …';opts.replaceChildren(...all.map(t=>{const b=h('button',{class:'xp-opt',type:'button',text:t});b.addEventListener('click',()=>{total++;const ok=t===cur[1];if(ok)score++;[...opts.children].forEach(x=>{x.disabled=true;if(x.textContent===cur[1])x.classList.add('ok');});if(!ok)b.classList.add('bad');info.textContent=(ok?'درست گفتی! ':'این بار نشد. ')+'از '+cur[2]+' · امتیاز: '+fa(score)+' از '+fa(total);});return b;}));info.textContent='';};
 next.addEventListener('click',ask);ask();}
 
-/* ۴) حافظ‌خوانی نوبتی */
-function reader(){const body=panel('xp-reader','برای بلندخوانی','حالت خواندن','بیت‌ها با حروف درشت، یکی‌یکی؛ برای وقتی که یک نفر می‌خواند و بقیه گوش می‌دهند.');
-const d=h('dialog',{class:'xp-dialog','aria-label':'حالت خواندن'});const v=h('div',{class:'xp-read','aria-live':'polite'}),by=h('p',{class:'xp-note'});let i=0,timer=null;
-const show=()=>{const x=VERSES[i];v.textContent=x[0]+'\n'+x[1];by.textContent=x[2]+' · '+fa(i+1)+' از '+fa(VERSES.length);};
-const go=n=>{i=(i+n+VERSES.length)%VERSES.length;show();};
-const auto=h('button',{class:'button button-outline',type:'button',text:'خواندن خودکار','aria-pressed':'false'});
-auto.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;auto.setAttribute('aria-pressed','false');auto.textContent='خواندن خودکار';}else{timer=setInterval(()=>go(1),9000);auto.setAttribute('aria-pressed','true');auto.textContent='توقف';}});
-d.addEventListener('close',()=>{clearInterval(timer);timer=null;auto.setAttribute('aria-pressed','false');auto.textContent='خواندن خودکار';});
-d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1);});
-d.append(v,by,h('div',{class:'xp-row'},h('button',{class:'button button-outline',type:'button',text:'قبلی',onclick:()=>go(-1)}),auto,h('button',{class:'button button-outline',type:'button',text:'بعدی',onclick:()=>go(1)}),h('button',{class:'button button-yalda',type:'button',text:'بستن',onclick:()=>d.close()})));
-document.body.append(d);body.append(h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'شروع حافظ‌خوانی',onclick:()=>{show();d.showModal();}})));}
-
-/* ۵) کارت‌های «یک خاطره بگو» */
+/* ۴) حالت خواندن: یک غزل کامل در هر نوبت */
+function reader(){
+const body=panel('xp-reader','برای آرام خواندن','حالت خواندن','هر بار یک غزل کامل؛ متن یکپارچه و خوانا، بدون جابه‌جایی مصرع‌ها.');
+const d=h('dialog',{class:'xp-dialog xp-reading-dialog','aria-label':'حالت خواندن'});
+const heading=h('h3',{class:'xp-reading-title',text:'یک غزل برای این شب'});
+const v=h('div',{class:'xp-read','aria-live':'polite'});
+const by=h('p',{class:'xp-note'});
+const source=h('a',{class:'source-link',target:'_blank',rel:'noopener noreferrer',text:'متن غزل در گنجور ↗'});
+let poems=null,index=-1,fontSize=28;
+const applySize=()=>{v.style.fontSize=fontSize+'px';};
+const show=()=>{
+ if(!poems?.length)return;
+ let next=index;
+ if(poems.length>1)while(next===index)next=Math.floor(Math.random()*poems.length);
+ else next=0;
+ index=next;
+ const poem=poems[index];
+ heading.textContent=poem.title||'غزل حافظ';
+ v.textContent=poem.text;
+ by.textContent=(poem.author||'حافظ')+' · '+(poem.source||poem.title||'غزل');
+ source.href=poem.sourceUrl||'https://ganjoor.net';
+ applySize();
+ v.scrollTop=0;
+};
+const load=async()=>{
+ if(!poems){
+  v.textContent='در حال آماده‌کردن غزل…';
+  try{
+   const response=await fetch('./data/hafez-fallbacks.json',{cache:'force-cache'});
+   if(!response.ok)throw new Error('poem data unavailable');
+   const data=await response.json();
+   poems=Array.isArray(data)?data.filter(p=>p&&typeof p.text==='string'&&p.text.trim().split('\n').filter(Boolean).length>=6):[];
+   if(!poems.length)throw new Error('no complete poems');
+  }catch{
+   v.textContent='متن کامل شعر بارگذاری نشد؛ اتصال را بررسی کن و دوباره وارد حالت خواندن شو.';
+   by.textContent='';
+   source.hidden=true;
+   return;
+  }
+ }
+ source.hidden=false;
+ show();
+};
+const smaller=h('button',{class:'button button-outline',type:'button',text:'A−',onclick:()=>{fontSize=Math.max(20,fontSize-2);applySize();}});
+const larger=h('button',{class:'button button-outline',type:'button',text:'A+',onclick:()=>{fontSize=Math.min(40,fontSize+2);applySize();}});
+const fresh=h('button',{class:'button button-yalda',type:'button',text:'غزل دیگر',onclick:show});
+const close=h('button',{class:'button button-outline',type:'button',text:'بستن',onclick:()=>d.close()});
+d.append(heading,v,by,source,h('div',{class:'xp-row'},smaller,larger,fresh,close));
+document.body.append(d);
+body.append(h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'خواندن یک غزل کامل',onclick:async()=>{if(!d.open)d.showModal();await load();}})));
+}/* ۵) کارت‌های «یک خاطره بگو» */
 const PROMPTS=['بهترین یلدای زندگی‌ات کدام بود و چرا؟','اولین خاطره‌ات از شب یلدا چیست؟','اگر امشب یک آرزو می‌توانستی بخواهی، برای که بود؟','کدام بیت یا جمله همیشه در ذهنت می‌ماند؟','یک چیز کوچک که امسال تو را شاد کرد چه بود؟','مهم‌ترین درسی که امسال گرفتی چه بود؟','از میان انار و هندوانه و آجیل، کدام را اول برمی‌داری؟','کسی که امشب دلت می‌خواست اینجا بود، کیست؟','یک خاطره‌ی کوتاه از بچگی‌ات تعریف کن.','اگر شب یلدا یک رنگ داشت، چه رنگی بود؟','سال بعد دوست داری امشب کجا باشی؟','چه کسی را امشب باید یادآوری کنی که دوستش داری؟','یک غذای خانوادگی که بوی یلدا می‌دهد چیست؟','کدام لحظه‌ی امسال را دوباره زندگی می‌کردی؟','یک نفر را در جمع نام ببر و بگو چه چیزش را دوست داری.','کوچک‌ترین کاری که می‌تواند فردا را بهتر کند چیست؟'];
 function memories(){const body=panel('xp-mem','دور هم','یک خاطره بگو','هر بار یک پرسش؛ نوبتی جواب بدهید.');let deck=shuffle(PROMPTS),i=0;const card=h('div',{class:'xp-card','aria-live':'polite'});const nx=()=>{if(i>=deck.length){deck=shuffle(PROMPTS);i=0;}card.textContent=deck[i++];};
 body.append(card,h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'پرسش بعدی',onclick:nx})));nx();}
@@ -123,4 +196,4 @@ new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!wa
 cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();stars.push({x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height,r:3.2,p:0,w:true});wishes++;count.textContent=fa(wishes)+' آرزو در آسمان روشن شد ✦';if(reduce)draw();});
 loop();}
 
-[sofre,chelle,quiz,reader,memories,plan,midnight,sky].forEach(f=>{try{f();}catch(e){console.warn('yalda-extras:',f.name,e);}});
+[shahnameh,sofre,chelle,quiz,reader,memories,plan,midnight,sky].forEach(f=>{try{f();}catch(e){console.warn('yalda-extras:',f.name,e);}});
