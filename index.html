@@ -61,6 +61,25 @@
         <p class="hero-description">به نقطه‌مکث خوش آمدی. اینجا می‌توانی میان شعرها، جمله‌ها و کلمات کمی مکث کنی.</p>
       </div>
 
+      <div class="stage">
+        <svg class="mandala" viewBox="0 0 200 200" fill="none" stroke="#8bdde9" stroke-width=".42" aria-hidden="true">
+          <defs><ellipse id="mandala-petal" cx="100" cy="42" rx="9" ry="38"/></defs>
+          <use href="#mandala-petal"/>
+          <use href="#mandala-petal" transform="rotate(30 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(60 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(90 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(120 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(150 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(180 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(210 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(240 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(270 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(300 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(330 100 100)"/>
+          <circle cx="100" cy="100" r="62"/>
+          <circle cx="100" cy="100" r="80"/>
+          <circle cx="100" cy="100" r="96" stroke="#b7a5ff"/>
+        </svg>
       <article class="quote-card" aria-labelledby="content-text">
         <div class="card-topline">
           <span class="card-index">یک مکث، یک کلمه</span>
@@ -78,6 +97,7 @@
           <span class="brand-signature">نقطه‌مکث <b>·</b></span>
         </div>
       </article>
+      </div>
 
       <div class="today-strip" aria-label="متن امروز">
         <div><span class="mini-label">پیشنهاد امروز</span><p id="today-date">یک مکث برای امروز</p></div>
@@ -118,7 +138,7 @@
         <h2 id="hafez-title">فال حافظ بگیر</h2>
         <p class="hafez-intro">نیتی کن، لحظه‌ای آرام بگیر و بگذار حافظ با تو سخن بگوید.</p>
         <div class="hafez-prompt" id="hafez-prompt">
-          <span class="prompt-ornament" aria-hidden="true">✳</span>
+          <span class="prompt-ornament star" id="star" aria-hidden="true">✳</span>
           <p>نیت کن و برای گشودن فال کلیک کن.</p>
           <button class="button button-gold" id="get-faal" type="button">گرفتن فال <span aria-hidden="true">↗</span></button>
           <span class="small-muted light-muted">غزل تصادفی از API گنجور</span>
