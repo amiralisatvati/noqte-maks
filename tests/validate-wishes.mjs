@@ -31,3 +31,5 @@ assert.ok(!/create policy.*for (update|delete)/is.test(sql),"public visitors mus
 assert.ok(sw.includes("noqte-maks-v16")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
 assert.ok(!/2026-12-21/.test(js+sql),"wish wall must not retain the old timed reveal");
 console.log("✓ Shared Yalda wish wall shows exact totals and names only; the database denies public reads of wish text.");
+
+assert.ok(css.includes("wish-marker-glow")&&css.includes(".wish-card-star"),"wish cards must have bright, visible star markers");
