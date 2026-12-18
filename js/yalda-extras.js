@@ -359,6 +359,7 @@ cv.addEventListener('click',e=>{
  const rect=cv.getBoundingClientRect();
  const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
  stars.push({x,y,r:4.2,p:Math.random()*6,a:1,warm:true,custom:true});
+ playYaldaSound('star');
  wishes++;count.textContent=fa(wishes)+' ستاره در این بازدید روشن کردی ✦';
  if(!raf)draw();
 });
