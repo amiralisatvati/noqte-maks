@@ -1,0 +1,15 @@
+.seed-burst{position:fixed;z-index:60;pointer-events:none;width:0;height:0}
+.seed-burst i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff9aa8,#b3122e 70%);box-shadow:0 0 12px rgba(255,80,110,.7);animation:seedfly var(--t) cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes seedfly{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),calc(var(--y) + 120px)) scale(.4);opacity:0}}
+.pomegranate-button.is-open{filter:drop-shadow(0 0 28px rgba(220,50,80,.55));transition:filter .6s}
+body.reading-on{overflow:hidden}
+body.reading-on #group-book{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:4.5rem 1.25rem 6rem;background:radial-gradient(ellipse at 50% 30%,#2b1b3a,#0b1220 75%);overflow:auto}
+body.reading-on .book-cover{display:none}
+body.reading-on #group-poem{max-width:44rem;width:100%;text-align:center}
+body.reading-on #group-poem blockquote{font-size:var(--read-size,1.6rem);line-height:2.3;white-space:pre-line}
+body.reading-on #group-poem-title{font-size:1.1rem;opacity:.8}
+.reading-bar{position:fixed;inset:auto 0 0 0;z-index:51;display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:.8rem calc(.8rem + env(safe-area-inset-right,0px)) calc(.8rem + env(safe-area-inset-bottom,0px));background:rgba(11,18,32,.92);backdrop-filter:blur(8px)}
+.reading-bar[hidden]{display:none}
+.reading-bar button{font:inherit;color:#f7e7d2;background:rgba(238,195,126,.14);border:1px solid rgba(238,195,126,.45);border-radius:999px;padding:.55rem 1.1rem;min-height:44px;cursor:pointer}
+.reading-bar button:focus-visible{outline:2px solid #f3c77f;outline-offset:2px}
+#greeting-theme{width:100%}
