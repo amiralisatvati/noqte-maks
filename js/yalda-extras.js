@@ -37,12 +37,26 @@ function playYaldaSound(kind='tap'){
    g.gain.exponentialRampToValueAtTime(.0001,start+duration);
    o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.02);
   });
+  if(kind==='pomegranate'){
+   const length=Math.floor(ctx.sampleRate*.17),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+   for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length)*.32;
+   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(2200,now);
+   filter.frequency.exponentialRampToValueAtTime(420,now+.17);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+.17);
+   noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(now);noise.stop(now+.18);
+  }
  }catch(error){console.debug('Yalda audio is unavailable.',error);}
 }
 window.playYaldaUiSound=playYaldaSound;
 document.addEventListener('click',event=>{
  const control=event.target.closest('button,a,summary,input[type="checkbox"]');
  if(!control||control.disabled||control.dataset.silent!==undefined)return;
+ if(control.matches('button,a,summary')&&!reduce&&!control.classList.contains('yalda-ribbon-item')){
+  control.classList.remove('yalda-tap');void control.offsetWidth;control.classList.add('yalda-tap');
+  window.setTimeout(()=>control.classList.remove('yalda-tap'),520);
+ }
  if(performance.now()-lastSoundAt<90)return;
  playYaldaSound('tap');
 });window.playYaldaUiSound=playYaldaSound;
