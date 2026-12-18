@@ -1,4 +1,4 @@
-const CACHE = "noqte-maks-v10";
+const CACHE = "noqte-maks-v11";
 const CORE = [
   "./", "./index.html", "./discover.html", "./yalda.html", "./resources.html", "./css/style.css", "./css/yalda.css", "./css/yalda-extras.css",
   "./js/app.js", "./js/site-mood.js", "./js/yalda.js", "./js/yalda-extras.js", "./js/discover.js", "./js/discover-utils.js", "./js/data.js", "./js/hafez.js", "./js/share.js",

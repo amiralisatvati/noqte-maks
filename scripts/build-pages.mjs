@@ -41,7 +41,7 @@ await writeFile(path.join(root, "discover.html"), discoverHtml, "utf8");
 
 const pagesRoot = path.join(root, "p");
 await rm(pagesRoot, { recursive: true, force: true });
-const urls = [base, new URL("discover.html", base).href, new URL("yalda.html", base).href];
+const urls = [base, new URL("discover.html", base).href, new URL("yalda.html", base).href, new URL("resources.html", base).href];
 
 for (const item of allItems) {
   const id = encodeURIComponent(item.id);

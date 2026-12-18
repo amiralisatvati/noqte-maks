@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),read=f=>readFile(path.join(root,f),"utf8");
-const [html,css,js,mood,index,sw,sitemap,extraCss,extraJs]=await Promise.all([read("yalda.html"),read("css/yalda.css"),read("js/yalda.js"),read("js/site-mood.js"),read("index.html"),read("sw.js"),read("sitemap.xml"),read("css/yalda-extras.css"),read("js/yalda-extras.js")]);
+const [html,css,js,mood,index,sw,sitemap,extraCss,extraJs,resources]=await Promise.all([read("yalda.html"),read("css/yalda.css"),read("js/yalda.js"),read("js/site-mood.js"),read("index.html"),read("sw.js"),read("sitemap.xml"),read("css/yalda-extras.css"),read("js/yalda-extras.js"),read("resources.html")]);
 for(const id of ["yalda-countdown","hourly-message","open-pomegranate","group-faal","shahnameh","night-stories","yalda-card","candle-toggle","greeting-verse","share-greeting"])assert.ok(html.includes('id="'+id+'"'),"missing Yalda feature: "+id);
 for(const source of ["ganjoor.net/ferdousi/shahname/aghaz/sh1","ganjoor.net/saadi/golestan/gbab1/sh3","ganjoor.net/moulavi/masnavi/daftar1/sh2"])assert.ok(html.includes(source),"missing literary source: "+source);
 for(const feature of ["getRandomFaal","particles()","drawCard","candle-mode","is-open","getRandomFaal(fallbacks)"])assert.ok(js.includes(feature),"missing behavior: "+feature);
@@ -22,4 +22,11 @@ assert.ok(extraJs.includes("function sofre()")&&extraJs.includes("function chell
 assert.ok(extraCss.includes(".xp-panel")&&extraCss.includes(".xp-sky")&&extraCss.includes("prefers-reduced-motion"),"Yalda extras styles and reduced-motion support must be included");
 assert.ok(sw.includes("./js/yalda-extras.js")&&sw.includes("./css/yalda-extras.css"),"offline cache must include Yalda extras assets");
 
-console.log("✓ Yalda countdown, themes, group Faal, extras, pomegranate, candlelight, particles, literature and share card are wired.");
+
+assert.ok(html.includes('id="yalda-proverbs"'),"Yalda must include the Persian proverb collection");
+for(const proverb of ["شب دراز است و قلندر بیدار.","شاهنامه آخرش خوشه.","یک انار و صد بیمار.","هیچ چراغی تا به صبح نمی‌سوزه."])assert.ok(html.includes(proverb),"missing sourced proverb: "+proverb);
+assert.ok(html.includes("fa.wikiquote.org/wiki/ضرب‌المثل‌های_فارسی")&&html.includes("creativecommons.org/licenses/by-sa/4.0/deed.fa"),"proverb collection must credit Wikiquote and CC BY-SA 4.0");
+assert.ok(resources.includes("ganjoor.net/faq")&&resources.includes("ganjoor-data")&&resources.includes("MasalBench")&&resources.includes("GPL-2.0")&&resources.includes("CC BY-SA 4.0"),"resources page must document the selected sources and rights status");
+assert.ok(sitemap.includes("https://amiralisatvati.github.io/noqte-maks/resources.html"),"resources page must be listed in sitemap");
+
+console.log("✓ Yalda countdown, themes, group Faal, extras, proverb attributions, resource guide, pomegranate, candlelight, particles, literature and share card are wired.");
