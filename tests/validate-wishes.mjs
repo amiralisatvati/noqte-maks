@@ -17,7 +17,7 @@ assert.ok(js.includes("wish-prompts")&&js.includes("کاش هیچ‌کس در ا
 assert.ok(js.includes("loadingWall")&&js.includes("setInterval(loadWall, 30000)"),"wish wall must prevent overlapping reads and retry after temporary failures");
 assert.ok(js.includes("method: 'POST'")&&js.includes("/rest/v1/yalda_wishes"),"wishes must be submitted to Supabase");
 assert.ok(js.includes("loadWall")&&js.includes("setInterval(loadWall, 30000)"),"public wish wall must refresh periodically");
-assert.ok(js.includes("person.textContent = row.display_name")&&!js.includes("wish-card-text"),"wish wall must render only display names");
+assert.ok(js.includes("person.textContent = String(row.display_name")&&!js.includes("row.wish")&&!js.includes("wish-card-text"),"wish wall must render sanitized display names only, never wish text");
 assert.ok(!js.includes("Authorization: `Bearer ${key}`"),"publishable API key must be passed only in apikey header");
 assert.ok(js.includes("key.startsWith('sb_publishable_')"),"only a publishable key is accepted");
 assert.match(config,/supabaseUrl:\s*"https:\/\/[a-z0-9-]+\.supabase\.co"/,"public config must contain the configured Supabase project URL");
