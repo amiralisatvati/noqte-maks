@@ -224,6 +224,13 @@
   });
 
   updateForm();
+  if (!configured) {
+    summary.textContent = 'اتصال پایگاه دادهٔ مشترک تنظیم نشده است؛ فهرست نام‌ها پس از اتصال نمایش داده می‌شود.';
+    const empty = document.createElement('li');
+    empty.className = 'wish-empty';
+    empty.textContent = 'هنوز به آسمان آرزوها متصل نشده‌ایم.';
+    wall.append(empty);
+  }
   if (configured) {
     loadWall();
     poll = window.setInterval(loadWall, 30000);
