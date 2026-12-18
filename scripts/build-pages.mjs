@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = "https://amiralisatvati.github.io/noqte-maks/";
 const content = JSON.parse(await readFile(path.join(root, "data/content.json"), "utf8"));
+const fallbacks = JSON.parse(await readFile(path.join(root, "data/hafez-fallbacks.json"), "utf8"));
+const allItems = [...content, ...fallbacks];
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[char]);
@@ -12,11 +14,12 @@ const pagesRoot = path.join(root, "p");
 await rm(pagesRoot, { recursive: true, force: true });
 const urls = [base];
 
-for (const item of content) {
+for (const item of allItems) {
   const id = encodeURIComponent(item.id);
   const route = "p/" + id + "/";
   const pageUrl = new URL(route, base).href;
-  const title = item.author + " | نقطه‌مکث";
+  const titleText = String(item.text).replace(/\\s+/g, " ").slice(0, 62);
+  const title = titleText + " — " + item.author + " | نقطه‌مکث";
   const description = String(item.text).replace(/\s+/g, " ").slice(0, 155);
   const attribution = item.sourceUrl
     ? '<a href="' + escapeHtml(item.sourceUrl) + '" rel="noopener noreferrer">مشاهدهٔ منبع</a>'
@@ -58,4 +61,4 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 urls.map((url) => '  <url><loc>' + escapeHtml(url) + '</loc></url>').join("\n") +
 '\n</urlset>\n';
 await writeFile(path.join(root, "sitemap.xml"), sitemap, "utf8");
-console.log("Generated " + content.length + " static content pages.");
+console.log("Generated " + allItems.length + " static content and offline Hafez pages.");
