@@ -4,6 +4,37 @@ const hourly=[{a:0,b:5,t:"نیمه‌شب است؛ آرام‌تر بخوان، 
 function updateHour(){const h=new Date().getHours(),item=hourly.find(x=>h>=x.a&&h<x.b);if($("#hourly-message")&&item)$("#hourly-message").textContent=item.t;}updateHour();setInterval(updateHour,60000);
 $("#candle-toggle")?.addEventListener("click",()=>{const on=!document.body.classList.contains("candle-mode");document.body.classList.toggle("candle-mode",on);$("#candle-toggle").setAttribute("aria-pressed",String(on));$("#candle-toggle").textContent=on?"خاموش کردن شمع":"روشن کردن شمع";});
 window.addEventListener("pointermove",e=>{if(document.body.classList.contains("candle-mode")){document.body.style.setProperty("--light-x",e.clientX+"px");document.body.style.setProperty("--light-y",e.clientY+"px");}},{passive:true});
+const SHAHNAMEH_SECTIONS=[
+ {title:'آغاز کتاب',url:'https://ganjoor.net/ferdousi/shahname/aghaz/sh1',verses:[
+  ['به نام خداوندِ جان و خرد','کز این برتر اندیشه برنگذرد'],
+  ['خداوندِ نام و خداوندِ جای','خداوندِ روزی‌دهِ رهنمای'],
+  ['خداوندِ کیوان و گردان‌سپهر','فروزندهٔ ماه و ناهید و مهر'],
+  ['خرد گر سخن برگزیند همی','همان را گزیند که بیند همی'],
+  ['توانا بود هر که دانا بود','ز دانش دل پیر برنا بود'],
+  ['از این پرده برتر سخنگاه نیست','ز هستی مر اندیشه را راه نیست']
+ ]},
+ {title:'ستایش خرد',url:'https://ganjoor.net/ferdousi/shahname/aghaz/sh2',verses:[
+  ['کنون ای خردمند وصف خرد','بدین جایگه گفتن اندر خورد'],
+  ['کنون تا چه داری بیار از خرد','که گوش نیوشنده زو برخورد'],
+  ['خرد بهتر از هر چه ایزد بداد','ستایش خرد را به از راه داد'],
+  ['خرد رهنمای و خرد دلگشای','خرد دست گیرد به هر دو سرای'],
+  ['خرد چشم جان است چون بنگری','تو بی‌چشم شادان جهان نسپری'],
+  ['سه پاس تو چشم است و گوش و زبان','کز این سه رسد نیک و بد بی‌گمان']
+ ]}
+];
+let lastShahnamehSection='';
+const mix=a=>{const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+function showRandomShahnameh(){
+ const sections=SHAHNAMEH_SECTIONS.filter(s=>s.title!==lastShahnamehSection),pool=sections.length?sections:SHAHNAMEH_SECTIONS,section=pool[Math.floor(Math.random()*pool.length)];
+ lastShahnamehSection=section.title;
+ const lines=mix(section.verses).slice(0,3).map(v=>v[0]+'\n'+v[1]).join('\n\n');
+ const target=$('#shahnameh-lines'),source=$('#shahnameh-source');
+ if(target)target.textContent=lines;
+ if(source){source.href=section.url;source.textContent='فردوسی · شاهنامه · '+section.title+' در گنجور ↗';}
+}
+$('#next-shahnameh')?.addEventListener('click',showRandomShahnameh);
+showRandomShahnameh();
+
 let fallbacks=[];
 const fruit=$("#pomegranate"),reveal=$("#pomegranate-reveal");
 async function openFruit(){
@@ -43,13 +74,68 @@ $("#start-group")?.addEventListener("click",()=>{const names=[...new Set($("#gro
 $("#next-person")?.addEventListener("click",()=>{if(!people.length)return;turn=(turn+1)%people.length;drawFaal();});
 $("#reset-group")?.addEventListener("click",()=>{people=[];results=[];turn=0;$("#group-session").hidden=true;$("#group-setup").hidden=false;$("#group-names").focus();status("");});
 $("#share-group")?.addEventListener("click",async()=>{const summary=results.filter(Boolean).map(x=>"فالِ "+x.name+"\n"+x.title+"\n"+x.text+"\n"+x.sourceUrl).join("\n\n");if(!summary){status("هنوز فالی برای اشتراک‌گذاری ندارید.");return;}const value="شب‌نشینی یلدای ما در نقطه‌مکث\n\n"+summary+"\n\nhttps://amiralisatvati.github.io/noqte-maks/yalda.html";try{await navigator.clipboard.writeText(value);status("فال‌های این جمع کپی شدند.");}catch{status("کپی خودکار ممکن نشد؛ متن فال‌ها را می‌توانی انتخاب کنی.");}});
-const canvas=$("#yalda-canvas"),ctx=canvas?.getContext("2d"),recipient=$("#recipient-name"),verse=$("#greeting-verse");
-function wrap(context,text,max){const rows=[];for(const p of String(text).split("\n")){let line="";for(const word of p.split(/\s+/)){const candidate=line?line+" "+word:word;if(line&&context.measureText(candidate).width>max){rows.push(line);line=word;}else line=candidate;}if(line)rows.push(line);}return rows;}
-function drawCard(){if(!ctx)return;const w=canvas.width,h=canvas.height,g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#321c32");g.addColorStop(.52,"#6b293e");g.addColorStop(1,"#1c2b43");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(238,195,126,.75)";ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);ctx.strokeStyle="rgba(238,195,126,.25)";ctx.strokeRect(46,46,w-92,h-92);ctx.textAlign="center";ctx.direction="rtl";ctx.fillStyle="#f3c77f";ctx.font="700 40px Vazirmatn,Tahoma,sans-serif";ctx.fillText("شب یلدا مبارک",w/2,145);ctx.fillStyle="#f7e7d2";ctx.font="400 24px Vazirmatn,Tahoma,sans-serif";ctx.fillText(recipient.value.trim()?"برای "+recipient.value.trim():"برای تو که این شب را روشن می‌کنی",w/2,210);ctx.fillStyle="#e5bd84";ctx.font='500 32px "Noto Naskh Arabic",Vazirmatn,serif';const rows=wrap(ctx,verse.value,390),line=66,start=(h-rows.length*line)/2+35;rows.slice(0,7).forEach((x,i)=>ctx.fillText(x,w/2,start+i*line,420));ctx.fillStyle="#edcf9f";ctx.font="400 19px Vazirmatn,Tahoma,sans-serif";ctx.fillText("نقطه‌مکث · برای لحظه‌هایی که به یک کلمه نیاز داری",w/2,h-92);ctx.font="400 14px Arial,sans-serif";ctx.direction="ltr";ctx.fillText("amiralisatvati.github.io/noqte-maks",w/2,h-56);ctx.fillStyle="#e5b66e";for(let i=0;i<18;i++){const a=Math.PI*2*i/18;ctx.beginPath();ctx.arc(w/2+Math.cos(a)*205,h/2+Math.sin(a)*225,i%3===0?4:2,0,Math.PI*2);ctx.fill();}}
-$("#make-greeting")?.addEventListener("click",drawCard);recipient?.addEventListener("input",drawCard);verse?.addEventListener("change",drawCard);
-function download(blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="noqte-maks-yalda.png";a.click();URL.revokeObjectURL(url);}
+const canvas=$("#yalda-canvas"),ctx=canvas?.getContext("2d"),recipient=$("#recipient-name");
+const CARD_POEMS=[
+ {text:"به نام خداوند جان و خرد\nکز این برتر اندیشه برنگذرد",by:"فردوسی · شاهنامه",url:"https://ganjoor.net/ferdousi/shahname/aghaz/sh1"},
+ {text:"توانا بود هر که دانا بود\nز دانش دل پیر برنا بود",by:"فردوسی · شاهنامه",url:"https://ganjoor.net/ferdousi/shahname/aghaz/sh1"},
+ {text:"خرد رهنمای و خرد دلگشای\nخرد دست گیرد به هر دو سرای",by:"فردوسی · شاهنامه",url:"https://ganjoor.net/ferdousi/shahname/aghaz/sh2"},
+ {text:"بیا تا گل برافشانیم و می در ساغر اندازیم\nفلک را سقف بشکافیم و طرحی نو دراندازیم",by:"حافظ · غزل ۳۷۴",url:"https://ganjoor.net/hafez/ghazal/sh374"},
+ {text:"اگر غم لشکر انگیزد که خون عاشقان ریزد\nمن و ساقی به هم تازیم و بنیادش براندازیم",by:"حافظ · غزل ۳۷۴",url:"https://ganjoor.net/hafez/ghazal/sh374"},
+ {text:"به جهان خرم از آنم که جهان خرم از اوست\nعاشقم بر همه عالم که همه عالم از اوست",by:"سعدی · غزل ۱۳",url:"https://ganjoor.net/saadi/mavaez/ghazal2/sh13"},
+ {text:"به غنیمت شمر ای دوست دم عیسی صبح\nتا دل مرده مگر زنده کنی کاین دم از اوست",by:"سعدی · غزل ۱۳",url:"https://ganjoor.net/saadi/mavaez/ghazal2/sh13"},
+ {text:"بشنو این نی چون حکایت می‌کند\nاز جدایی‌ها شکایت می‌کند",by:"مولانا · مثنوی معنوی",url:"https://ganjoor.net/moulavi/masnavi/daftar1/sh1"},
+ {text:"شب اگر طولانی‌ست، به روشنایی یک دانه امید می‌بندیم.",by:"نقطه‌مکث",url:""},
+ {text:"بلندترین شب هم می‌گذرد؛ قصه و کلمه می‌مانند.",by:"نقطه‌مکث",url:""}
+];
+const CARD_FONTS=['"Aref Ruqaa"','"Noto Naskh Arabic"','"Vazirmatn"'];
+const CARD_TITLES=['شب یلدا مبارک','بلندترین شب، دل‌های نزدیک','یلدا؛ بهانهٔ کنار هم بودن'];
+const CARD_THEMES=[
+ {top:'#321c32',mid:'#6b293e',bottom:'#1c2b43',gold:'#f3c77f',text:'#f7e7d2',soft:'#edcf9f',border:'rgba(238,195,126,.76)'},
+ {top:'#102b3a',mid:'#24515a',bottom:'#18263d',gold:'#f2d18a',text:'#eef3e8',soft:'#c9dfd0',border:'rgba(205,223,174,.76)'},
+ {top:'#402137',mid:'#85404c',bottom:'#292442',gold:'#f5cf9a',text:'#fff0df',soft:'#f2d7b7',border:'rgba(245,207,154,.8)'}
+];
+const wrap=(context,text,max)=>{
+ const rows=[];for(const part of String(text).split('\n')){let line='';for(const word of part.split(/\s+/)){const candidate=line?line+' '+word:word;if(line&&context.measureText(candidate).width>max){rows.push(line);line=word;}else line=candidate;}if(line)rows.push(line);}
+ return rows;
+};
+let cardState={poem:null,font:CARD_FONTS[0],theme:CARD_THEMES[0],title:CARD_TITLES[0]};
+function drawCard(){
+ if(!ctx||!cardState.poem)return;
+ const w=canvas.width,h=canvas.height,theme=cardState.theme,g=ctx.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,theme.top);g.addColorStop(.53,theme.mid);g.addColorStop(1,theme.bottom);
+ ctx.clearRect(0,0,w,h);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle=theme.border;ctx.lineWidth=3;ctx.strokeRect(28,28,w-56,h-56);
+ ctx.strokeStyle='rgba(238,220,184,.32)';ctx.lineWidth=1.5;ctx.strokeRect(46,46,w-92,h-92);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+ ctx.fillStyle=theme.gold;ctx.font='700 39px "Vazirmatn",Tahoma,sans-serif';ctx.fillText(cardState.title,w/2,133,440);
+ ctx.fillStyle=theme.text;ctx.font='400 23px "Vazirmatn",Tahoma,sans-serif';
+ ctx.fillText(recipient.value.trim()?'برای '+recipient.value.trim():'برای تو که این شب را روشن می‌کنی',w/2,211,440);
+ let fontSize=30;ctx.font='500 '+fontSize+'px '+cardState.font+',serif';
+ let rows=wrap(ctx,cardState.poem.text,430);
+ while(rows.length>4&&fontSize>22){fontSize-=2;ctx.font='500 '+fontSize+'px '+cardState.font+',serif';rows=wrap(ctx,cardState.poem.text,430);}
+ const line=fontSize*1.95,start=343-(rows.length-1)*line/2;
+ ctx.fillStyle=theme.gold;ctx.font='500 '+fontSize+'px '+cardState.font+',serif';
+ rows.forEach((row,i)=>ctx.fillText(row,w/2,start+i*line,438));
+ ctx.fillStyle=theme.soft;ctx.font='400 17px "Vazirmatn",Tahoma,sans-serif';ctx.fillText(cardState.poem.by,w/2,505,430);
+ ctx.fillStyle=theme.soft;ctx.font='400 17px "Vazirmatn",Tahoma,sans-serif';ctx.fillText('نقطه‌مکث · برای لحظه‌هایی که به یک کلمه نیاز داری',w/2,h-88,450);
+ ctx.font='400 14px Arial,sans-serif';ctx.direction='ltr';ctx.fillText('amiralisatvati.github.io/noqte-maks',w/2,h-53,440);
+ ctx.fillStyle=theme.gold;[[65,315,4],[475,315,4],[110,475,2],[430,475,2],[165,555,3],[375,555,3],[270,70,2]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();});
+}
+function newCard(){
+ const poems=CARD_POEMS.filter(p=>p!==cardState.poem),fonts=CARD_FONTS.filter(f=>f!==cardState.font),themes=CARD_THEMES.filter(t=>t!==cardState.theme),titles=CARD_TITLES.filter(t=>t!==cardState.title);
+ cardState.poem=poems[Math.floor(Math.random()*poems.length)]||CARD_POEMS[0];
+ cardState.font=fonts[Math.floor(Math.random()*fonts.length)]||CARD_FONTS[0];
+ cardState.theme=themes[Math.floor(Math.random()*themes.length)]||CARD_THEMES[0];
+ cardState.title=titles[Math.floor(Math.random()*titles.length)]||CARD_TITLES[0];
+ drawCard();
+}
+$("#make-greeting")?.addEventListener("click",newCard);
+recipient?.addEventListener("input",drawCard);
+function download(blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="noqte-maks-yalda.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $("#download-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(b=>{if(b)download(b);},"image/png");});
-$("#share-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(async b=>{if(!b)return;const file=new File([b],"noqte-maks-yalda.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){try{await navigator.share({title:"شب یلدا مبارک",text:"یک کارت یلدایی از نقطه‌مکث",files:[file]});}catch(e){if(e.name!=="AbortError")download(b);}}else download(b);},"image/png");});drawCard();
+$("#share-greeting")?.addEventListener("click",()=>{drawCard();canvas.toBlob(async b=>{if(!b)return;const file=new File([b],"noqte-maks-yalda.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){try{await navigator.share({title:"شب یلدا مبارک",text:"یک کارت یلدایی از نقطه‌مکث",files:[file]});}catch(e){if(e.name!=="AbortError")download(b);}}else download(b);},"image/png");});
+newCard();
+if(document.fonts?.ready)document.fonts.ready.then(drawCard);
 function particles(){const c=$("#night-particles"),p=c?.getContext("2d");if(!p||reduce)return;let w=0,h=0,frame=0,pointer={x:-1000,y:-1000};addEventListener("pointermove",e=>{pointer={x:e.clientX,y:e.clientY};},{passive:true});const dots=Array.from({length:42},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.5,s:Math.random()*.24+.08,a:Math.random()*7}));function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;p.setTransform(d,0,0,d,0,0);}resize();addEventListener("resize",resize,{passive:true});function draw(){if(!document.hidden){p.clearRect(0,0,w,h);frame++;for(const q of dots){q.y-=q.s;if(q.y< -4){q.y=h+4;q.x=Math.random()*w;}const dx=q.x-pointer.x,dy=q.y-pointer.y,dist=Math.hypot(dx,dy);if(dist>0&&dist<105){q.x+=(dx/dist)*(105-dist)*.018;q.y+=(dy/dist)*(105-dist)*.018;}p.beginPath();p.fillStyle="rgba(242,198,130,"+(.25+(Math.sin(frame*.012+q.a)+1)*.22)+")";p.arc(q.x,q.y,q.r,0,Math.PI*2);p.fill();}}requestAnimationFrame(draw);}requestAnimationFrame(draw);}particles();
 
 $("#group-names")?.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("#start-group").click();}});
