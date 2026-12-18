@@ -13,19 +13,44 @@ function panel(id,eyebrow,title,desc){const body=h('div',{class:'xp-body'});cons
 
 /* ۱) سفره‌ی یلدای تعاملی */
 const ITEMS=[
-{e:'🍉',n:'هندوانه',t:'میوه‌ی همیشگی سفره‌ی یلدا و نماد روشنایی و سرزندگی.'},
+{e:'🍉',icon:'watermelon',n:'هندوانه',t:'میوه‌ی همیشگی سفره‌ی یلدا و نماد روشنایی و سرزندگی.'},
 {e:'🍒',n:'انار',t:'دانه‌های سرخ انار نماد زندگی و روشنایی است.'},
 {e:'🥜',n:'آجیل',t:'آجیل و تنقلات، همراه شب‌نشینی‌های طولانی.'},
-{e:'🕯️',n:'شمع',t:'یک نور کوچک در بلندترین شب سال.'},
+{e:'🕯️',icon:'candle',n:'شمع',t:'یک نور کوچک در بلندترین شب سال.'},
 {e:'📖',n:'دیوان حافظ',t:'فال گرفتن با دیوان حافظ از رسم‌های این شب است.'},
 {e:'🍬',n:'شیرینی',t:'شیرینیِ دور هم بودن.'}];
+function itemArt(it){
+const wrap=h('span',{class:'xp-chip-art','aria-hidden':'true'});
+if(it.icon==='watermelon')wrap.innerHTML='<svg viewBox="0 0 100 76"><path d="M8 53 Q50 -13 92 53 Q50 75 8 53Z" fill="#397b58"/><path d="M14 52 Q50 -3 86 52 Q50 68 14 52Z" fill="#b9cc70"/><path d="M20 50 Q50 7 80 50 Q50 61 20 50Z" fill="#e85163"/><g fill="#4a1828"><ellipse cx="38" cy="36" rx="2.5" ry="5"/><ellipse cx="51" cy="27" rx="2.5" ry="5"/><ellipse cx="64" cy="36" rx="2.5" ry="5"/></g></svg>';
+else if(it.icon==='candle')wrap.innerHTML='<svg viewBox="0 0 60 82"><path d="M30 3 C43 20 40 29 30 33 C18 30 19 18 30 3Z" fill="#f3a64f"/><path d="M30 13 Q38 25 30 29 Q24 26 30 13Z" fill="#ffe5a0"/><path d="M30 31V39" stroke="#573448" stroke-width="2.5"/><rect x="18" y="38" width="24" height="37" rx="5" fill="#e9c98e" stroke="#fff0c8" stroke-width="1.5"/><path d="M18 45Q30 50 42 45" fill="none" stroke="#c69a62" stroke-width="2"/></svg>';
+else wrap.textContent=it.e;
+return wrap;
+}
 function sofre(){const body=panel('xp-sofre','یک سفره، یک شب','سفره‌ی یلدایت را بچین','چیزهایی را که روی سفره‌ات هست انتخاب کن و تصویر آن را برای دوستانت بفرست.');
 const chosen=new Set();const note=h('p',{class:'xp-note',text:'یکی از چیزها را بزن.'});
 const table=h('div',{class:'xp-table','aria-label':'سفره'});const name=h('input',{class:'xp-input',placeholder:'نام (اختیاری)',maxlength:'24','aria-label':'نام برای تصویر سفره'});
 const cv=h('canvas',{class:'xp-canvas',width:'540',height:'540','aria-label':'پیش‌نمایش تصویر سفره'});
-const place=()=>{table.replaceChildren();const list=ITEMS.filter(i=>chosen.has(i.n));list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;const b=h('button',{class:'xp-plate',type:'button','aria-label':it.n,text:it.e});b.style.left=(50+Math.cos(a)*34)+'%';b.style.top=(50+Math.sin(a)*34)+'%';b.addEventListener('click',()=>{note.textContent=it.n+': '+it.t;});table.append(b);});};
-const draw=()=>{const g=cv.getContext('2d'),W=cv.width,H=cv.height,gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#321c32');gr.addColorStop(.5,'#6b293e');gr.addColorStop(1,'#1c2b43');g.fillStyle=gr;g.fillRect(0,0,W,H);g.strokeStyle='rgba(238,195,126,.7)';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);g.textAlign='center';g.direction='rtl';g.fillStyle='#f3c77f';g.font='700 38px Vazirmatn,Tahoma,sans-serif';g.fillText(name.value.trim()?'سفره‌ی یلدای '+name.value.trim():'سفره‌ی یلدا',W/2,92);const list=ITEMS.filter(i=>chosen.has(i.n));g.font='60px serif';list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;g.fillText(it.e,W/2+Math.cos(a)*150,H/2+22+Math.sin(a)*150);});g.fillStyle='#edcf9f';g.font='400 18px Vazirmatn,Tahoma,sans-serif';g.fillText('نقطه‌مکث · شب یلدا مبارک',W/2,H-52);};
-const chips=ITEMS.map(it=>{const c=h('button',{class:'xp-chip',type:'button','aria-pressed':'false',text:it.e+' '+it.n});c.addEventListener('click',()=>{const on=!chosen.has(it.n);on?chosen.add(it.n):chosen.delete(it.n);c.setAttribute('aria-pressed',String(on));place();draw();note.textContent=on?it.n+': '+it.t:'';});return c;});
+const place=()=>{table.replaceChildren();const list=ITEMS.filter(i=>chosen.has(i.n));list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;const b=h('button',{class:'xp-plate',type:'button','aria-label':it.n});b.append(itemArt(it));b.style.left=(50+Math.cos(a)*34)+'%';b.style.top=(50+Math.sin(a)*34)+'%';b.addEventListener('click',()=>{note.textContent=it.n+': '+it.t;});table.append(b);});};
+const drawObject=(g,it,x,y)=>{
+g.save();g.translate(x,y);
+if(it.icon==='watermelon'){
+g.beginPath();g.moveTo(-34,13);g.quadraticCurveTo(0,-43,34,13);g.quadraticCurveTo(0,31,-34,13);g.closePath();g.fillStyle='#397b58';g.fill();
+g.beginPath();g.moveTo(-28,12);g.quadraticCurveTo(0,-34,28,12);g.quadraticCurveTo(0,25,-28,12);g.closePath();g.fillStyle='#b9cc70';g.fill();
+g.beginPath();g.moveTo(-23,10);g.quadraticCurveTo(0,-27,23,10);g.quadraticCurveTo(0,20,-23,10);g.closePath();g.fillStyle='#e85163';g.fill();
+g.fillStyle='#4a1828';[[-10,-2],[0,-12],[10,-2],[-5,8],[7,8]].forEach(([sx,sy])=>{g.beginPath();g.ellipse(sx,sy,2.2,4.2,-.2,0,Math.PI*2);g.fill();});
+}else if(it.icon==='candle'){
+g.shadowColor='rgba(255,190,100,.32)';g.shadowBlur=15;g.beginPath();g.ellipse(0,28,19,5,0,0,Math.PI*2);g.fillStyle='#b88752';g.fill();g.shadowBlur=0;
+g.beginPath();g.moveTo(-12,-8);g.lineTo(-12,25);g.quadraticCurveTo(-12,31,0,31);g.quadraticCurveTo(12,31,12,25);g.lineTo(12,-8);g.closePath();g.fillStyle='#e9c98e';g.fill();
+g.beginPath();g.moveTo(-12,-7);g.quadraticCurveTo(0,-1,12,-7);g.strokeStyle='#fff0c8';g.lineWidth=2;g.stroke();
+g.beginPath();g.moveTo(0,-8);g.quadraticCurveTo(-8,-20,0,-38);g.quadraticCurveTo(12,-22,5,-11);g.closePath();g.fillStyle='#f3a64f';g.fill();
+g.beginPath();g.moveTo(1,-13);g.quadraticCurveTo(-3,-22,1,-29);g.quadraticCurveTo(8,-18,1,-13);g.fillStyle='#ffe5a0';g.fill();
+}else{
+g.font='60px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(it.e,0,0);
+}
+g.restore();
+};
+const draw=()=>{const g=cv.getContext('2d'),W=cv.width,H=cv.height,gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#321c32');gr.addColorStop(.5,'#6b293e');gr.addColorStop(1,'#1c2b43');g.fillStyle=gr;g.fillRect(0,0,W,H);g.strokeStyle='rgba(238,195,126,.7)';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);g.textAlign='center';g.direction='rtl';g.fillStyle='#f3c77f';g.font='700 38px Vazirmatn,Tahoma,sans-serif';g.fillText(name.value.trim()?'سفره‌ی یلدای '+name.value.trim():'سفره‌ی یلدا',W/2,92);const list=ITEMS.filter(i=>chosen.has(i.n));list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;drawObject(g,it,W/2+Math.cos(a)*150,H/2+22+Math.sin(a)*150);});g.fillStyle='#edcf9f';g.font='400 18px Vazirmatn,Tahoma,sans-serif';g.fillText('نقطه‌مکث · شب یلدا مبارک',W/2,H-52);};
+const chips=ITEMS.map(it=>{const c=h('button',{class:'xp-chip',type:'button','aria-pressed':'false','aria-label':it.n});c.append(itemArt(it),h('span',{class:'xp-chip-label',text:it.n}));c.addEventListener('click',()=>{const on=!chosen.has(it.n);on?chosen.add(it.n):chosen.delete(it.n);c.setAttribute('aria-pressed',String(on));place();draw();note.textContent=on?it.n+': '+it.t:'';});return c;});
 const save=h('button',{class:'button button-yalda',type:'button',text:'ذخیره‌ی تصویر سفره',onclick:()=>{draw();cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=h('a',{href:u,download:'sofre-yalda.png'});a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');}});
 name.addEventListener('input',draw);body.append(h('div',{class:'xp-row'},chips),table,note,name,cv,h('div',{class:'xp-row'},save));draw();}
 
