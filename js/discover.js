@@ -124,6 +124,8 @@ function setupMotion() {
 }
 
 function init() {
+  const year = $("#discover-current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
   if (!cards.length) {
     resultsCount.textContent = "هنوز نوشته‌ای در دسترس نیست";
     emptyState.hidden = false;
