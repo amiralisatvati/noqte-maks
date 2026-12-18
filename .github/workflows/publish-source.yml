@@ -1,0 +1,36 @@
+name: Publish project source
+
+on:
+  push:
+    paths:
+      - "noqte-maks-site.tar.gz"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unpack website files
+        run: |
+          tar -xzf noqte-maks-site.tar.gz -C .
+          rm noqte-maks-site.tar.gz
+
+      - name: Commit website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No website changes to commit."
+            exit 0
+          fi
+          git commit -m "Add Noqte Maks website source"
+          git push
