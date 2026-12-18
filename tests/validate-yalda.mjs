@@ -13,6 +13,8 @@ assert.ok(mood.includes("dataset.timeTheme"),"time-based theme must be applied")
 assert.ok(index.includes('href="yalda.html"')&&index.includes("yalda-home-card"),"home must link to Yalda");
 assert.ok(css.includes("prefers-reduced-motion"),"Yalda page must respect reduced motion");
 assert.ok(css.includes("seed-drop"),"pomegranate seeds must animate out when opened");
+assert.ok(css.includes("@keyframes candle-aura")&&css.includes("@keyframes pomegranate-breathe")&&css.includes("@keyframes book-foil"),"candle, pomegranate and Hafez book must have distinct restrained animations");
+assert.ok(css.includes("prefers-reduced-motion")&&css.includes(".book-stage.is-open .group-poem"),"book reveal and decorative motion must respect reduced-motion preferences");
 assert.ok(sw.includes("./yalda.html")&&sw.includes("./js/yalda.js")&&sw.includes("./css/yalda.css"),"offline cache must include Yalda assets");
 assert.ok(sitemap.includes("https://amiralisatvati.github.io/noqte-maks/yalda.html"),"Yalda page must be listed in generated sitemap");
 
