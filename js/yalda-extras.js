@@ -186,7 +186,7 @@ emojiNames.forEach(emoji=>{
 emojiAdd.addEventListener('click',()=>addEmoji());
 emojiInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addEmoji();}});
 const shuffleLayout=()=>{
- positions.clear();store.set('sofre:phase',Math.random()*Math.PI*2-Math.PI);
+ positions.clear();store.set('sofre:positions',{});store.set('sofre:phase',Math.random()*Math.PI*2-Math.PI);
  place();playYaldaSound('star');note.textContent='چیدمان سفره جابه‌جا شد؛ می‌توانی هر نشانه را با دست حرکت بدهی.';
 };
 const clearTable=()=>{
@@ -294,7 +294,8 @@ function reader(){
  d.append(title,by,v,source,h('div',{class:'xp-row'},smaller,larger,close));
  d.addEventListener('click',e=>{if(e.target===d)d.close();});
  document.body.append(d);
- body.append(h('div',{class:'xp-reader-preview',text:'به جهان خرم از آنم که جهان خرم از اوست · سعدی'}),h('div',{class:'xp-row'},h('button',{class:'button button-yalda',type:'button',text:'خواندن غزل کامل',onclick:()=>{apply();d.showModal();}})));
+ const open=h('button',{class:'button button-yalda',type:'button',text:'خواندن غزل کامل',onclick:()=>{apply();d.showModal();}});open.id='xp-reader-open';
+ body.append(h('div',{class:'xp-reader-preview',text:'به جهان خرم از آنم که جهان خرم از اوست · سعدی'}),h('div',{class:'xp-row'},open));
 }
 
 /* ۵) کارت‌های «یک خاطره بگو» */
