@@ -42,6 +42,7 @@
       <nav class="main-nav" aria-label="ناوبری اصلی">
         <a href="#home" class="nav-link is-active" aria-current="location">خانه</a>
         <a href="discover.html" class="nav-link">جست‌وجو</a>
+        <a href="yalda.html" class="nav-link">شب‌نشینی یلدا</a>
         <a href="#hafez" class="nav-link">فال حافظ</a>
         <a href="#favorites" class="nav-link">علاقه‌مندی‌ها</a>
         <a href="#about" class="nav-link">درباره</a>
@@ -99,6 +100,11 @@
       </article>
       </div>
 
+      <aside class="yalda-home-card" aria-label="شمارش معکوس شب یلدا">
+        <div><span class="mini-label">قرارِ بلندترین شب سال</span><strong id="yalda-countdown">در حال محاسبه…</strong><small id="yalda-date-label">شب ۳۰ آذر</small></div>
+        <a href="yalda.html">ورود به شب‌نشینی یلدا ↗</a>
+        <button class="button button-outline" type="button" data-yalda-toggle aria-pressed="false">حالت یلدایی</button>
+      </aside>
       <div class="today-strip" aria-label="متن امروز">
         <div><span class="mini-label">پیشنهاد امروز</span><p id="today-date">یک مکث برای امروز</p></div>
         <button class="text-button" id="today-content" type="button">متن امروز را ببین ↗</button>
@@ -244,7 +250,7 @@
     <a href="discover.html" aria-label="رفتن به صفحهٔ جست‌وجو"><span aria-hidden="true">⌕</span><small>جست‌وجو</small></a>
     <a href="#hafez"><span aria-hidden="true">✳</span><small>فال</small></a>
     <a href="#favorites"><span aria-hidden="true">♡</span><small>علاقه‌ها</small></a>
-    <a href="#about"><span aria-hidden="true">«</span><small>درباره</small></a>
+    <a href="yalda.html"><span aria-hidden="true">✦</span><small>یلدا</small></a>
   </nav>
   <noscript><p class="noscript-note">برای نمایش شعرها، فال و تعامل‌های نقطه‌مکث، JavaScript را در مرورگر فعال کن.</p></noscript>
 
@@ -272,6 +278,7 @@
     <div class="dialog-actions"><button class="button button-primary" id="download-image" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-image" type="button">ارسال تصویر</button></div>
   </dialog>
 
+  <script type="module" src="js/site-mood.js"></script>
   <script type="module">
     import("./js/app.js").catch(() => {
       const area = document.querySelector(".quote-card");
