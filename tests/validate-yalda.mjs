@@ -41,3 +41,12 @@ assert.ok(html.includes('id="shahnameh-lines"')&&html.includes('id="next-shahnam
 assert.ok(js.includes("showRandomShahnameh")&&js.includes("CARD_POEMS")&&js.includes("CARD_FONTS")&&js.includes("newCard()"),"Shahnameh verses and greeting card text/font/theme must be randomized");
 assert.ok(html.includes("شعر، فونت و رنگ‌بندی تازه")&&!html.includes('id="greeting-verse"'),"greeting card must explain random text and style instead of a fixed select");
 console.log("✓ Yalda poetry randomizer, complete reading mode, richer table, animated extras and random card generator are wired.");
+const [interpretations]=await Promise.all([read("data/interpretations.json")]);
+assert.ok(html.includes('class="yalda-quickbar"')&&html.includes('data-yalda-quick="watermelon"')&&html.includes('data-yalda-quick="candle"')&&html.includes('data-yalda-quick="sofre"'),"Yalda page must expose its compact interactive quickbar");
+assert.ok(js.includes("playPomegranateSound")&&js.includes("AudioContext")&&js.includes("data/interpretations.json")&&js.includes("fillInterpretation"),"Pomegranate must play a sound and Hafez results must show a sourced literary interpretation");
+assert.ok(js.includes("coffeebede.com/amiralisatvati")&&js.includes("group-donate")&&js.includes("card-donate"),"support links must appear after a fortune or successful share");
+assert.ok(extraJs.includes("xp-emoji-tray")&&extraJs.includes("Extended_Pictographic")&&extraJs.includes("xp-table-layout"),"Sofreh must allow free emoji additions beside the table");
+assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("stars.forEach"),"star field must render with high-DPI canvas sizing and visible star points");
+assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
+assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
+assert.ok(sw.includes("noqte-maks-v17"),"service-worker cache must refresh after the Yalda visual changes");
