@@ -101,3 +101,20 @@
 }
 @keyframes wish-marker-glow{0%,100%{opacity:.82;scale:.94}50%{opacity:1;scale:1.12}}
 @media(prefers-reduced-motion:reduce){.wish-card-star{animation:none}}
+
+/* A name-first wall with obvious empty, loading and retry states. */
+.wish-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;width:100%;margin:12px 0 0;padding:0;list-style:none}
+.wish-card{min-height:88px;padding:15px 44px 15px 14px;align-content:center;justify-items:start;text-align:right}
+.wish-card-name{display:block;width:100%;color:#fff0d1;font-size:17px;font-weight:700;line-height:1.75;overflow-wrap:anywhere}
+.wish-card-number{color:#d8b77d;font-size:10px}
+.wish-card-star{top:50%;left:13px;transform:translateY(-50%);font-size:27px}
+.wish-empty{grid-column:1/-1;display:grid;gap:7px;place-items:center;padding:24px;border:1px dashed rgba(226,189,120,.3);border-radius:15px;color:#e8d8c0;text-align:center;background:rgba(13,25,48,.25)}
+.wish-empty b{font-size:14px;color:#ffe1ad}
+.wish-empty span{font-size:12px;line-height:1.8}
+.wish-retry{display:block;margin:10px auto;padding:8px 18px;border:1px solid rgba(226,189,120,.45);border-radius:999px;background:rgba(226,189,120,.1);color:#ffe1ad;font:500 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.wish-retry[hidden]{display:none}
+.wish-wall-note{min-height:26px;margin:6px auto 4px}
+
+.wish-wall[aria-busy="true"]{opacity:.62;filter:saturate(.7)}
+.wish-card-name{visibility:visible!important;opacity:1!important}
+.wish-card-star{visibility:visible!important;opacity:1}

@@ -25,7 +25,7 @@ assert.ok(extraCss.includes(".xp-panel")&&extraCss.includes(".xp-sky")&&extraCss
 assert.ok(sw.includes("./js/yalda-extras.js")&&sw.includes("./css/yalda-extras.css"),"offline cache must include Yalda extras assets");
 assert.ok(html.includes('class="yalda-decor yalda-still-life"')&&html.includes("yalda-watermelon-art")&&html.includes("yalda-candle-art"),"hero must use calm illustrated watermelon and candle artwork instead of emoji decorations");
 assert.ok(css.includes(".yalda-still-life")&&css.includes(".yalda-flame")&&css.includes("prefers-reduced-motion"),"Yalda still-life art must be responsive and respect reduced motion");
-assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const drawObject=(g,it,x,y)=>")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'pomegranate'")&&extraJs.includes("icon:'candle'"),"table builder must use vector artwork for watermelon, pomegranate and candle");
+assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const makeSvg")&&extraJs.includes("xp-table-core")&&extraJs.includes("xp-plate-name")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'pomegranate'")&&extraJs.includes("icon:'candle'"),"HTML Sofreh and its SVG export must reuse the same vector items and labels");
 assert.ok(extraJs.includes("function reader()")&&extraJs.includes("غزل کامل")&&extraJs.includes("saadi/mavaez/ghazal2/sh13"),"reader mode must show one complete poem rather than isolated couplets");
 assert.ok(extraJs.includes("خرمالو و مرکبات")&&extraJs.includes("لبو و کدو")&&extraJs.includes("آینه"),"Yalda table must include seasonal foods and traditional objects");
 assert.ok(extraCss.includes(".xp-chip-art svg")&&extraCss.includes(".xp-plate .xp-chip-art")&&extraCss.includes(".xp-reader-poem"),"table controls and complete-poem reading mode must be styled");
@@ -42,7 +42,7 @@ assert.ok(js.includes("showRandomShahnameh")&&js.includes("CARD_POEMS")&&js.incl
 assert.ok(html.includes("شعر، فونت و رنگ‌بندی تازه")&&!html.includes('id="greeting-verse"'),"greeting card must explain random text and style instead of a fixed select");
 console.log("✓ Yalda poetry randomizer, complete reading mode, richer table, animated extras and random card generator are wired.");
 const interpretations=JSON.parse(await read("data/interpretations.json"));
-assert.ok(html.includes('class="yalda-quickbar"')&&html.includes('data-yalda-quick="watermelon"')&&html.includes('data-yalda-quick="candle"')&&html.includes('data-yalda-quick="sofre"'),"Yalda page must expose its compact interactive quickbar");
+assert.ok(html.includes('class="yalda-gathering-menu"')&&html.includes('data-yalda-quick="watermelon"')&&html.includes('data-yalda-quick="candle"')&&html.includes('data-yalda-quick="sofre"')&&!html.includes('class="yalda-quickbar"'),"Yalda shortcuts must be integrated into the night-gathering menu, not a separate bar");
 assert.ok(js.includes("playPomegranateSound")&&js.includes("AudioContext")&&js.includes("data/interpretations.json")&&js.includes("fillInterpretation"),"Pomegranate must play a sound and Hafez results must show a sourced literary interpretation");
 assert.ok(js.includes("coffeebede.com/amiralisatvati")&&js.includes("group-donate")&&js.includes("card-donate"),"support links must appear after a fortune or successful share");
 assert.ok(extraJs.includes("xp-emoji-tray")&&extraJs.includes("Extended_Pictographic")&&extraJs.includes("xp-table-layout"),"Sofreh must allow free emoji additions beside the table");
@@ -50,4 +50,10 @@ assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("star
 assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
 assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
 assert.ok(resources.includes("ich.unesco.org/en/RL/yald-chella-01877")&&resources.includes("iranicaonline.org/articles/cella"),"resources must include official and scholarly Yalda/Čella references");
-assert.ok(sw.includes("noqte-maks-v17"),"service-worker cache must refresh after the Yalda visual changes");
+assert.ok(sw.includes("noqte-maks-v18"),"service-worker cache must refresh after the Yalda visual changes");
+
+assert.ok(extraJs.includes("store.get('sofre:emoji'")&&extraJs.includes("const emojiNames=[")&&extraJs.includes("slice(0,20)"),"Sofreh must remember custom emojis and offer an expanded emoji collection");
+assert.ok(extraJs.includes("pointerdown")&&extraJs.includes("pointermove")&&extraJs.includes("چیدمان تصادفی"),"Sofreh items must be draggable and randomly rearrangeable");
+assert.ok(extraJs.includes("playYaldaSound('star')")&&extraJs.includes("window.playYaldaUiSound")&&extraJs.includes("data-sound-toggle"),"Yalda interactions must include controllable sound effects");
+assert.ok(extraCss.includes(".xp-table-core")&&extraCss.includes(".xp-plate-name")&&extraCss.includes("xp-table-tools"),"HTML circular Sofreh must show item names clearly and provide export controls");
+assert.ok(css.includes(".yalda-gathering-menu")&&css.includes(".gathering-menu-links")&&css.includes(".gathering-menu-actions"),"night menu must combine shortcuts and the night-gathering sections");

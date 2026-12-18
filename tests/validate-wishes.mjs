@@ -17,7 +17,7 @@ assert.ok(js.includes("wish-prompts")&&js.includes("کاش هیچ‌کس در ا
 assert.ok(js.includes("loadingWall")&&js.includes("setInterval(loadWall, 30000)"),"wish wall must prevent overlapping reads and retry after temporary failures");
 assert.ok(js.includes("method: 'POST'")&&js.includes("/rest/v1/yalda_wishes"),"wishes must be submitted to Supabase");
 assert.ok(js.includes("loadWall")&&js.includes("setInterval(loadWall, 30000)"),"public wish wall must refresh periodically");
-assert.ok(js.includes("person.textContent = row.display_name")&&!js.includes("wish-card-text"),"wish wall must render only display names");
+assert.ok(js.includes("person.textContent = String(row.display_name")&&!js.includes("row.wish")&&!js.includes("wish-card-text"),"wish wall must render sanitized display names only, never wish text");
 assert.ok(!js.includes("Authorization: `Bearer ${key}`"),"publishable API key must be passed only in apikey header");
 assert.ok(js.includes("key.startsWith('sb_publishable_')"),"only a publishable key is accepted");
 assert.match(config,/supabaseUrl:\s*"https:\/\/[a-z0-9-]+\.supabase\.co"/,"public config must contain the configured Supabase project URL");
@@ -28,8 +28,13 @@ assert.ok(css.includes(".wish-reveal-box")&&css.includes("@keyframes wish-star-p
 assert.ok(sql.includes("enable row level security")&&sql.includes("for insert")&&sql.includes("for select"),"database must use RLS for insert and select");
 assert.ok(sql.includes("grant select (id, display_name, created_at)")&&sql.includes("revoke all on table public.yalda_wishes from public, anon, authenticated")&&sql.includes("using (true)"),"database must publicly expose only safe name columns and never the wish text");
 assert.ok(!/create policy.*for (update|delete)/is.test(sql),"public visitors must not receive update or delete policies");
-assert.ok(sw.includes("noqte-maks-v17")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
+assert.ok(sw.includes("noqte-maks-v18")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
 assert.ok(!/2026-12-21/.test(js+sql),"wish wall must not retain the old timed reveal");
 console.log("✓ Shared Yalda wish wall shows exact totals and names only; the database denies public reads of wish text.");
 
 assert.ok(css.includes("wish-marker-glow")&&css.includes(".wish-card-star"),"wish cards must have bright, visible star markers");
+
+assert.ok(js.includes("تلاش دوباره برای دریافت نام‌ها")&&js.includes("error.status")&&js.includes("person.textContent"),"wish wall must show names or a clear retryable Supabase error");
+assert.ok(css.includes(".wish-empty")&&css.includes(".wish-retry")&&css.includes(".wish-card-name"),"wish names, empty states and retry controls must be visible");
+
+assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم نشده است")&&js.includes("Content-Range")||js.includes("content-range"),"wish wall must explain setup issues and read totals");

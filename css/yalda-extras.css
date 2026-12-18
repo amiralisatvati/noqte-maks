@@ -116,3 +116,57 @@ canvas.xp-sky{
 @media(prefers-reduced-motion:reduce){
  .xp-emoji-preset{transition:none}
 }
+
+/* The circle shown in the page is the source of the exported Yalda Sofreh. */
+.xp-table{
+ position:relative;display:block;width:min(100%,520px);aspect-ratio:1;margin:0 auto;
+ border:1px solid rgba(241,203,139,.55);border-radius:50%;
+ background:radial-gradient(circle at 50% 43%,rgba(128,71,94,.9) 0%,rgba(67,37,69,.96) 64%,rgba(30,34,61,.98) 100%);
+ box-shadow:inset 0 0 0 10px rgba(245,214,164,.035),inset 0 0 45px rgba(8,15,34,.45),0 18px 34px rgba(0,0,0,.2);
+ overflow:hidden;touch-action:pan-y
+}
+.xp-table::before,.xp-table::after{content:"";position:absolute;inset:13px;border:1px solid rgba(237,199,139,.18);border-radius:50%;pointer-events:none}
+.xp-table::after{inset:25px;border-style:dashed;border-color:rgba(237,199,139,.1)}
+.xp-table-core{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;
+ display:grid;gap:4px;justify-items:center;width:34%;pointer-events:none;text-align:center
+}
+.xp-table-core strong{color:#f4d293;font:700 clamp(15px,2.4vw,24px) "Vazirmatn",Tahoma,sans-serif}
+.xp-table-core span{color:rgba(244,224,193,.63);font-size:clamp(8px,1.3vw,12px)}
+.xp-table[data-empty=true] .xp-table-core{width:62%;padding:20px;border:1px dashed rgba(241,203,139,.3);border-radius:50%}
+.xp-table[data-empty=true] .xp-table-core::after{content:"نشانه‌ها را از فهرست انتخاب کن";color:#e8d8c0;font-size:12px}
+.xp-plate{
+ position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ width:88px;height:88px;padding:5px 3px;border:1px solid rgba(241,203,139,.25);border-radius:19px;
+ color:#f8e6cc;background:linear-gradient(145deg,rgba(20,29,49,.86),rgba(40,34,61,.88));
+ box-shadow:0 6px 16px rgba(0,0,0,.22);font:inherit;cursor:grab;
+ transform:translate(-50%,-50%);touch-action:none;user-select:none;
+ transition:border-color .16s,background .16s,box-shadow .16s
+}
+.xp-plate:active{cursor:grabbing}
+.xp-plate:hover,.xp-plate:focus-visible{z-index:4;border-color:#f0cb8b;background:rgba(69,49,71,.97);box-shadow:0 0 0 3px rgba(240,203,139,.12),0 10px 24px rgba(0,0,0,.26);outline:none}
+.xp-plate .xp-chip-art{display:grid;place-items:center;width:55px;height:52px;flex:0 0 52px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
+.xp-plate .xp-chip-art svg{width:100%;height:100%;overflow:visible}
+.xp-plate .xp-chip-emoji{font-size:36px;line-height:1}
+.xp-plate-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5dfbd;font:500 10px/1.5 "Vazirmatn",Tahoma,sans-serif;text-align:center}
+.xp-table-tools{gap:8px}
+.xp-table-tools .button{font-size:12px;min-height:40px}
+.xp-emoji-presets{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:200px;overflow:auto;padding:2px}
+.xp-emoji-preset{min-height:38px;font-size:22px}
+.xp-emoji-input{font-size:17px}
+@media(max-width:680px){
+ .xp-table-layout{grid-template-columns:1fr;gap:14px}
+ .xp-table{width:min(100%,460px)}
+ .xp-table-core{width:30%}
+ .xp-plate{width:72px;height:76px;border-radius:15px;padding:4px 2px}
+ .xp-plate .xp-chip-art{width:45px;height:43px;flex-basis:43px}
+ .xp-plate .xp-chip-emoji{font-size:29px}
+ .xp-plate-name{font-size:9px}
+ .xp-emoji-tray{width:min(100%,460px);margin:0 auto}
+}
+@media(max-width:380px){
+ .xp-plate{width:64px;height:68px}
+ .xp-plate .xp-chip-art{width:38px;height:37px;flex-basis:37px}
+ .xp-plate-name{font-size:8px}
+ .xp-emoji-presets{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
