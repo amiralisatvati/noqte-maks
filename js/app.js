@@ -16,6 +16,7 @@ const state = {
   current: null,
   currentFaal: null,
   activeFilter: "all",
+  activePoet: "all",
   recentIds: [],
   faalHistory: [],
   toastTimer: null,
@@ -50,6 +51,12 @@ const ui = {
   hafezSource: $("#hafez-source"),
   hafezMode: $("#hafez-mode"),
   hafezStatus: $("#hafez-status"),
+  poetFilter: $("#poet-filter"),
+  focusButton: $("#focus-content"),
+  focusDialog: $("#focus-dialog"),
+  focusText: $("#focus-text"),
+  focusAuthor: $("#focus-author"),
+  retryLoad: null,
   faalHistoryList: $("#faal-history-list"),
   newFaal: $("#new-faal"),
   copyFaal: $("#copy-faal"),
@@ -68,7 +75,12 @@ const ui = {
   profileDialog: $("#profile-dialog"),
   profileForm: $("#profile-form"),
   profileNameInput: $("#profile-name"),
-  profileBadge: $("#profile-badge")
+  profileBadge: $("#profile-badge"),
+  todayButton: $("#today-content"),
+  todayDate: $("#today-date"),
+  exportFavorites: $("#export-favorites"),
+  importFavorites: $("#import-favorites"),
+  importFavoriteFile: $("#favorite-import-file")
 };
 
 function updateProfileBadge() {
@@ -139,7 +151,36 @@ function matchesFilter(item, filter) {
 }
 
 function filteredItems() {
-  return state.items.filter((item) => matchesFilter(item, state.activeFilter));
+  return state.items.filter((item) =>
+    matchesFilter(item, state.activeFilter) &&
+    (state.activePoet === "all" || item.author === state.activePoet)
+  );
+}
+
+function renderStats() {
+  const count = state.items.length;
+  const poets = new Set(state.items.filter((item) => item.verified === true).map((item) => item.author));
+  const itemStat = document.querySelector('[data-stat="items"]');
+  const authorStat = document.querySelector('[data-stat="authors"]');
+  if (itemStat) itemStat.textContent = count.toLocaleString("fa-IR");
+  if (authorStat) authorStat.textContent = poets.size.toLocaleString("fa-IR");
+}
+
+function renderPoetOptions() {
+  const current = state.activePoet;
+  ui.poetFilter.replaceChildren(new Option("همهٔ شاعران", "all"));
+  const poets = [...new Set(state.items.filter((item) => item.verified === true).map((item) => item.author))].sort((a,b) => a.localeCompare(b, "fa"));
+  poets.forEach((poet) => ui.poetFilter.add(new Option(poet, poet)));
+  ui.poetFilter.value = poets.includes(current) ? current : "all";
+}
+
+function showToday() {
+  if (!state.items.length) return;
+  const now = new Date();
+  const dayKey = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate();
+  const item = state.items[Math.abs(dayKey) % state.items.length];
+  ui.todayDate.textContent = now.toLocaleDateString("fa-IR", { dateStyle: "long" });
+  renderCurrent(item, { scroll: true });
 }
 
 function chooseRandom(items, prioritizeLowViews = false) {
@@ -237,6 +278,47 @@ function renderResults(items = filteredItems()) {
   const fragment = document.createDocumentFragment();
   items.forEach((item) => fragment.append(createTile(item)));
   ui.searchResults.append(fragment);
+}
+
+function downloadFavorites() {
+  const favorites = getFavorites();
+  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), favorites }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "noqte-maks-favorites.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  notify(`خروجی ${favorites.length.toLocaleString("fa-IR")} علاقه‌مندی آماده شد.`);
+}
+
+async function importFavorites(file) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const entries = Array.isArray(parsed) ? parsed : parsed?.favorites;
+    if (!Array.isArray(entries)) throw new TypeError("ساختار فایل باید آرایهٔ علاقه‌مندی‌ها باشد.");
+    const allowed = new Map([...state.items, ...state.fallbacks].map((item) => [item.id, item]));
+    let imported = 0;
+    for (const candidate of entries) {
+      if (!candidate || typeof candidate.id !== "string" || !allowed.has(candidate.id)) continue;
+      const result = saveFavorite(allowed.get(candidate.id));
+      if (result.saved) imported += 1;
+    }
+    renderFavorites();
+    notify(`${imported.toLocaleString("fa-IR")} مورد وارد شد؛ موارد نامعتبر نادیده گرفته شدند.`);
+  } catch (error) {
+    notify(error.message || "فایل JSON معتبر نیست.");
+  } finally {
+    ui.importFavoriteFile.value = "";
+  }
+}
+
+function openFocusMode() {
+  if (!state.current) return;
+  ui.focusText.textContent = state.current.text;
+  ui.focusAuthor.textContent = state.current.author ? `— ${state.current.author}` : "";
+  if (typeof ui.focusDialog.showModal === "function") ui.focusDialog.showModal();
 }
 
 function renderFavorites() {
@@ -482,8 +564,22 @@ function bindEvents() {
   });
   ui.searchInput.addEventListener("input", () => {
     const queryResults = searchContent(state.items, ui.searchInput.value);
-    renderResults(queryResults.filter((item) => matchesFilter(item, state.activeFilter)));
+    renderResults(queryResults.filter((item) =>
+      matchesFilter(item, state.activeFilter) &&
+      (state.activePoet === "all" || item.author === state.activePoet)
+    ));
   });
+  ui.poetFilter.addEventListener("change", () => {
+    state.activePoet = ui.poetFilter.value;
+    renderResults(filteredItems());
+  });
+  ui.todayButton.addEventListener("click", showToday);
+  ui.focusButton.addEventListener("click", openFocusMode);
+  $("#focus-close").addEventListener("click", () => ui.focusDialog.close());
+  $("#focus-exit").addEventListener("click", () => ui.focusDialog.close());
+  ui.exportFavorites.addEventListener("click", downloadFavorites);
+  ui.importFavorites.addEventListener("click", () => ui.importFavoriteFile.click());
+  ui.importFavoriteFile.addEventListener("change", () => importFavorites(ui.importFavoriteFile.files?.[0]));
   ui.discoverRandom.addEventListener("click", () => {
     const item = chooseRandom(state.items, true);
     if (item) {
@@ -596,13 +692,22 @@ async function init() {
     const warning = document.createElement("p");
     warning.className = "empty-state";
     warning.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. اتصال یا فایل‌های پروژه را بررسی کن.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "button button-primary";
+    retry.textContent = "تلاش دوباره";
+    retry.addEventListener("click", loadAndRender);
+    warning.append(document.createElement("br"), retry);
     ui.searchResults.append(warning);
     notify(error.message || "خطا در بارگذاری اطلاعات.");
     return;
   }
+  renderStats();
+  renderPoetOptions();
   renderFavorites();
   renderHistory();
   renderResults();
+  showToday();
   const shared = await openSharedItem();
   if (!shared) renderCurrent(chooseRandom(state.items));
 }

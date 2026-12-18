@@ -7,7 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>نقطه‌مکث — برای لحظه‌هایی که به یک کلمه نیاز داری</title>
   <meta name="description" content="نقطه‌مکث، دفتر کوچک دیجیتال برای کشف شعر و جمله‌های فارسی، جست‌وجوی آثار، نگه‌داشتن نوشته‌های محبوب و گرفتن فال حافظ از گنجور.">
-  <meta name="keywords" content="نقطه مکث, شعر فارسی, فال حافظ, شعر تصادفی, جملات ادبی, حافظ, سعدی, مولانا">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="application-name" content="نقطه‌مکث">
   <meta name="author" content="Noqte Maks">
@@ -83,6 +82,10 @@
         </div>
       </article>
 
+      <div class="today-strip" aria-label="متن امروز">
+        <div><span class="mini-label">پیشنهاد امروز</span><p id="today-date">یک مکث برای امروز</p></div>
+        <button class="text-button" id="today-content" type="button">متن امروز را ببین ↗</button>
+      </div>
       <div class="quote-actions" aria-label="عملیات روی محتوای فعلی">
         <button class="button button-primary" id="next-content" type="button">
           <span>یک مکث دیگر</span><span class="button-arrow" aria-hidden="true">↗</span>
@@ -90,8 +93,9 @@
         <button class="button button-outline" id="share-content" type="button"><span class="icon-share" aria-hidden="true">↗</span> اشتراک‌گذاری</button>
         <button class="icon-button" id="favorite-content" type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" title="افزودن به علاقه‌مندی‌ها"><span aria-hidden="true">♡</span></button>
         <button class="icon-button" id="image-content" type="button" aria-label="ساخت کارت تصویری" title="ساخت کارت تصویری"><span aria-hidden="true">▧</span></button>
+        <button class="icon-button" id="focus-content" type="button" aria-label="حالت تمرکز" title="حالت تمرکز"><span aria-hidden="true">⛶</span></button>
       </div>
-      <div class="collection-stats" aria-label="آمار دفتر نقطه‌مکث"><span><strong>۳۵</strong> نوشته و شعر</span><i></i><span><strong>۵</strong> صدای ادبی</span><i></i><span>یک جای کوچک برای مکث</span></div>
+      <div class="collection-stats" aria-label="آمار دفتر نقطه‌مکث"><span><strong data-stat="items">35</strong> نوشته و شعر</span><i></i><span><strong data-stat="authors">6</strong> صدای ادبی</span><i></i><span>یک جای کوچک برای مکث</span></div>
       <div class="filter-wrap">
         <span class="filter-label">حس و حال این لحظه</span>
         <div class="category-filters" id="category-filters" role="group" aria-label="فیلتر محتوای تصادفی">
@@ -136,10 +140,15 @@
           </details>
           <div class="hafez-actions">
             <button class="button button-gold" id="new-faal" type="button">فال تازه</button>
-            <button class="button button-light-outline" id="copy-faal" type="button">کپی متن</button>
-            <button class="button button-light-outline" id="share-faal" type="button">اشتراک‌گذاری</button>
-            <button class="button button-light-outline" id="print-faal" type="button">چاپ</button>
-            <button class="button button-light-outline" id="favorite-faal" type="button" aria-pressed="false">♡ ذخیره فال</button>
+            <details class="hafez-more">
+              <summary>بیشتر</summary>
+              <div class="hafez-more-actions">
+                <button class="button button-light-outline" id="copy-faal" type="button">کپی متن</button>
+                <button class="button button-light-outline" id="share-faal" type="button">اشتراک‌گذاری</button>
+                <button class="button button-light-outline" id="print-faal" type="button">چاپ</button>
+                <button class="button button-light-outline" id="favorite-faal" type="button" aria-pressed="false">♡ ذخیره فال</button>
+              </div>
+            </details>
           </div>
           <div class="faal-history"><span class="mini-label light-muted">فال‌های قبلی این نشست</span><div id="faal-history-list"></div></div>
         </div>
@@ -162,6 +171,9 @@
           <input id="search-input" type="search" placeholder="جست‌وجوی شعر، شاعر یا کلمه…" autocomplete="off">
           <kbd>جست‌وجو</kbd>
         </div>
+        <label class="poet-filter-label" for="poet-filter">شاعر
+          <select id="poet-filter"><option value="all">همهٔ شاعران</option></select>
+        </label>
       </div>
       <div class="discovery-row">
         <div class="discovery-note">
@@ -185,6 +197,11 @@
           <p class="section-description">علاقه‌مندی‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
         </div>
         <span class="counter-pill" id="favorites-count">۰ مورد</span>
+      </div>
+      <div class="favorite-tools">
+        <button class="button button-outline" id="export-favorites" type="button">خروجی JSON</button>
+        <button class="button button-outline" id="import-favorites" type="button">واردکردن JSON</button>
+        <input id="favorite-import-file" type="file" accept=".json,application/json" hidden>
       </div>
       <div class="content-grid" id="favorites-list">
         <p class="empty-state">هنوز چیزی اینجا نگذاشته‌ای. هر متنی را دوست داشتی، با نشان قلب نگهش دار.</p>
@@ -212,11 +229,20 @@
     <a class="brand footer-brand" href="#home"><img src="assets/logo/mark.svg" width="28" height="28" alt=""><span class="brand-word">نقطه‌مکث</span></a>
     <span>ساخته‌شده برای لحظه‌های مکث.</span>
     <a href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع شعرها: گنجور ↗</a>
+    <a href="resources.html">منابع و حقوق</a>
     <a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer">حمایت از نقطه‌مکث ☕</a>
     <span class="footer-year">© <span id="current-year"></span></span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="focus-dialog" id="focus-dialog" aria-labelledby="focus-title">
+    <button class="dialog-close focus-close" id="focus-close" type="button" aria-label="خروج از حالت تمرکز">×</button>
+    <p class="eyebrow">یک مکث بی‌حواس‌پرتی</p>
+    <h2 id="focus-title">برای لحظه‌ای آرام‌تر</h2>
+    <blockquote id="focus-text"></blockquote>
+    <p id="focus-author"></p>
+    <button class="button button-outline" id="focus-exit" type="button">خروج از تمرکز</button>
+  </dialog>
   <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
     <div class="dialog-head"><div><p class="eyebrow">حضور تو در نقطه‌مکث</p><h2 id="profile-title">با چه نامی صدایت کنیم؟</h2></div><button class="dialog-close" id="close-profile-dialog" type="button" aria-label="بستن پنجره">×</button></div>
     <form id="profile-form">
@@ -226,6 +252,13 @@
       <div class="dialog-actions"><button class="button button-primary" type="submit">ذخیرهٔ نام</button><button class="button button-outline" id="profile-clear" type="button">پاک‌کردن نام</button></div>
     </form>
   </dialog>
+  <nav class="mobile-dock" aria-label="ناوبری موبایل">
+    <a href="#home"><span aria-hidden="true">⌂</span><small>خانه</small></a>
+    <a href="#discover"><span aria-hidden="true">⌕</span><small>کشف</small></a>
+    <a href="#hafez"><span aria-hidden="true">✳</span><small>فال</small></a>
+    <a href="#favorites"><span aria-hidden="true">♡</span><small>علاقه‌ها</small></a>
+    <a href="#about"><span aria-hidden="true">«</span><small>درباره</small></a>
+  </nav>
   <noscript><p class="noscript-note">برای نمایش شعرها، فال و تعامل‌های نقطه‌مکث، JavaScript را در مرورگر فعال کن.</p></noscript>
 
   <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
