@@ -22,3 +22,51 @@
 .wish-card-name{color:#ffe3b7;font-size:16px}
 .wish-card-text{margin:0;color:#f5ecdf;font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.wish-card{animation:none}}
+
+
+/* A clear, welcoming countdown before the shared Yalda reveal. */
+.wish-reveal-box{
+  position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:14px;
+  width:min(100%,760px);margin:14px auto 8px;padding:17px 20px;
+  border:1px solid rgba(226,189,120,.28);border-radius:16px;
+  background:linear-gradient(125deg,rgba(49,39,67,.88),rgba(17,30,54,.9));
+  box-shadow:0 12px 32px rgba(0,0,0,.14);overflow:hidden;
+}
+.wish-reveal-box::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,#e9c27f,transparent);opacity:.8}
+.wish-reveal-icon{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  color:#ffe0a2;font-size:27px;background:rgba(226,189,120,.1);
+  border:1px solid rgba(226,189,120,.25);text-shadow:0 0 18px rgba(255,213,140,.55);
+  animation:wish-star-pulse 3s ease-in-out infinite;
+}
+.wish-reveal-copy{min-width:0;display:grid;gap:5px}
+.wish-reveal-heading{color:#ffe1ad;font-size:15px}
+.wish-reveal-message{margin:0;color:#d9cebf;font-size:13px;line-height:1.9}
+.wish-reveal-countdown{
+  display:block;color:#ffcf88;font-size:clamp(12px,2.1vw,15px);font-weight:700;
+  font-variant-numeric:tabular-nums;line-height:1.9;letter-spacing:.01em;
+}
+.wish-reveal-steps{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.wish-reveal-steps span{
+  padding:4px 9px;border:1px solid rgba(226,189,120,.18);border-radius:99px;
+  color:#bdb2a4;background:rgba(255,255,255,.025);font-size:10px;
+}
+.wish-reveal-steps span::before{content:attr(data-step) " · ";color:#e4bd7d}
+.wish-reveal-box[data-state="open"]{border-color:rgba(137,197,151,.42);background:linear-gradient(125deg,rgba(35,67,62,.75),rgba(17,39,55,.92))}
+.wish-reveal-box[data-state="open"] .wish-reveal-icon{color:#c7ebcf;border-color:rgba(137,197,151,.4);background:rgba(88,160,111,.12);animation:none}
+.wish-reveal-box[data-state="setup"] .wish-reveal-icon{opacity:.6;animation:none}
+.wish-wall{margin-top:8px}
+.wish-card{transform-origin:50% 80%;border-color:rgba(226,189,120,.24);transition:transform .25s,border-color .25s,box-shadow .25s}
+.wish-card:hover{transform:translateY(-3px);border-color:rgba(226,189,120,.58);box-shadow:0 16px 34px rgba(0,0,0,.2)}
+.wish-card:nth-child(3n+2){background:linear-gradient(145deg,rgba(57,42,72,.8),rgba(14,26,48,.9))}
+.wish-card:nth-child(3n){background:linear-gradient(145deg,rgba(56,44,55,.8),rgba(14,26,48,.9))}
+@keyframes wish-star-pulse{0%,100%{transform:scale(.97);box-shadow:0 0 0 0 rgba(226,189,120,0)}50%{transform:scale(1.04);box-shadow:0 0 24px rgba(226,189,120,.12)}}
+@media(max-width:560px){
+  .wish-reveal-box{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:14px}
+  .wish-reveal-icon{width:38px;height:38px;font-size:22px}
+  .wish-reveal-heading{font-size:14px}
+  .wish-reveal-message{font-size:12px}
+  .wish-reveal-steps{gap:5px}
+  .wish-reveal-steps span{font-size:9px;padding:3px 7px}
+}
+@media(prefers-reduced-motion:reduce){.wish-reveal-icon{animation:none}.wish-card{transition:none}}
