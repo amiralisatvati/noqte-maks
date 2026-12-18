@@ -315,3 +315,14 @@
 @media(prefers-reduced-motion:reduce){
  .yalda-ribbon-item,.yalda-ribbon-item.is-activated,.yalda-quick-burst i{animation:none!important;transition:none!important}
 }
+
+/* Universal, low-motion feedback for every interactive control. */
+.yalda-page .yalda-tap{animation:yalda-tap-feedback .42s ease}
+@keyframes yalda-tap-feedback{
+ 0%,100%{filter:brightness(1);transform:translateY(0) scale(1)}
+ 38%{filter:brightness(1.16);transform:translateY(-1px) scale(.975)}
+ 72%{filter:brightness(1.04);transform:translateY(0) scale(1.01)}
+}
+@media(prefers-reduced-motion:reduce){
+ .yalda-page .yalda-tap,.yalda-ribbon-item.is-activated{animation:none!important}
+}
