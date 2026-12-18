@@ -1889,3 +1889,13 @@ body.yalda-theme:not(.yalda-page) .eyebrow,body.yalda-theme:not(.yalda-page) .te
 @keyframes book-open{0%{opacity:0;transform:perspective(1100px) rotateY(-16deg) scale(.96);clip-path:inset(0 50% 0 50%)}60%{opacity:1;clip-path:inset(0 4% 0 4%)}100%{opacity:1;transform:perspective(1100px) rotateY(0) scale(1);clip-path:inset(0 0 0 0)}}
 @media(max-width:640px){.yalda-home-card{justify-content:center;text-align:center}.yalda-home-card>div{width:100%}.stage::before,.stage::after{width:94%}}
 @media(prefers-reduced-motion:reduce){.quote-text .reveal-word{opacity:1;transform:none;animation:none}.hafez-result.book-opening{animation:none;clip-path:none}.stage::before,.stage::after{transform:none}}
+
+
+/* Orbiting point accent on the main editorial headings */
+.hero-copy h1,.discover-intro h1{position:relative;display:inline-block;isolation:isolate}
+.hero-copy h1::before,.discover-intro h1::before{content:"";position:absolute;inset:-.14em -.2em;border:1px solid rgba(133,216,235,.23);border-radius:50%;transform:rotate(-7deg);pointer-events:none;z-index:-1}
+@keyframes orbit-point{to{offset-distance:100%}}
+.hero-copy h1::after,.discover-intro h1::after{content:"";position:absolute;top:0;left:0;width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.72);background:linear-gradient(135deg,#73e5f2,#b9a5ff);box-shadow:0 0 0 4px rgba(98,217,236,.14),0 0 18px rgba(98,217,236,.62);offset-path:ellipse(62% 74% at 50% 50%);offset-distance:0%;offset-rotate:0deg;animation:orbit-point 8s linear infinite;pointer-events:none;z-index:2}
+@supports not (offset-path:ellipse(50% 50% at 50% 50%)){.hero-copy h1::after,.discover-intro h1::after{display:none}}
+@media(max-width:640px){.hero-copy h1::before,.discover-intro h1::before{inset:-.12em -.14em}.hero-copy h1::after,.discover-intro h1::after{width:7px;height:7px}}
+@media(prefers-reduced-motion:reduce){.hero-copy h1::after,.discover-intro h1::after{animation:none;offset-distance:0}}
