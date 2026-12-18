@@ -20,7 +20,7 @@
 - علاقه‌مندی‌ها و تاریخچهٔ محلی، به‌همراه خروجی و واردکردن JSON. واردکردن فقط شناسه‌هایی را می‌پذیرد که در بانک محتوای سایت وجود دارند.
 - حالت تمرکز تمام‌صفحه با خروج از طریق دکمه یا کلید Escape.
 - کارت تصویری، پیوند اختصاصی، کپی متن، اشتراک‌گذاری در پیام‌رسان‌ها و Web Share API.
-- نقش اسلیمی چرخان پشت کارت شعر، محوشدن نرم کارت هنگام تعویض نوشته، و انیمیشن تپش و نیت‌کردن ستارهٔ فال؛ همگی با رعایت تنظیم کاهش حرکت.
+- نقش اسلیمی چرخان پشت کارت شعر، نمایش کلمه‌به‌کلمه، محوشدن کارت و ورق‌خوردن فال؛ پشتیبانی از کشیدن کارت در موبایل، ذرات نور، حالت شمع و تم‌های وابسته به ساعت؛ همگی با رعایت تنظیم کاهش حرکت.\n- صفحهٔ شب‌نشینی یلدا با شمارش معکوس پویا تا شب ۳۰ آذر، تم یلدایی قابل‌تغییر، پیام ساعتی، انار تعاملی، فال حافظ گروهی، شاهنامه‌خوانی، قصه‌های کوتاه و کارت تبریک تصویری قابل ذخیره و اشتراک‌گذاری.
 - نوار ناوبری پایین در موبایل، طراحی راست‌به‌چپ، پوستهٔ سرمه‌ای تیره با کارت‌های آبی و تأکیدهای گرادیانی فیروزه‌ای و بنفش، صفحهٔ مستقل جست‌وجو، و صفحهٔ «منابع و حقوق».
 - انیمیشن ورود و آشکارشدن تدریجی بخش‌ها و کارت‌ها؛ با احترام به تنظیم کاهش حرکت سیستم‌عامل.
 - Service Worker برای cache فایل‌های اصلی و داده‌ها و استفادهٔ آفلاین پس از بازدید موفق.
@@ -67,9 +67,9 @@
 
 ## ساختار فایل‌های مهم
 
-- index.html، discover.html (تولیدشده از templates/discover.html)، templates/discover.html و resources.html
+- index.html، discover.html (تولیدشده از templates/discover.html)، yalda.html، templates/discover.html و resources.html
 - css/style.css
-- js/app.js، js/discover.js، js/discover-utils.js، js/data.js، js/hafez.js، js/share.js، js/storage.js و js/profile.js
+- js/app.js، js/site-mood.js، js/yalda.js، js/discover.js، js/discover-utils.js، js/data.js، js/hafez.js، js/share.js، js/storage.js و js/profile.js
 - data/content.json، data/hafez-fallbacks.json و data/interpretations.json
 - scripts/build-pages.mjs
 - tests/
