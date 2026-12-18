@@ -1798,52 +1798,71 @@ body {
 .resources-content section { border-color: #4a6284; }
 .resources-content a { color: #8ce7f1; }
 
-.hero-copy h1, .discover-intro h1 {
+
+/* ── Noqte Maks signature animations ── */
+.stage {
   position: relative;
-  display: inline-block;
   isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 760px);
+  margin: 42px auto 0;
 }
-.hero-copy h1::before, .discover-intro h1::before {
-  content: "";
+.stage .quote-card {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  transition: opacity .32s ease, transform .32s ease;
+}
+.stage .quote-card.is-changing {
+  opacity: 0;
+  transform: translateY(10px) scale(.98);
+}
+.mandala {
   position: absolute;
-  inset: -.14em -.20em;
-  border: 1px solid rgba(133, 216, 235, .23);
-  border-radius: 50%;
-  transform: rotate(-7deg);
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(620px, 110%);
+  height: auto;
+  max-width: none;
+  opacity: .38;
+  transform-origin: center;
+  transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: -1;
+  animation: spin 120s linear infinite;
 }
-@keyframes orbit-point {
-  to { offset-distance: 100%; }
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
-.hero-copy h1::after, .discover-intro h1::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.72);
-  background: linear-gradient(135deg, #73e5f2, #b9a5ff);
-  box-shadow: 0 0 0 4px rgba(98,217,236,.14), 0 0 18px rgba(98,217,236,.62);
-  offset-path: ellipse(62% 74% at 50% 50%);
-  offset-distance: 0%;
-  offset-rotate: 0deg;
-  animation: orbit-point 8s linear infinite;
-  pointer-events: none;
-  z-index: 2;
+
+.star {
+  display: inline-block;
+  transform-origin: center;
+  font-size: 34px;
+  color: #8be4f0;
+  animation: pulse 3s ease-in-out infinite;
 }
-@supports not (offset-path: ellipse(50% 50% at 50% 50%)) {
-  .hero-copy h1::after, .discover-intro h1::after { display: none; }
+@keyframes pulse {
+  50% { transform: scale(1.15); opacity: .7; }
+}
+.hafez-prompt.is-thinking .star,
+.star.intent {
+  animation: intent 1.4s ease-in-out both;
+}
+@keyframes intent {
+  0% { transform: scale(1) rotate(0); opacity: 1; text-shadow: 0 0 0 transparent; }
+  50% { transform: scale(1.8) rotate(180deg); opacity: .6; text-shadow: 0 0 28px #62d9ec; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; text-shadow: 0 0 0 transparent; }
+}
+
+@media (max-width: 640px) {
+  .stage { margin-top: 28px; }
+  .stage .quote-card { margin-top: 0; }
+  .mandala { width: 460px; opacity: .27; animation-duration: 180s; }
+  .star { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy h1::after, .discover-intro h1::after {
-    animation: none;
-    offset-distance: 0%;
-  }
-}
-@media (max-width: 640px) {
-  .hero-copy h1::before, .discover-intro h1::before { inset: -.12em -.14em; }
-  .hero-copy h1::after, .discover-intro h1::after { width: 7px; height: 7px; }
+  .mandala, .star { animation: none !important; }
+  .stage .quote-card { transition: none !important; }
 }
