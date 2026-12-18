@@ -39,6 +39,7 @@ assert.ok(sitemap.includes("https://amiralisatvati.github.io/noqte-maks/resource
 
 assert.ok(html.includes('id="shahnameh-lines"')&&html.includes('id="next-shahnameh"'),"Shahnameh section must support random verse refresh");
 assert.ok(js.includes("showRandomShahnameh")&&js.includes("CARD_POEMS")&&js.includes("CARD_FONTS")&&js.includes("newCard()"),"Shahnameh verses and greeting card text/font/theme must be randomized");
+assert.ok(js.includes('"IranNastaliq"')&&js.includes('"B Nazanin"'),"random Yalda greeting cards must include Nastaliq and Nazanin typefaces");
 assert.ok(html.includes("شعر، فونت و رنگ‌بندی تازه")&&!html.includes('id="greeting-verse"'),"greeting card must explain random text and style instead of a fixed select");
 console.log("✓ Yalda poetry randomizer, complete reading mode, richer table, animated extras and random card generator are wired.");
 const interpretations=JSON.parse(await read("data/interpretations.json"));
