@@ -5,7 +5,14 @@ const CORE = [
   "./js/storage.js", "./js/profile.js", "./data/content.json",
   "./data/hafez-fallbacks.json", "./data/interpretations.json",
   "./manifest.webmanifest", "./assets/favicon.svg", "./assets/pwa-icon.svg",
-  "./assets/logo/mark.svg"
+  "./assets/logo/mark.svg",
+  "./assets/fonts/Vazirmatn-Regular.woff2",
+  "./assets/fonts/Vazirmatn-Medium.woff2",
+  "./assets/fonts/Vazirmatn-Bold.woff2",
+  "./assets/fonts/ArefRuqaa-Regular.ttf",
+  "./assets/fonts/ArefRuqaa-Bold.ttf",
+  "./assets/fonts/NotoNaskhArabic-Regular.ttf",
+  "./assets/fonts/NotoNaskhArabic-Medium.ttf"
 ];
 
 self.addEventListener("install", (event) => {
