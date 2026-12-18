@@ -23,6 +23,7 @@ jobs:
           cat .publish/chunk-*.b64 | base64 --decode > /tmp/noqte-maks-site.tar.gz
           tar -xzf /tmp/noqte-maks-site.tar.gz -C .
           rm -rf .publish
+          rm -f .github/workflows/quality.yml
 
       - name: Commit website files
         run: |
