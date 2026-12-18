@@ -678,29 +678,27 @@ function bindEvents() {
   });
 }
 
-async function init() {
-  $("#current-year").textContent = String(new Date().getFullYear());
-  state.profileName = getDisplayName();
-  updateProfileBadge();
-  bindEvents();
-  setupNavigation();
+async function loadAndRender() {
   try {
-    [state.items, state.fallbacks, state.interpretations] = await Promise.all([loadLocalContent(), loadHafezFallbacks(), loadInterpretations()]);
+    [state.items, state.fallbacks, state.interpretations] = await Promise.all([
+      loadLocalContent(), loadHafezFallbacks(), loadInterpretations()
+    ]);
   } catch (error) {
-    ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. صفحه را دوباره بارگذاری کن.";
+    ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. اتصال را بررسی کن و دوباره تلاش کن.";
     ui.searchResults.replaceChildren();
-    const warning = document.createElement("p");
+    const warning = document.createElement("div");
     warning.className = "empty-state";
-    warning.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. اتصال یا فایل‌های پروژه را بررسی کن.";
+    const message = document.createElement("p");
+    message.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. ممکن است شبکه یا فایل‌های داده موقتاً مشکل داشته باشند.";
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button-primary";
     retry.textContent = "تلاش دوباره";
     retry.addEventListener("click", loadAndRender);
-    warning.append(document.createElement("br"), retry);
+    warning.append(message, retry);
     ui.searchResults.append(warning);
     notify(error.message || "خطا در بارگذاری اطلاعات.");
-    return;
+    return false;
   }
   renderStats();
   renderPoetOptions();
@@ -710,6 +708,20 @@ async function init() {
   showToday();
   const shared = await openSharedItem();
   if (!shared) renderCurrent(chooseRandom(state.items));
+  return true;
 }
+
+async function init() {
+  $("#current-year").textContent = String(new Date().getFullYear());
+  state.profileName = getDisplayName();
+  updateProfileBadge();
+  bindEvents();
+  setupNavigation();
+  await loadAndRender();
+  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+}
+
 
 init();
