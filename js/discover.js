@@ -1,3 +1,5 @@
+import { normalizeSearchText, matchesDiscoveryFilters } from "./discover-utils.js";
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const cards = [...document.querySelectorAll("[data-discover-card]")];
 const searchInput = $("#discover-search");
@@ -10,17 +12,6 @@ const randomButton = $("#discover-random");
 
 let activeCategory = "all";
 let filteredCards = cards;
-
-function normalize(value) {
-  return String(value || "")
-    .normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[يى]/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLocaleLowerCase("fa");
-}
 
 function makeFilterButton(value, label, selected = false) {
   const button = document.createElement("button");
@@ -51,7 +42,7 @@ function populateFilters() {
 }
 
 function updateResetState() {
-  const hasFilters = Boolean(normalize(searchInput.value)) ||
+  const hasFilters = Boolean(normalizeSearchText(searchInput.value)) ||
     authorSelect.value !== "all" || activeCategory !== "all";
   resetButton.disabled = !hasFilters;
 }
@@ -62,11 +53,15 @@ function applyFilters() {
   filteredCards = [];
 
   cards.forEach((card) => {
-    const categories = (card.dataset.categories || "").split("|");
-    const matchesQuery = !query || normalize(card.dataset.search).includes(query);
-    const matchesAuthor = author === "all" || card.dataset.author === author;
-    const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
-    const matches = matchesQuery && matchesAuthor && matchesCategory;
+    const categories = (card.dataset.categories || "").split("|").filter(Boolean);
+    const matches = matchesDiscoveryFilters({
+      query,
+      author,
+      activeCategory,
+      cardAuthor: card.dataset.author,
+      categories,
+      searchableText: card.dataset.search
+    });
 
     card.hidden = !matches;
     if (matches) {
