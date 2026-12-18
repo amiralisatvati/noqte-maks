@@ -82,3 +82,9 @@
 .wish-prompt:hover,.wish-prompt:focus-visible{outline:none;border-color:rgba(226,189,120,.65);background:rgba(226,189,120,.12);color:#ffe0a2}
 @media(max-width:560px){.wish-prompts{gap:6px}.wish-prompt{font-size:10px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.wish-prompt{transition:none}}
+
+/* Public wish wall: show names and the total, never the wish content. */
+.wish-wall-note{margin:8px auto 14px;color:#e3d2ba;line-height:1.9}
+.wish-card{min-height:104px;align-content:center;justify-items:start;padding:19px 20px}
+.wish-card-name{display:block;max-width:100%;padding-inline-start:2px;overflow-wrap:anywhere;line-height:1.9}
+.wish-card-text{display:none!important}
