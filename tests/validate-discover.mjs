@@ -2,12 +2,38 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeSearchText, matchesDiscoveryFilters } from "../js/discover-utils.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const items = JSON.parse(await readFile(path.join(root, "data/content.json"), "utf8"));
 const page = await readFile(path.join(root, "discover.html"), "utf8");
 const home = await readFile(path.join(root, "index.html"), "utf8");
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
+const serviceWorker = await readFile(path.join(root, "sw.js"), "utf8");
+const discoverScript = await readFile(path.join(root, "js/discover.js"), "utf8");
+const appScript = await readFile(path.join(root, "js/app.js"), "utf8");
+
+assert.equal(normalizeSearchText("  كِتاب   يَسْري "), "کتاب یسری");
+assert.equal(normalizeSearchText("يى ك"), "یی ک");
+assert.equal(matchesDiscoveryFilters({
+  query: "عِشق",
+  author: "حافظ",
+  activeCategory: "عاشقانه",
+  cardAuthor: "حافظ",
+  categories: ["عاشقانه", "تأمل‌برانگیز"],
+  searchableText: "شعری دربارهٔ عشق و دلبستگی"
+}), true);
+assert.equal(matchesDiscoveryFilters({
+  query: "آزادی",
+  author: "حافظ",
+  activeCategory: "عاشقانه",
+  cardAuthor: "سعدی",
+  categories: ["حکمت"],
+  searchableText: "شعری دربارهٔ آزادی"
+}), false);
+assert.ok(discoverScript.includes("matchesDiscoveryFilters"), "discover UI must use tested search logic");
+assert.ok(serviceWorker.includes('"./discover.html"') && serviceWorker.includes('"./js/discover.js"') && serviceWorker.includes('"./js/discover-utils.js"'));
+assert.ok(!appScript.includes("ui.searchResults") && !appScript.includes("activePoet"), "home app must not depend on removed discovery controls");
 
 const cards = [...page.matchAll(/<article class="content-tile discover-tile"/g)];
 assert.equal(cards.length, items.length, "all content must be present in static discovery HTML");
@@ -41,4 +67,4 @@ const jsonLd = JSON.parse(jsonLdMatch[1]);
 assert.equal(jsonLd["@type"], "CollectionPage");
 assert.equal(jsonLd.url, "https://amiralisatvati.github.io/noqte-maks/discover.html");
 
-console.log("✓ Discovery page: SEO metadata, structured data, navigation and all " + cards.length + " static cards checked.");
+console.log("✓ Discovery page: SEO, static cards, Persian search, combined filters, service-worker cache and home-page isolation checked.");
