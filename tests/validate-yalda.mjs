@@ -59,7 +59,7 @@ assert.ok(extraCss.includes(".xp-table-core")&&extraCss.includes(".xp-plate-name
 assert.ok(css.includes(".yalda-gathering-menu")&&css.includes(".gathering-menu-links")&&css.includes(".gathering-menu-actions"),"night menu must combine shortcuts and the night-gathering sections");
 
 assert.ok(html.includes('id="pomegranate-section"')&&extraJs.includes("case 'faal'")&&extraJs.includes("case 'group'"),"the twenty-item ribbon must point to working pomegranate and group-faal actions");
-assert.ok(extraJs.includes("window.__yaldaAddStar=addStar")&&extraJs.includes("SpeechSynthesisUtterance")&&extraJs.includes("data-sofre-command='shuffle'")&&extraJs.includes("data-sofre-command='png'"),"star, speech and Sofreh export shortcuts must have working handlers");
+assert.ok(extraJs.includes("window.__yaldaAddStar=addStar")&&extraJs.includes("SpeechSynthesisUtterance")&&extraJs.includes("dataset.sofreCommand='shuffle'")&&extraJs.includes("dataset.sofreCommand='png'"),"star, speech and Sofreh export shortcuts must have working handlers");
 assert.ok(extraJs.includes("sofre:positions")&&extraJs.includes("store.set('sofre:positions'"),"manual Sofreh placement must persist between visits");
 assert.ok(css.includes("@font-face")&&css.includes("IranNastaliq")&&css.includes("B Nazanin"),"Yalda must use the local Nastaliq font and a B Nazanin-friendly reading stack");
 assert.ok(sw.includes("./assets/fonts/IranNastaliq.ttf"),"service worker must cache the locally bundled Nastaliq font");
