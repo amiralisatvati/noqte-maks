@@ -23,7 +23,7 @@ assert.ok(js.includes("const fallbackReady=")&&js.includes('new Set($("#group-na
 assert.ok(extraJs.includes("function sofre()")&&extraJs.includes("function chelle()")&&extraJs.includes("function quiz()")&&extraJs.includes("function reader()")&&extraJs.includes("function memories()")&&extraJs.includes("function plan()")&&extraJs.includes("function midnight()")&&extraJs.includes("function sky()"),"all eight Yalda extras must be included");
 assert.ok(extraCss.includes(".xp-panel")&&extraCss.includes(".xp-sky")&&extraCss.includes("prefers-reduced-motion"),"Yalda extras styles and reduced-motion support must be included");
 assert.ok(sw.includes("./js/yalda-extras.js")&&sw.includes("./css/yalda-extras.css"),"offline cache must include Yalda extras assets");
-assert.ok(html.includes('class="yalda-decor yalda-still-life"')&&html.includes("yalda-watermelon-art")&&html.includes("yalda-candle-art"),"hero must use calm illustrated watermelon and candle artwork instead of emoji decorations");
+assert.ok(html.includes('class="yalda-experience-ribbon"')&&html.includes('class="yalda-ribbon-track"')&&(html.match(/data-yalda-action=/g)||[]).length===20&&!html.includes("yalda-still-life"),"hero must replace large illustrations with exactly 20 compact interactive ribbon actions");
 assert.ok(css.includes(".yalda-still-life")&&css.includes(".yalda-flame")&&css.includes("prefers-reduced-motion"),"Yalda still-life art must be responsive and respect reduced motion");
 assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const makeSvg")&&extraJs.includes("xp-table-core")&&extraJs.includes("xp-plate-name")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'pomegranate'")&&extraJs.includes("icon:'candle'"),"HTML Sofreh and its SVG export must reuse the same vector items and labels");
 assert.ok(extraJs.includes("function reader()")&&extraJs.includes("غزل کامل")&&extraJs.includes("saadi/mavaez/ghazal2/sh13"),"reader mode must show one complete poem rather than isolated couplets");
@@ -42,7 +42,7 @@ assert.ok(js.includes("showRandomShahnameh")&&js.includes("CARD_POEMS")&&js.incl
 assert.ok(html.includes("شعر، فونت و رنگ‌بندی تازه")&&!html.includes('id="greeting-verse"'),"greeting card must explain random text and style instead of a fixed select");
 console.log("✓ Yalda poetry randomizer, complete reading mode, richer table, animated extras and random card generator are wired.");
 const interpretations=JSON.parse(await read("data/interpretations.json"));
-assert.ok(html.includes('class="yalda-gathering-menu"')&&html.includes('data-yalda-quick="watermelon"')&&html.includes('data-yalda-quick="candle"')&&html.includes('data-yalda-quick="sofre"')&&!html.includes('class="yalda-quickbar"'),"Yalda shortcuts must be integrated into the night-gathering menu, not a separate bar");
+assert.ok(html.includes('class="yalda-gathering-menu"')&&html.includes("امکانات شب‌نشینی")&&extraJs.includes("function runYaldaAction")&&!extraJs.includes("setupQuickbar()"),"night menu must be integrated with the ribbon dispatcher without an undefined quickbar call");
 assert.ok(js.includes("playPomegranateSound")&&js.includes("AudioContext")&&js.includes("data/interpretations.json")&&js.includes("fillInterpretation"),"Pomegranate must play a sound and Hafez results must show a sourced literary interpretation");
 assert.ok(js.includes("coffeebede.com/amiralisatvati")&&js.includes("group-donate")&&js.includes("card-donate"),"support links must appear after a fortune or successful share");
 assert.ok(extraJs.includes("xp-emoji-tray")&&extraJs.includes("Extended_Pictographic")&&extraJs.includes("xp-table-layout"),"Sofreh must allow free emoji additions beside the table");
@@ -50,10 +50,16 @@ assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("star
 assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
 assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
 assert.ok(resources.includes("ich.unesco.org/en/RL/yald-chella-01877")&&resources.includes("iranicaonline.org/articles/cella"),"resources must include official and scholarly Yalda/Čella references");
-assert.ok(sw.includes("noqte-maks-v18"),"service-worker cache must refresh after the Yalda visual changes");
+assert.ok(sw.includes("noqte-maks-v19"),"service-worker cache must refresh after the Yalda visual changes");
 
 assert.ok(extraJs.includes("store.get('sofre:emoji'")&&extraJs.includes("const emojiNames=[")&&extraJs.includes("slice(0,20)"),"Sofreh must remember custom emojis and offer an expanded emoji collection");
 assert.ok(extraJs.includes("pointerdown")&&extraJs.includes("pointermove")&&extraJs.includes("چیدمان تصادفی"),"Sofreh items must be draggable and randomly rearrangeable");
 assert.ok(extraJs.includes("playYaldaSound('star')")&&extraJs.includes("window.playYaldaUiSound")&&extraJs.includes("data-sound-toggle"),"Yalda interactions must include controllable sound effects");
 assert.ok(extraCss.includes(".xp-table-core")&&extraCss.includes(".xp-plate-name")&&extraCss.includes("xp-table-tools"),"HTML circular Sofreh must show item names clearly and provide export controls");
 assert.ok(css.includes(".yalda-gathering-menu")&&css.includes(".gathering-menu-links")&&css.includes(".gathering-menu-actions"),"night menu must combine shortcuts and the night-gathering sections");
+
+assert.ok(html.includes('id="pomegranate-section"')&&extraJs.includes("case 'faal'")&&extraJs.includes("case 'group'"),"the twenty-item ribbon must point to working pomegranate and group-faal actions");
+assert.ok(extraJs.includes("window.__yaldaAddStar=addStar")&&extraJs.includes("SpeechSynthesisUtterance")&&extraJs.includes("data-sofre-command='shuffle'")&&extraJs.includes("data-sofre-command='png'"),"star, speech and Sofreh export shortcuts must have working handlers");
+assert.ok(extraJs.includes("sofre:positions")&&extraJs.includes("store.set('sofre:positions'"),"manual Sofreh placement must persist between visits");
+assert.ok(css.includes("@font-face")&&css.includes("IranNastaliq")&&css.includes("B Nazanin"),"Yalda must use the local Nastaliq font and a B Nazanin-friendly reading stack");
+assert.ok(sw.includes("./assets/fonts/IranNastaliq.ttf"),"service worker must cache the locally bundled Nastaliq font");
