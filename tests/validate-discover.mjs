@@ -10,6 +10,7 @@ const page = await readFile(path.join(root, "discover.html"), "utf8");
 const home = await readFile(path.join(root, "index.html"), "utf8");
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
 const serviceWorker = await readFile(path.join(root, "sw.js"), "utf8");
+const stylesheet = await readFile(path.join(root, "css/style.css"), "utf8");
 const discoverScript = await readFile(path.join(root, "js/discover.js"), "utf8");
 const appScript = await readFile(path.join(root, "js/app.js"), "utf8");
 
@@ -32,6 +33,10 @@ assert.equal(matchesDiscoveryFilters({
   searchableText: "شعری دربارهٔ آزادی"
 }), false);
 assert.ok(discoverScript.includes("matchesDiscoveryFilters"), "discover UI must use tested search logic");
+assert.ok(stylesheet.includes("@keyframes orbit-point"), "headings must have a subtle orbiting point");
+assert.ok(stylesheet.includes("offset-path: ellipse("), "orbit point must travel around the heading");
+assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"), "orbit animation must respect reduced-motion preferences");
+assert.ok(stylesheet.includes("--bg: #17263f") && stylesheet.includes("--surface: #2a4160"), "the refreshed palette must be lighter than the previous midnight theme");
 assert.ok(serviceWorker.includes('"./discover.html"') && serviceWorker.includes('"./js/discover.js"') && serviceWorker.includes('"./js/discover-utils.js"'));
 assert.ok(!appScript.includes("ui.searchResults") && !appScript.includes("activePoet"), "home app must not depend on removed discovery controls");
 
