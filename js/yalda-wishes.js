@@ -46,7 +46,7 @@
 
   const revealBox = document.createElement('aside');
   revealBox.className = 'wish-reveal-box';
-  revealBox.setAttribute('aria-live', 'polite');
+  revealBox.setAttribute('role', 'group');
   const revealIcon = document.createElement('span');
   revealIcon.className = 'wish-reveal-icon';
   revealIcon.setAttribute('aria-hidden', 'true');
@@ -57,9 +57,11 @@
   revealHeading.className = 'wish-reveal-heading';
   const revealMessage = document.createElement('p');
   revealMessage.className = 'wish-reveal-message';
+  revealMessage.setAttribute('aria-live', 'polite');
   const revealCountdown = document.createElement('span');
   revealCountdown.className = 'wish-reveal-countdown';
   revealCountdown.setAttribute('aria-label', 'زمان باقی‌مانده تا آشکار شدن آرزوها');
+  revealCountdown.setAttribute('aria-live', 'off');
   const revealSteps = document.createElement('div');
   revealSteps.className = 'wish-reveal-steps';
   ['آرزو کن', 'به آسمان بسپار', 'در یلدا با هم بخوان'].forEach((label, index) => {
