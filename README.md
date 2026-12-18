@@ -63,7 +63,7 @@
 
 ## ذخیره‌سازی و حریم خصوصی
 
-نام نمایشی، علاقه‌مندی‌ها، تاریخچه و شمارندهٔ مشاهده‌ها فقط در مرورگر و با localStorage نگهداری می‌شوند. پاک‌کردن داده‌های سایت در مرورگر این اطلاعات را حذف می‌کند. هیچ رمز، ایمیل یا دادهٔ حسابی درخواست یا ارسال نمی‌شود.
+علاقه‌مندی‌ها، تاریخچه و شمارندهٔ مشاهده‌ها در مرورگر و با localStorage نگهداری می‌شوند. دیوار آرزوهای یلدا، پس از اتصال Supabase، نام نمایشی و متن آرزو را در پایگاه دادهٔ مشترک ذخیره می‌کند و طبق سیاست RLS تا زمان گشایش یلدا قابل مشاهده نیست؛ پس از آن برای همهٔ بازدیدکنندگان عمومی است. برای این بخش از نام کوچک یا لقب استفاده کن و اطلاعات خصوصی وارد نکن. راه‌اندازی در YALDA-WISHES-SETUP.md توضیح داده شده است.
 
 ## فونت و دسترس‌پذیری
 
@@ -76,6 +76,8 @@
 - js/app.js، js/site-mood.js، js/yalda.js، js/discover.js، js/discover-utils.js، js/data.js، js/hafez.js، js/share.js، js/storage.js و js/profile.js
 - data/content.json، data/hafez-fallbacks.json و data/interpretations.json
 - scripts/build-pages.mjs
+- js/yalda-wishes.js، js/yalda-wishes-config.js و supabase/yalda-wishes.sql
+- YALDA-WISHES-SETUP.md
 - tests/
 - sw.js، manifest.webmanifest و sitemap.xml
 
