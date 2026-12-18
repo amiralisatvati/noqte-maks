@@ -1,15 +1,18 @@
-import { loadLocalContent, loadHafezFallbacks, searchContent, getContentLabel } from "./data.js";
+import { loadLocalContent, loadHafezFallbacks, loadInterpretations, searchContent, getContentLabel } from "./data.js";
 import {
   getFavorites, saveFavorite, removeFavorite, getHistory, addHistory,
   clearHistory, registerView, isFavorite
 } from "./storage.js";
 import { getRandomFaal, getHafezPoemById } from "./hafez.js";
-import { createShareUrl, shareText, copyText, drawShareCard, canvasToBlob } from "./share.js";
+import { createShareUrl, shareHeading, shareText, copyText, drawShareCard, canvasToBlob } from "./share.js";
+import { getDisplayName, saveDisplayName, clearDisplayName } from "./profile.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const state = {
   items: [],
   fallbacks: [],
+  interpretations: [],
+  profileName: "",
   current: null,
   currentFaal: null,
   activeFilter: "all",
@@ -59,8 +62,19 @@ const ui = {
   downloadImage: $("#download-image"),
   shareImage: $("#share-image"),
   shareDialog: $("#share-dialog"),
-  shareDialogPreview: $("#share-dialog-preview")
+  shareDialogPreview: $("#share-dialog-preview"),
+  hafezInterpretation: $("#hafez-interpretation"),
+  profileOpen: $("#profile-open"),
+  profileDialog: $("#profile-dialog"),
+  profileForm: $("#profile-form"),
+  profileNameInput: $("#profile-name"),
+  profileBadge: $("#profile-badge")
 };
+
+function updateProfileBadge() {
+  ui.profileBadge.textContent = state.profileName ? `سلام، ${state.profileName}` : "ثبت نام / نام شما";
+  ui.profileOpen.setAttribute("aria-label", state.profileName ? `ویرایش نام نمایشی: ${state.profileName}` : "ثبت نام با نام نمایشی");
+}
 
 function notify(message) {
   const toast = $("#toast");
@@ -290,7 +304,8 @@ function selectFilter(filter) {
 function openShareDialog(item) {
   if (!item) return;
   state.shareItem = item;
-  ui.shareDialogPreview.textContent = `${item.text.slice(0, 115)}${item.text.length > 115 ? "…" : ""} — ${item.author || "نقطه‌مکث"}`;
+  ui.shareDialog.querySelector("#share-dialog-title").textContent = shareHeading(item, state.profileName);
+  ui.shareDialogPreview.textContent = `${shareHeading(item, state.profileName)}\n\n${item.text.slice(0, 115)}${item.text.length > 115 ? "…" : ""} — ${item.author || "نقطه‌مکث"}`;
   if (typeof ui.shareDialog.showModal === "function") ui.shareDialog.showModal();
   else notify("اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.");
 }
@@ -322,6 +337,13 @@ function renderHafez(item, { history = true } = {}) {
   ui.hafezSource.textContent = item.sourceUrl ? "مشاهدهٔ اثر در گنجور ↗" : "گنجور ↗";
   ui.hafezMode.hidden = !item.offlineFallback;
   ui.hafezMode.textContent = "نسخهٔ محلی پشتیبان";
+  const reading = state.interpretations.find((entry) => entry.poemId === item.id);
+  $("#hafez-interpretation-label").textContent = reading?.label || "برداشت ادبی نقطه‌مکث";
+  ui.hafezInterpretation.textContent = reading?.interpretation
+    || "برای این غزل هنوز برداشتی در دفتر نقطه‌مکث ثبت نشده است. متن کامل غزل را می‌توانی از پیوند گنجور بخوانی.";
+  $("#hafez-interpretation-note").textContent = reading
+    ? "این یک خوانش ادبی مستقل از نقطه‌مکث است؛ نه پیش‌گویی و نه تعبیر قطعی یا نقل‌قول از حافظ."
+    : "برداشت مستقل این غزل هنوز آماده نشده است.";
   ui.favoriteFaal.setAttribute("aria-pressed", String(isFavorite(item.id)));
   ui.favoriteFaal.textContent = isFavorite(item.id) ? "♥ ذخیره شده" : "♡ ذخیره فال";
   ui.hafezStatus.textContent = item.offlineFallback
@@ -333,14 +355,19 @@ function renderHafez(item, { history = true } = {}) {
 async function handleFaal() {
   ui.getFaal.disabled = true;
   ui.newFaal.disabled = true;
-  ui.hafezStatus.textContent = "در حال گشودن فال…";
+  ui.hafezStatus.textContent = "چند لحظه برای نیت کردن…";
+  ui.faalPrompt.classList.add("is-thinking");
   try {
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1150));
+    }
     const item = await getRandomFaal(state.fallbacks);
     renderHafez(item);
   } catch (error) {
     ui.hafezStatus.textContent = "در حال حاضر دسترسی به فال حافظ ممکن نیست. کمی بعد دوباره تلاش کن.";
     notify("ارتباط با گنجور برقرار نشد.");
   } finally {
+    ui.faalPrompt.classList.remove("is-thinking");
     ui.getFaal.disabled = false;
     ui.newFaal.disabled = false;
   }
@@ -348,7 +375,7 @@ async function handleFaal() {
 
 async function copyFaal() {
   if (!state.currentFaal) return;
-  const copied = await copyText(shareText(state.currentFaal));
+  const copied = await copyText(shareText(state.currentFaal, { displayName: state.profileName }));
   notify(copied ? "متن فال کپی شد." : "کپی متن در این مرورگر ممکن نشد.");
 }
 
@@ -356,7 +383,7 @@ async function openImageDialog(item) {
   if (!item) return;
   state.shareItem = item;
   try {
-    await drawShareCard(ui.shareCanvas, item, ui.imageSize.value);
+    await drawShareCard(ui.shareCanvas, item, ui.imageSize.value, state.profileName);
     if (typeof ui.imageDialog.showModal === "function") ui.imageDialog.showModal();
   } catch (error) {
     notify(error.message || "ساخت کارت تصویری ممکن نشد.");
@@ -365,7 +392,7 @@ async function openImageDialog(item) {
 
 async function refreshImagePreview() {
   if (!state.shareItem) return;
-  try { await drawShareCard(ui.shareCanvas, state.shareItem, ui.imageSize.value); }
+  try { await drawShareCard(ui.shareCanvas, state.shareItem, ui.imageSize.value, state.profileName); }
   catch (error) { notify(error.message || "ساخت پیش‌نمایش ممکن نشد."); }
 }
 
@@ -391,7 +418,7 @@ async function shareImageFile() {
     const blob = await canvasToBlob(ui.shareCanvas);
     const file = new File([blob], `noqte-maks-${state.shareItem.id}.png`, { type: "image/png" });
     if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-      await navigator.share({ files: [file], title: "نقطه‌مکث", text: shareText(state.shareItem) });
+      await navigator.share({ files: [file], title: shareHeading(state.shareItem, state.profileName), text: shareText(state.shareItem, { displayName: state.profileName }) });
     } else {
       await downloadShareImage();
       notify("امکان ارسال مستقیم تصویر نبود؛ فایل ذخیره شد.");
@@ -480,6 +507,27 @@ function bindEvents() {
   ui.clearHistory.addEventListener("click", () => { clearHistory(); renderHistory(); notify("تاریخچه پاک شد."); });
 
   ui.getFaal.addEventListener("click", handleFaal);
+  ui.profileOpen.addEventListener("click", () => {
+    ui.profileNameInput.value = state.profileName;
+    if (typeof ui.profileDialog.showModal === "function") ui.profileDialog.showModal();
+  });
+  ui.profileForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = saveDisplayName(ui.profileNameInput.value);
+    if (!result.saved) { notify(result.reason === "storage" ? "ذخیرهٔ نام در این مرورگر ممکن نشد." : "یک نام کوتاه وارد کن."); return; }
+    state.profileName = result.name;
+    updateProfileBadge();
+    ui.profileDialog.close();
+    notify("نام نمایشی ذخیره شد.");
+  });
+  $("#profile-clear").addEventListener("click", () => {
+    clearDisplayName();
+    state.profileName = "";
+    updateProfileBadge();
+    ui.profileNameInput.value = "";
+    ui.profileDialog.close();
+    notify("نام نمایشی پاک شد.");
+  });
   ui.newFaal.addEventListener("click", handleFaal);
   ui.copyFaal.addEventListener("click", copyFaal);
   ui.shareFaal.addEventListener("click", () => openShareDialog(state.currentFaal));
@@ -496,6 +544,7 @@ function bindEvents() {
   });
 
   $("#close-image-dialog").addEventListener("click", () => ui.imageDialog.close());
+  $("#close-profile-dialog").addEventListener("click", () => ui.profileDialog.close());
   ui.imageSize.addEventListener("change", refreshImagePreview);
   ui.downloadImage.addEventListener("click", downloadShareImage);
   ui.shareImage.addEventListener("click", shareImageFile);
@@ -508,37 +557,39 @@ function bindEvents() {
   });
   $("#share-copy-text").addEventListener("click", async () => {
     if (!state.shareItem) return;
-    const copied = await copyText(shareText(state.shareItem));
+    const copied = await copyText(shareText(state.shareItem, { displayName: state.profileName }));
     notify(copied ? "متن و منبع کپی شد." : "کپی متن ممکن نشد.");
   });
   $("#share-telegram").addEventListener("click", () => {
     if (!state.shareItem) return;
     const url = createShareUrl(state.shareItem);
-    shareTo(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent("یک مکث از نقطه‌مکث")}`);
+    shareTo(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareHeading(state.shareItem, state.profileName))}`);
   });
   $("#share-whatsapp").addEventListener("click", () => {
     if (!state.shareItem) return;
-    shareTo(`https://wa.me/?text=${encodeURIComponent(`${shareText(state.shareItem)}\n${createShareUrl(state.shareItem)}`)}`);
+    shareTo(`https://wa.me/?text=${encodeURIComponent(`${shareText(state.shareItem, { displayName: state.profileName })}\n${createShareUrl(state.shareItem)}`)}`);
   });
   $("#share-native").addEventListener("click", async () => {
     if (!state.shareItem) return;
     if (!navigator.share) {
-      const copied = await copyText(`${shareText(state.shareItem)}\n${createShareUrl(state.shareItem)}`);
+      const copied = await copyText(`${shareText(state.shareItem, { displayName: state.profileName })}\n${createShareUrl(state.shareItem)}`);
       notify(copied ? "متن و لینک کپی شد." : "اشتراک‌گذاری دستگاه پشتیبانی نمی‌شود.");
       return;
     }
     try {
-      await navigator.share({ title: "نقطه‌مکث", text: shareText(state.shareItem), url: createShareUrl(state.shareItem) });
+      await navigator.share({ title: shareHeading(state.shareItem, state.profileName), text: shareText(state.shareItem, { displayName: state.profileName }), url: createShareUrl(state.shareItem) });
     } catch (error) { if (error?.name !== "AbortError") notify("اشتراک‌گذاری انجام نشد."); }
   });
 }
 
 async function init() {
   $("#current-year").textContent = String(new Date().getFullYear());
+  state.profileName = getDisplayName();
+  updateProfileBadge();
   bindEvents();
   setupNavigation();
   try {
-    [state.items, state.fallbacks] = await Promise.all([loadLocalContent(), loadHafezFallbacks()]);
+    [state.items, state.fallbacks, state.interpretations] = await Promise.all([loadLocalContent(), loadHafezFallbacks(), loadInterpretations()]);
   } catch (error) {
     ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. صفحه را دوباره بارگذاری کن.";
     ui.searchResults.replaceChildren();

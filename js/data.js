@@ -65,3 +65,12 @@ export function getContentLabel(item) {
 export function buildShareId(item) {
   return item.shareId || item.id;
 }
+
+export async function loadInterpretations() {
+  const url = new URL("../data/interpretations.json", import.meta.url);
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("برداشت‌های ادبی بارگذاری نشدند.");
+  const items = await response.json();
+  if (!Array.isArray(items)) throw new TypeError("ساختار برداشت‌های ادبی معتبر نیست.");
+  return items.filter((item) => item && typeof item.poemId === "string" && typeof item.interpretation === "string");
+}

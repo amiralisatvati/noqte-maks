@@ -51,19 +51,26 @@ for (const item of fallbacks) {
   }
 }
 
+if (fallbacks.length < 10) fail(`بانک پشتیبان باید دست‌کم ۱۰ غزل کامل داشته باشد؛ مقدار فعلی: ${fallbacks.length}`);
 if (!fallbacks.length) fail("حداقل یک غزل پشتیبان لازم است.");
 if (!Array.isArray(interpretations)) fail("بانک تعبیرها باید یک آرایهٔ JSON باشد.");
 for (const interpretation of interpretations) {
-  if (!interpretation.poemId || !interpretation.interpretation?.trim() || interpretation.verified !== true) fail("هر تعبیر باید شناسه، متن و وضعیت تأیید داشته باشد.");
-  if (!/^https:\/\//.test(interpretation.sourceUrl || "")) fail(`منبع تعبیر معتبر نیست: ${interpretation.poemId}`);
+  if (!interpretation.poemId || !interpretation.interpretation?.trim()) fail("هر برداشت باید شناسه و متن داشته باشد.");
+  if (interpretation.type !== "editorial" || interpretation.verified !== false || interpretation.label !== "برداشت ادبی نقطه‌مکث") fail(`برداشت باید مستقل و غیرمنسوب برچسب بخورد: ${interpretation.poemId}`);
+  if (!/^https:\/\/ganjoor\.net\//.test(interpretation.sourceUrl || "")) fail(`پیوند متن مبنای برداشت معتبر نیست: ${interpretation.poemId}`);
 }
-if (content.length !== 20) console.warn(`توجه: تعداد نوشته‌ها ${content.length} است؛ README را با این مقدار هماهنگ کنید.`);
+const indexHtml = await readFile(path.join(root, "index.html"), "utf8");
+const itemStat = Number(indexHtml.match(/data-stat="items">([^<]+)</)?.[1]);
+const authorStat = Number(indexHtml.match(/data-stat="authors">([^<]+)</)?.[1]);
+const actualAuthors = new Set(content.filter((item) => item.verified === true).map((item) => item.author));
+if (itemStat !== content.length) fail(`آمار نمایش‌داده‌شدهٔ نوشته‌ها (${itemStat}) با بانک محتوا (${content.length}) یکسان نیست.`);
+if (authorStat !== actualAuthors.size) fail(`آمار نمایش‌داده‌شدهٔ شاعران (${authorStat}) با داده‌ها (${actualAuthors.size}) یکسان نیست.`);
 if (process.exitCode) {
   console.error("\nبررسی داده‌ها ناموفق بود.");
 } else {
   console.log("✓ ساختار JSON معتبر است.");
   console.log(`✓ ${content.length} نوشته: ${verifiedCount} مورد دارای منبع، ${originalCount} متن تألیفی.`);
   console.log(`✓ ${fallbacks.length} غزل پشتیبان حافظ، دارای منبع مشخص.`);
-  console.log(`✓ ${interpretations.length} تعبیر تأییدشده (بدون تعبیر ساختگی).`);
+  console.log(`✓ ${interpretations.length} برداشت ادبی مستقل، بدون انتساب به حافظ.`);
   console.log("✓ شناسه‌ها و متن‌ها تکراری نیستند.");
 }

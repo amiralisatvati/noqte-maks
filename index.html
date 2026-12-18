@@ -50,7 +50,10 @@
         <a href="#favorites" class="nav-link">علاقه‌مندی‌ها</a>
         <a href="#about" class="nav-link">درباره</a>
       </nav>
-      <a class="header-note" href="#about"><span class="status-dot"></span> جایی برای کمی مکث</a>
+      <div class="header-tools">
+        <a class="header-note" href="#about"><span class="status-dot"></span> جایی برای کمی مکث</a>
+        <button class="profile-button" id="profile-open" type="button" aria-label="ثبت نام با نام نمایشی"><span aria-hidden="true">◉</span><span id="profile-badge">ثبت نام / نام شما</span></button>
+      </div>
     </div>
   </header>
 
@@ -127,8 +130,9 @@
           <div class="hafez-poem" id="hafez-poem-text" tabindex="0"></div>
           <div class="hafez-credit"><span>حافظ شیرازی</span><a id="hafez-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">مشاهده در گنجور ↗</a></div>
           <details class="interpretation-details" id="interpretation-details">
-            <summary>تعبیر این فال</summary>
-            <p id="hafez-interpretation">برای این غزل هنوز تعبیرِ مستقل و قابل استنادی در بانک نقطه‌مکث ثبت نشده است. به همین دلیل، تعبیر تصادفی یا ساختگی نمایش داده نمی‌شود.</p>
+            <summary id="hafez-interpretation-label">برداشت ادبی نقطه‌مکث</summary>
+            <p id="hafez-interpretation">برداشت این غزل آماده می‌شود…</p>
+            <p class="interpretation-note" id="hafez-interpretation-note">این متن، خوانشی ادبی است؛ نه پیش‌گویی و نه تعبیر قطعی.</p>
           </details>
           <div class="hafez-actions">
             <button class="button button-gold" id="new-faal" type="button">فال تازه</button>
@@ -213,6 +217,16 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+    <div class="dialog-head"><div><p class="eyebrow">حضور تو در نقطه‌مکث</p><h2 id="profile-title">با چه نامی صدایت کنیم؟</h2></div><button class="dialog-close" id="close-profile-dialog" type="button" aria-label="بستن پنجره">×</button></div>
+    <form id="profile-form">
+      <label class="select-label" for="profile-name">نام نمایشی</label>
+      <input id="profile-name" name="displayName" maxlength="28" autocomplete="nickname" placeholder="مثلاً سارا" required>
+      <p class="profile-privacy">این نام فقط در همین مرورگر ذخیره می‌شود؛ حساب کاربری یا رمز عبور ساخته نمی‌شود.</p>
+      <div class="dialog-actions"><button class="button button-primary" type="submit">ذخیرهٔ نام</button><button class="button button-outline" id="profile-clear" type="button">پاک‌کردن نام</button></div>
+    </form>
+  </dialog>
+  <noscript><p class="noscript-note">برای نمایش شعرها، فال و تعامل‌های نقطه‌مکث، JavaScript را در مرورگر فعال کن.</p></noscript>
 
   <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
     <div class="dialog-head"><div><p class="eyebrow">این تکه از کلمات را قسمت کن</p><h2 id="share-dialog-title">اشتراک‌گذاری</h2></div><button class="dialog-close" id="close-share-dialog" type="button" aria-label="بستن پنجره">×</button></div>

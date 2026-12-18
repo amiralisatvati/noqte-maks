@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createShareUrl, shareText, drawShareCard } from "../js/share.js";
+import { createShareUrl, shareHeading, shareText, drawShareCard } from "../js/share.js";
 
 globalThis.window = { location: { href: "https://amiralisatvati.github.io/noqte-maks/?old=1#about" } };
 globalThis.document = { fonts: { ready: Promise.resolve() } };
@@ -15,6 +15,11 @@ const shared = createShareUrl(item);
 assert.equal(shared, "https://amiralisatvati.github.io/noqte-maks/?item=verse-hafez-184-01");
 assert.match(shareText(item), /حافظ/);
 assert.match(shareText(item), /ganjoor\.net/);
+const hafezItem = { ...item, id: "hafez-2130", type: "hafez", text: "غزل حافظ" };
+assert.equal(shareHeading(hafezItem, "سارا"), "فالِ سارا");
+assert.equal(shareHeading(item, "سارا"), "نقطهٔ سارا");
+assert.match(shareText(hafezItem, { displayName: "سارا" }), /^فالِ سارا/);
+assert.match(shareText(item, { displayName: "سارا" }), /^نقطهٔ سارا/);
 
 const drawn = [];
 const context = {
