@@ -242,6 +242,7 @@ const savePng=h('button',{class:'button button-yalda',type:'button',text:'ذخی
  img.onerror=()=>{URL.revokeObjectURL(url);note.textContent='ساخت تصویر ممکن نشد؛ نسخهٔ SVG را ذخیره کن.';};
  img.src=url;
 }});
+savePng.dataset.sofreCommand='png';
 const shuffleButton=h('button',{class:'button button-outline',type:'button',text:'چیدمان تصادفی',onclick:shuffleLayout});
 shuffleButton.dataset.sofreCommand='shuffle';
 const tableTools=h('div',{class:'xp-row xp-table-tools'},shuffleButton,
@@ -501,4 +502,4 @@ function setupGatheringMenu(){
  });
  syncSound();
 }
-setupGatheringMenu();setupQuickbar();
+setupGatheringMenu();
