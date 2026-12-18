@@ -48,7 +48,7 @@ function updateResetState() {
 }
 
 function applyFilters() {
-  const query = normalize(searchInput.value);
+  const query = normalizeSearchText(searchInput.value);
   const author = authorSelect.value;
   filteredCards = [];
 
