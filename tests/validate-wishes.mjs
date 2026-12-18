@@ -17,7 +17,8 @@ assert.ok(js.includes("loadWall")&&js.includes("setInterval(loadWall, 30000)"),"
 assert.ok(js.includes("textContent = row.wish")&&js.includes("textContent = row.display_name"),"user content must be rendered as text, not HTML");
 assert.ok(!js.includes("Authorization: `Bearer ${key}`"),"publishable API key must be passed only in apikey header");
 assert.ok(js.includes("key.startsWith('sb_publishable_')"),"only a publishable key is accepted");
-assert.ok(config.includes('supabaseUrl: ""')&&config.includes('publishableKey: ""'),"public config must be unconfigured by default");
+assert.match(config,/supabaseUrl:\s*"https:\/\/[a-z0-9-]+\.supabase\.co"/,"public config must contain the configured Supabase project URL");
+assert.match(config,/publishableKey:\s*"sb_publishable_[A-Za-z0-9_-]+"/,"public config must contain a publishable key");
 assert.ok(!/sb_secret_|service_role/i.test(config),"secret keys must never be embedded in client config");
 assert.ok(css.includes(".wish-form")&&css.includes(".wish-card")&&css.includes("prefers-reduced-motion"),"wish form, cards and reduced motion styles must exist");
 assert.ok(sql.includes("enable row level security")&&sql.includes("for insert")&&sql.includes("for select"),"database must use RLS for insert and select");
