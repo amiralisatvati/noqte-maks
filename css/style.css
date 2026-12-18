@@ -644,3 +644,25 @@ h1,h2,.hero-copy h1,.section-heading h2,.hafez-content h2,.about-copy h2 {
 @media(prefers-reduced-motion:reduce) {
   .hafez-prompt.is-thinking .prompt-ornament { animation:none; }
 }
+
+
+/* Final accessibility and hierarchy pass */
+.mini-label,.search-box kbd,.card-serial,.quote-credit,.brand-en,
+.content-kind,.card-index,.offline-label,.results-header,.faal-history-item,
+.history-chip,.hafez-status { font-size:12px; }
+.support-card {
+  max-width:440px; margin-top:22px; padding:16px 18px;
+  background:rgba(19,38,59,.36); border-color:rgba(189,160,106,.16);
+}
+.support-card strong { font-size:14px; }
+.support-card p { font-size:12px; }
+.support-link { padding:7px 12px; font-size:12px; }
+.quote-card.is-changing { opacity:.28; transform:translateY(8px) scale(.99); }
+.quote-text { text-wrap:pretty; }
+.search-box kbd { color:#b5c0c4; }
+@media (max-width:640px) {
+  .support-card { max-width:none; }
+  .today-strip .text-button { padding-inline:5px; }
+  .hafez-more-actions .button { flex:1 1 calc(50% - 8px); }
+  .focus-dialog { min-height:82vh; padding:60px 24px 30px; }
+}
