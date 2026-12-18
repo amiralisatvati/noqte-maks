@@ -705,9 +705,8 @@ async function loadAndRender() {
   renderFavorites();
   renderHistory();
   renderResults();
-  showToday();
   const shared = await openSharedItem();
-  if (!shared) renderCurrent(chooseRandom(state.items));
+  if (!shared) showToday();
   return true;
 }
 
