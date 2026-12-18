@@ -134,7 +134,7 @@ const ringPositions=list=>{
  const phase=store.get('sofre:phase',-Math.PI/2),out=[],outer=Math.min(list.length,list.length>8?10:8);
  list.forEach((it,i)=>{
   const innerIndex=i<outer?i:i-outer,ring=i<outer?0:1,ringCount=ring===0?outer:list.length-outer;
-  const radius=ring===0?36:19;
+  const radius=ring===0?36:25;
   const angle=phase+Math.PI*2*innerIndex/Math.max(1,ringCount)+(ring?Math.PI/8:0);
   out.push({x:50+Math.cos(angle)*radius,y:50+Math.sin(angle)*radius});
  });return out;
