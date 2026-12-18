@@ -21,6 +21,5 @@ jobs:
           node-version: 20
       - name: Run project tests
         run: npm test
-      - name: Check JavaScript syntax
-        run: |
-          for file in js/*.js; do node --check "$file"; done
+      - name: Check JavaScript and build scripts
+        run: npm run check

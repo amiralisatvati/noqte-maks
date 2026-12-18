@@ -4,14 +4,27 @@ export function createShareUrl(item) {
   const base = new URL("./", window.location.href);
   base.search = "";
   base.hash = "";
-  base.searchParams.set("item", buildShareId(item));
+  const id = buildShareId(item);
+  const isOfflineHafez = String(id).startsWith("hafez-") && item.offlineFallback === true;
+  if (!String(id).startsWith("hafez-") || isOfflineHafez) {
+    return new URL(`p/${encodeURIComponent(id)}/`, base).toString();
+  }
+  base.searchParams.set("item", id);
   return base.toString();
 }
 
-export function shareText(item) {
+export function shareHeading(item, displayName = "") {
+  const name = String(displayName || "").trim();
+  const isFaal = item?.type === "hafez" || String(item?.id || "").startsWith("hafez-");
+  if (isFaal) return name ? `فالِ ${name}` : "فال حافظ";
+  return name ? `نقطهٔ ${name}` : "یک مکث از نقطه‌مکث";
+}
+
+export function shareText(item, { displayName = "" } = {}) {
+  const heading = shareHeading(item, displayName);
   const author = item.author ? `\n— ${item.author}` : "";
   const source = item.sourceUrl ? `\nمنبع: ${item.sourceUrl}` : item.source ? `\n${item.source}` : "";
-  return `${item.text}${author}${source}\n\nنقطه‌مکث | برای لحظه‌هایی که به یک کلمه نیاز داری.`;
+  return `${heading}\n\n${item.text}${author}${source}\n\nنقطه‌مکث | برای لحظه‌هایی که به یک کلمه نیاز داری.`;
 }
 
 export async function copyText(value) {
@@ -56,7 +69,7 @@ function wrapText(context, text, maxWidth) {
   return rows;
 }
 
-export async function drawShareCard(canvas, item, size = "1080x1350") {
+export async function drawShareCard(canvas, item, size = "1080x1350", displayName = "") {
   const [width, height] = size.split("x").map(Number);
   const allowedSizes = new Set(["1080x1350", "1080x1920", "1200x630"]);
   if (!allowedSizes.has(size)) throw new TypeError("اندازهٔ تصویر پشتیبانی نمی‌شود.");
@@ -87,13 +100,18 @@ export async function drawShareCard(canvas, item, size = "1080x1350") {
   context.fillStyle = gold;
   context.font = "500 30px Vazirmatn, Tahoma, sans-serif";
   context.fillText("نقطه‌مکث", right, compact ? 105 : 135);
+  context.direction = "rtl";
+  context.textAlign = "right";
+  context.fillStyle = muted;
+  context.font = "500 22px Vazirmatn, Tahoma, sans-serif";
+  context.fillText(shareHeading(item, displayName), right, compact ? 180 : 225, contentWidth);
   context.direction = "ltr";
   context.textAlign = "left";
   context.fillStyle = muted;
   context.font = "500 18px Arial, sans-serif";
   context.fillText("NOQTE MAKS", left, compact ? 105 : 135);
   context.fillStyle = gold;
-  context.fillRect(left, compact ? 145 : 190, contentWidth, 2);
+  context.fillRect(left, compact ? 200 : 245, contentWidth, 2);
 
   let raw = String(item.text || "");
   let fontSize = compact ? 41 : 49;

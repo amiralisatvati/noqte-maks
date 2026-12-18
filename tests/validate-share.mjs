@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createShareUrl, shareText, drawShareCard } from "../js/share.js";
+import { createShareUrl, shareHeading, shareText, drawShareCard } from "../js/share.js";
 
 globalThis.window = { location: { href: "https://amiralisatvati.github.io/noqte-maks/?old=1#about" } };
 globalThis.document = { fonts: { ready: Promise.resolve() } };
@@ -12,9 +12,16 @@ const item = {
 };
 
 const shared = createShareUrl(item);
-assert.equal(shared, "https://amiralisatvati.github.io/noqte-maks/?item=verse-hafez-184-01");
+assert.equal(shared, "https://amiralisatvati.github.io/noqte-maks/p/verse-hafez-184-01/");
 assert.match(shareText(item), /حافظ/);
 assert.match(shareText(item), /ganjoor\.net/);
+const hafezItem = { ...item, id: "hafez-2130", type: "hafez", text: "غزل حافظ" };
+assert.equal(shareHeading(hafezItem, "سارا"), "فالِ سارا");
+assert.equal(createShareUrl({ ...hafezItem, id: "hafez-2313", offlineFallback: true }), "https://amiralisatvati.github.io/noqte-maks/p/hafez-2313/");
+assert.equal(createShareUrl({ ...hafezItem, id: "hafez-9999", offlineFallback: false }), "https://amiralisatvati.github.io/noqte-maks/?item=hafez-9999");
+assert.equal(shareHeading(item, "سارا"), "نقطهٔ سارا");
+assert.match(shareText(hafezItem, { displayName: "سارا" }), /^فالِ سارا/);
+assert.match(shareText(item, { displayName: "سارا" }), /^نقطهٔ سارا/);
 
 const drawn = [];
 const context = {

@@ -1,18 +1,22 @@
-import { loadLocalContent, loadHafezFallbacks, searchContent, getContentLabel } from "./data.js";
+import { loadLocalContent, loadHafezFallbacks, loadInterpretations, searchContent, getContentLabel } from "./data.js";
 import {
   getFavorites, saveFavorite, removeFavorite, getHistory, addHistory,
   clearHistory, registerView, isFavorite
 } from "./storage.js";
 import { getRandomFaal, getHafezPoemById } from "./hafez.js";
-import { createShareUrl, shareText, copyText, drawShareCard, canvasToBlob } from "./share.js";
+import { createShareUrl, shareHeading, shareText, copyText, drawShareCard, canvasToBlob } from "./share.js";
+import { getDisplayName, saveDisplayName, clearDisplayName } from "./profile.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const state = {
   items: [],
   fallbacks: [],
+  interpretations: [],
+  profileName: "",
   current: null,
   currentFaal: null,
   activeFilter: "all",
+  activePoet: "all",
   recentIds: [],
   faalHistory: [],
   toastTimer: null,
@@ -47,6 +51,12 @@ const ui = {
   hafezSource: $("#hafez-source"),
   hafezMode: $("#hafez-mode"),
   hafezStatus: $("#hafez-status"),
+  poetFilter: $("#poet-filter"),
+  focusButton: $("#focus-content"),
+  focusDialog: $("#focus-dialog"),
+  focusText: $("#focus-text"),
+  focusAuthor: $("#focus-author"),
+  retryLoad: null,
   faalHistoryList: $("#faal-history-list"),
   newFaal: $("#new-faal"),
   copyFaal: $("#copy-faal"),
@@ -59,8 +69,24 @@ const ui = {
   downloadImage: $("#download-image"),
   shareImage: $("#share-image"),
   shareDialog: $("#share-dialog"),
-  shareDialogPreview: $("#share-dialog-preview")
+  shareDialogPreview: $("#share-dialog-preview"),
+  hafezInterpretation: $("#hafez-interpretation"),
+  profileOpen: $("#profile-open"),
+  profileDialog: $("#profile-dialog"),
+  profileForm: $("#profile-form"),
+  profileNameInput: $("#profile-name"),
+  profileBadge: $("#profile-badge"),
+  todayButton: $("#today-content"),
+  todayDate: $("#today-date"),
+  exportFavorites: $("#export-favorites"),
+  importFavorites: $("#import-favorites"),
+  importFavoriteFile: $("#favorite-import-file")
 };
+
+function updateProfileBadge() {
+  ui.profileBadge.textContent = state.profileName ? `سلام، ${state.profileName}` : "ثبت نام / نام شما";
+  ui.profileOpen.setAttribute("aria-label", state.profileName ? `ویرایش نام نمایشی: ${state.profileName}` : "ثبت نام با نام نمایشی");
+}
 
 function notify(message) {
   const toast = $("#toast");
@@ -125,7 +151,36 @@ function matchesFilter(item, filter) {
 }
 
 function filteredItems() {
-  return state.items.filter((item) => matchesFilter(item, state.activeFilter));
+  return state.items.filter((item) =>
+    matchesFilter(item, state.activeFilter) &&
+    (state.activePoet === "all" || item.author === state.activePoet)
+  );
+}
+
+function renderStats() {
+  const count = state.items.length;
+  const poets = new Set(state.items.filter((item) => item.verified === true).map((item) => item.author));
+  const itemStat = document.querySelector('[data-stat="items"]');
+  const authorStat = document.querySelector('[data-stat="authors"]');
+  if (itemStat) itemStat.textContent = count.toLocaleString("fa-IR");
+  if (authorStat) authorStat.textContent = poets.size.toLocaleString("fa-IR");
+}
+
+function renderPoetOptions() {
+  const current = state.activePoet;
+  ui.poetFilter.replaceChildren(new Option("همهٔ شاعران", "all"));
+  const poets = [...new Set(state.items.filter((item) => item.verified === true).map((item) => item.author))].sort((a,b) => a.localeCompare(b, "fa"));
+  poets.forEach((poet) => ui.poetFilter.add(new Option(poet, poet)));
+  ui.poetFilter.value = poets.includes(current) ? current : "all";
+}
+
+function showToday() {
+  if (!state.items.length) return;
+  const now = new Date();
+  const dayKey = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate();
+  const item = state.items[Math.abs(dayKey) % state.items.length];
+  ui.todayDate.textContent = now.toLocaleDateString("fa-IR", { dateStyle: "long" });
+  renderCurrent(item, { scroll: true });
 }
 
 function chooseRandom(items, prioritizeLowViews = false) {
@@ -225,6 +280,47 @@ function renderResults(items = filteredItems()) {
   ui.searchResults.append(fragment);
 }
 
+function downloadFavorites() {
+  const favorites = getFavorites();
+  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), favorites }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "noqte-maks-favorites.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  notify(`خروجی ${favorites.length.toLocaleString("fa-IR")} علاقه‌مندی آماده شد.`);
+}
+
+async function importFavorites(file) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const entries = Array.isArray(parsed) ? parsed : parsed?.favorites;
+    if (!Array.isArray(entries)) throw new TypeError("ساختار فایل باید آرایهٔ علاقه‌مندی‌ها باشد.");
+    const allowed = new Map([...state.items, ...state.fallbacks].map((item) => [item.id, item]));
+    let imported = 0;
+    for (const candidate of entries) {
+      if (!candidate || typeof candidate.id !== "string" || !allowed.has(candidate.id)) continue;
+      const result = saveFavorite(allowed.get(candidate.id));
+      if (result.saved) imported += 1;
+    }
+    renderFavorites();
+    notify(`${imported.toLocaleString("fa-IR")} مورد وارد شد؛ موارد نامعتبر نادیده گرفته شدند.`);
+  } catch (error) {
+    notify(error.message || "فایل JSON معتبر نیست.");
+  } finally {
+    ui.importFavoriteFile.value = "";
+  }
+}
+
+function openFocusMode() {
+  if (!state.current) return;
+  ui.focusText.textContent = state.current.text;
+  ui.focusAuthor.textContent = state.current.author ? `— ${state.current.author}` : "";
+  if (typeof ui.focusDialog.showModal === "function") ui.focusDialog.showModal();
+}
+
 function renderFavorites() {
   const favorites = getFavorites();
   ui.favoritesList.replaceChildren();
@@ -290,7 +386,8 @@ function selectFilter(filter) {
 function openShareDialog(item) {
   if (!item) return;
   state.shareItem = item;
-  ui.shareDialogPreview.textContent = `${item.text.slice(0, 115)}${item.text.length > 115 ? "…" : ""} — ${item.author || "نقطه‌مکث"}`;
+  ui.shareDialog.querySelector("#share-dialog-title").textContent = shareHeading(item, state.profileName);
+  ui.shareDialogPreview.textContent = `${shareHeading(item, state.profileName)}\n\n${item.text.slice(0, 115)}${item.text.length > 115 ? "…" : ""} — ${item.author || "نقطه‌مکث"}`;
   if (typeof ui.shareDialog.showModal === "function") ui.shareDialog.showModal();
   else notify("اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.");
 }
@@ -322,6 +419,13 @@ function renderHafez(item, { history = true } = {}) {
   ui.hafezSource.textContent = item.sourceUrl ? "مشاهدهٔ اثر در گنجور ↗" : "گنجور ↗";
   ui.hafezMode.hidden = !item.offlineFallback;
   ui.hafezMode.textContent = "نسخهٔ محلی پشتیبان";
+  const reading = state.interpretations.find((entry) => entry.poemId === item.id);
+  $("#hafez-interpretation-label").textContent = reading?.label || "برداشت ادبی نقطه‌مکث";
+  ui.hafezInterpretation.textContent = reading?.interpretation
+    || "برای این غزل هنوز برداشتی در دفتر نقطه‌مکث ثبت نشده است. متن کامل غزل را می‌توانی از پیوند گنجور بخوانی.";
+  $("#hafez-interpretation-note").textContent = reading
+    ? "این یک خوانش ادبی مستقل از نقطه‌مکث است؛ نه پیش‌گویی و نه تعبیر قطعی یا نقل‌قول از حافظ."
+    : "برداشت مستقل این غزل هنوز آماده نشده است.";
   ui.favoriteFaal.setAttribute("aria-pressed", String(isFavorite(item.id)));
   ui.favoriteFaal.textContent = isFavorite(item.id) ? "♥ ذخیره شده" : "♡ ذخیره فال";
   ui.hafezStatus.textContent = item.offlineFallback
@@ -333,14 +437,19 @@ function renderHafez(item, { history = true } = {}) {
 async function handleFaal() {
   ui.getFaal.disabled = true;
   ui.newFaal.disabled = true;
-  ui.hafezStatus.textContent = "در حال گشودن فال…";
+  ui.hafezStatus.textContent = "چند لحظه برای نیت کردن…";
+  ui.faalPrompt.classList.add("is-thinking");
   try {
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1150));
+    }
     const item = await getRandomFaal(state.fallbacks);
     renderHafez(item);
   } catch (error) {
     ui.hafezStatus.textContent = "در حال حاضر دسترسی به فال حافظ ممکن نیست. کمی بعد دوباره تلاش کن.";
     notify("ارتباط با گنجور برقرار نشد.");
   } finally {
+    ui.faalPrompt.classList.remove("is-thinking");
     ui.getFaal.disabled = false;
     ui.newFaal.disabled = false;
   }
@@ -348,7 +457,7 @@ async function handleFaal() {
 
 async function copyFaal() {
   if (!state.currentFaal) return;
-  const copied = await copyText(shareText(state.currentFaal));
+  const copied = await copyText(shareText(state.currentFaal, { displayName: state.profileName }));
   notify(copied ? "متن فال کپی شد." : "کپی متن در این مرورگر ممکن نشد.");
 }
 
@@ -356,7 +465,7 @@ async function openImageDialog(item) {
   if (!item) return;
   state.shareItem = item;
   try {
-    await drawShareCard(ui.shareCanvas, item, ui.imageSize.value);
+    await drawShareCard(ui.shareCanvas, item, ui.imageSize.value, state.profileName);
     if (typeof ui.imageDialog.showModal === "function") ui.imageDialog.showModal();
   } catch (error) {
     notify(error.message || "ساخت کارت تصویری ممکن نشد.");
@@ -365,7 +474,7 @@ async function openImageDialog(item) {
 
 async function refreshImagePreview() {
   if (!state.shareItem) return;
-  try { await drawShareCard(ui.shareCanvas, state.shareItem, ui.imageSize.value); }
+  try { await drawShareCard(ui.shareCanvas, state.shareItem, ui.imageSize.value, state.profileName); }
   catch (error) { notify(error.message || "ساخت پیش‌نمایش ممکن نشد."); }
 }
 
@@ -391,7 +500,7 @@ async function shareImageFile() {
     const blob = await canvasToBlob(ui.shareCanvas);
     const file = new File([blob], `noqte-maks-${state.shareItem.id}.png`, { type: "image/png" });
     if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-      await navigator.share({ files: [file], title: "نقطه‌مکث", text: shareText(state.shareItem) });
+      await navigator.share({ files: [file], title: shareHeading(state.shareItem, state.profileName), text: shareText(state.shareItem, { displayName: state.profileName }) });
     } else {
       await downloadShareImage();
       notify("امکان ارسال مستقیم تصویر نبود؛ فایل ذخیره شد.");
@@ -455,8 +564,22 @@ function bindEvents() {
   });
   ui.searchInput.addEventListener("input", () => {
     const queryResults = searchContent(state.items, ui.searchInput.value);
-    renderResults(queryResults.filter((item) => matchesFilter(item, state.activeFilter)));
+    renderResults(queryResults.filter((item) =>
+      matchesFilter(item, state.activeFilter) &&
+      (state.activePoet === "all" || item.author === state.activePoet)
+    ));
   });
+  ui.poetFilter.addEventListener("change", () => {
+    state.activePoet = ui.poetFilter.value;
+    renderResults(filteredItems());
+  });
+  ui.todayButton.addEventListener("click", showToday);
+  ui.focusButton.addEventListener("click", openFocusMode);
+  $("#focus-close").addEventListener("click", () => ui.focusDialog.close());
+  $("#focus-exit").addEventListener("click", () => ui.focusDialog.close());
+  ui.exportFavorites.addEventListener("click", downloadFavorites);
+  ui.importFavorites.addEventListener("click", () => ui.importFavoriteFile.click());
+  ui.importFavoriteFile.addEventListener("change", () => importFavorites(ui.importFavoriteFile.files?.[0]));
   ui.discoverRandom.addEventListener("click", () => {
     const item = chooseRandom(state.items, true);
     if (item) {
@@ -480,6 +603,27 @@ function bindEvents() {
   ui.clearHistory.addEventListener("click", () => { clearHistory(); renderHistory(); notify("تاریخچه پاک شد."); });
 
   ui.getFaal.addEventListener("click", handleFaal);
+  ui.profileOpen.addEventListener("click", () => {
+    ui.profileNameInput.value = state.profileName;
+    if (typeof ui.profileDialog.showModal === "function") ui.profileDialog.showModal();
+  });
+  ui.profileForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = saveDisplayName(ui.profileNameInput.value);
+    if (!result.saved) { notify(result.reason === "storage" ? "ذخیرهٔ نام در این مرورگر ممکن نشد." : "یک نام کوتاه وارد کن."); return; }
+    state.profileName = result.name;
+    updateProfileBadge();
+    ui.profileDialog.close();
+    notify("نام نمایشی ذخیره شد.");
+  });
+  $("#profile-clear").addEventListener("click", () => {
+    clearDisplayName();
+    state.profileName = "";
+    updateProfileBadge();
+    ui.profileNameInput.value = "";
+    ui.profileDialog.close();
+    notify("نام نمایشی پاک شد.");
+  });
   ui.newFaal.addEventListener("click", handleFaal);
   ui.copyFaal.addEventListener("click", copyFaal);
   ui.shareFaal.addEventListener("click", () => openShareDialog(state.currentFaal));
@@ -496,6 +640,7 @@ function bindEvents() {
   });
 
   $("#close-image-dialog").addEventListener("click", () => ui.imageDialog.close());
+  $("#close-profile-dialog").addEventListener("click", () => ui.profileDialog.close());
   ui.imageSize.addEventListener("change", refreshImagePreview);
   ui.downloadImage.addEventListener("click", downloadShareImage);
   ui.shareImage.addEventListener("click", shareImageFile);
@@ -508,52 +653,74 @@ function bindEvents() {
   });
   $("#share-copy-text").addEventListener("click", async () => {
     if (!state.shareItem) return;
-    const copied = await copyText(shareText(state.shareItem));
+    const copied = await copyText(shareText(state.shareItem, { displayName: state.profileName }));
     notify(copied ? "متن و منبع کپی شد." : "کپی متن ممکن نشد.");
   });
   $("#share-telegram").addEventListener("click", () => {
     if (!state.shareItem) return;
     const url = createShareUrl(state.shareItem);
-    shareTo(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent("یک مکث از نقطه‌مکث")}`);
+    shareTo(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareHeading(state.shareItem, state.profileName))}`);
   });
   $("#share-whatsapp").addEventListener("click", () => {
     if (!state.shareItem) return;
-    shareTo(`https://wa.me/?text=${encodeURIComponent(`${shareText(state.shareItem)}\n${createShareUrl(state.shareItem)}`)}`);
+    shareTo(`https://wa.me/?text=${encodeURIComponent(`${shareText(state.shareItem, { displayName: state.profileName })}\n${createShareUrl(state.shareItem)}`)}`);
   });
   $("#share-native").addEventListener("click", async () => {
     if (!state.shareItem) return;
     if (!navigator.share) {
-      const copied = await copyText(`${shareText(state.shareItem)}\n${createShareUrl(state.shareItem)}`);
+      const copied = await copyText(`${shareText(state.shareItem, { displayName: state.profileName })}\n${createShareUrl(state.shareItem)}`);
       notify(copied ? "متن و لینک کپی شد." : "اشتراک‌گذاری دستگاه پشتیبانی نمی‌شود.");
       return;
     }
     try {
-      await navigator.share({ title: "نقطه‌مکث", text: shareText(state.shareItem), url: createShareUrl(state.shareItem) });
+      await navigator.share({ title: shareHeading(state.shareItem, state.profileName), text: shareText(state.shareItem, { displayName: state.profileName }), url: createShareUrl(state.shareItem) });
     } catch (error) { if (error?.name !== "AbortError") notify("اشتراک‌گذاری انجام نشد."); }
   });
 }
 
-async function init() {
-  $("#current-year").textContent = String(new Date().getFullYear());
-  bindEvents();
-  setupNavigation();
+async function loadAndRender() {
   try {
-    [state.items, state.fallbacks] = await Promise.all([loadLocalContent(), loadHafezFallbacks()]);
+    [state.items, state.fallbacks, state.interpretations] = await Promise.all([
+      loadLocalContent(), loadHafezFallbacks(), loadInterpretations()
+    ]);
   } catch (error) {
-    ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. صفحه را دوباره بارگذاری کن.";
+    ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. اتصال را بررسی کن و دوباره تلاش کن.";
     ui.searchResults.replaceChildren();
-    const warning = document.createElement("p");
+    const warning = document.createElement("div");
     warning.className = "empty-state";
-    warning.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. اتصال یا فایل‌های پروژه را بررسی کن.";
+    const message = document.createElement("p");
+    message.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. ممکن است شبکه یا فایل‌های داده موقتاً مشکل داشته باشند.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "button button-primary";
+    retry.textContent = "تلاش دوباره";
+    retry.addEventListener("click", loadAndRender);
+    warning.append(message, retry);
     ui.searchResults.append(warning);
     notify(error.message || "خطا در بارگذاری اطلاعات.");
-    return;
+    return false;
   }
+  renderStats();
+  renderPoetOptions();
   renderFavorites();
   renderHistory();
   renderResults();
   const shared = await openSharedItem();
-  if (!shared) renderCurrent(chooseRandom(state.items));
+  if (!shared) showToday();
+  return true;
 }
+
+async function init() {
+  $("#current-year").textContent = String(new Date().getFullYear());
+  state.profileName = getDisplayName();
+  updateProfileBadge();
+  bindEvents();
+  setupNavigation();
+  await loadAndRender();
+  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+}
+
 
 init();
