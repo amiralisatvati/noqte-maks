@@ -79,12 +79,3 @@ if(verse){
   window.__yaldaTheme=themes.night;window.__yaldaFont=fonts.vazir;
   $("#make-greeting")?.click();
 }
-const verse=$("#greeting-verse");
-if(verse){
-  const themes={night:["#321c32","#6b293e","#1c2b43"],anar:["#3a0d1a","#8e1f3a","#2a0a14"],aurora:["#0d2a3a","#1f6b6b","#2b1c4a"],gold:["#2b2112","#6b4a1c","#1c1a14"]};
-  const wrap=document.createElement("div");
-  wrap.innerHTML='<label for="greeting-theme">قالب کارت</label><select id="greeting-theme"><option value="night">شب سرمه‌ای</option><option value="anar">انار</option><option value="aurora">شفق</option><option value="gold">زر</option></select>';
-  verse.after(wrap);
-  window.__yaldaTheme=themes.night;
-  wrap.querySelector("select").addEventListener("change",e=>{window.__yaldaTheme=themes[e.target.value];$("#make-greeting")?.click();});
-}
