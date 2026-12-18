@@ -3,8 +3,8 @@ const MAX_LENGTH = 28;
 
 export function cleanDisplayName(value = "") {
   return String(value).normalize("NFC")
-    .replace(/[<>\\u0000-\\u001f\\u007f]/g, "")
-    .replace(/\\s+/g, " ").trim().slice(0, MAX_LENGTH);
+    .replace(/[<>\u0000-\u001f\u007f]/g, "")
+    .replace(/\s+/g, " ").trim().slice(0, MAX_LENGTH);
 }
 
 export function getDisplayName() {
