@@ -124,13 +124,13 @@
     }
     if (remaining > 0) {
       revealBox.dataset.state = 'waiting';
-      revealHeading.textContent = 'ستاره‌ها و نام‌ها دیده می‌شوند';
-      revealMessage.textContent = 'تعداد آرزوها و نام همراهان نمایش داده می‌شود؛ متن آرزوها خصوصی می‌ماند.';
+      revealHeading.textContent = 'نام‌ها تا شب یلدا پنهان می‌مانند';
+      revealMessage.textContent = 'آرزوها ثبت می‌شوند؛ در زمان گشایش، تعداد و نام‌ها نمایش داده می‌شوند. متن آرزوها هیچ‌وقت عمومی نمی‌شود.';
       const days = Math.floor(remaining / 86400000);
       const hours = Math.floor((remaining % 86400000) / 3600000);
       const minutes = Math.floor((remaining % 3600000) / 60000);
       const seconds = Math.floor((remaining % 60000) / 1000);
-      revealCountdown.textContent = `${fa(days)} روز · ${fa(hours)} ساعت · ${fa(minutes)} دقیقه · ${fa(seconds)} ثانیه تا شب یلدا`;
+      revealCountdown.textContent = `${fa(days)} روز · ${fa(hours)} ساعت · ${fa(minutes)} دقیقه · ${fa(seconds)} ثانیه تا نمایش تعداد و نام‌ها`;
     } else {
       revealBox.dataset.state = 'open';
       revealHeading.textContent = 'آسمان آرزوها روشن است';
@@ -155,26 +155,28 @@
       submit.disabled = name.disabled = wish.disabled = consent.disabled = true;
       setStatus('از این مرورگر یک آرزو ثبت شده است؛ ممنون که ستاره‌ای به آسمان یلدا سپردی.', 'success');
     } else {
-      setStatus('آرزویت ثبت می‌شود؛ نامت در فهرست عمومی دیده خواهد شد و متن آرزو خصوصی می‌ماند.');
+      setStatus(Date.now() < revealAt ? 'آرزویت ثبت می‌شود و نامت از شب یلدا در فهرست دیده خواهد شد؛ متن آرزو خصوصی می‌ماند.' : 'آرزویت ثبت می‌شود و نامت در فهرست عمومی دیده خواهد شد؛ متن آرزو خصوصی می‌ماند.');
     }
   };
 
   let poll = null;
   let loadingWall = false;
   async function loadWall() {
-    if (!configured || loadingWall) return;
+    if (!configured || Date.now() < revealAt || loadingWall) return;
     loadingWall = true;
     note.textContent = 'در حال دریافت نام‌های آسمان آرزوها…';
     try {
       const response = await fetch(`${api}?select=id,display_name&order=created_at.asc&limit=1000`, {
-        headers: { apikey: key }, cache: 'no-store'
+        headers: { apikey: key, Prefer: 'count=exact' }, cache: 'no-store'
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const rows = await response.json();
+      const countHeader = response.headers.get('content-range')?.split('/')[1];
+      const totalCount = countHeader && countHeader !== '*' && Number.isFinite(Number(countHeader)) ? Number(countHeader) : rows.length;
       wall.replaceChildren();
       if (!rows.length) note.textContent = 'هنوز آرزویی ثبت نشده؛ شاید اولین نام از آنِ تو باشد.';
       else {
-        note.textContent = `${fa(rows.length)} آرزو در آسمان ثبت شده است؛ متن همهٔ آرزوها خصوصی می‌ماند.`;
+        note.textContent = `${fa(totalCount)} آرزو در آسمان ثبت شده است؛ متن همهٔ آرزوها خصوصی می‌ماند.`;
         rows.forEach((row, i) => {
           const card = document.createElement('li');
           card.className = 'wish-card';
@@ -221,8 +223,8 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 160)}`);
       try { localStorage.setItem(submittedKey, '1'); } catch { /* storage may be blocked */ }
       submit.disabled = name.disabled = wish.disabled = consent.disabled = true;
-      setStatus('آرزویت ثبت شد؛ نامت به فهرست عمومی اضافه می‌شود و متن آرزو خصوصی می‌ماند. ✦', 'success');
-      await loadWall();
+      setStatus(Date.now() < revealAt ? 'آرزویت ثبت شد؛ نامت در شب یلدا همراه تعداد آرزوها نمایش داده می‌شود. متن آرزو خصوصی می‌ماند. ✦' : 'آرزویت ثبت شد؛ نامت به فهرست عمومی اضافه شد و متن آرزو خصوصی می‌ماند. ✦', 'success');
+      if (Date.now() >= revealAt) await loadWall();
     } catch (error) {
       submit.disabled = false;
       setStatus('ثبت آرزو انجام نشد. اتصال اینترنت یا تنظیمات پایگاه داده را بررسی کن.', 'error');
@@ -233,9 +235,22 @@
   title.textContent = 'نام‌های آسمان آرزوها';
   updateRevealInfo();
   updateForm();
-  if (configured) {
-    note.textContent = 'نام‌ها و تعداد آرزوها نمایش داده می‌شوند؛ متن آرزوها برای همیشه خصوصی می‌ماند.';
+  if (configured && Date.now() >= revealAt) {
+    title.textContent = 'نام‌های آشکارشدهٔ یلدا';
     loadWall();
-    window.setInterval(updateRevealInfo, 1000);
+  } else if (configured) {
+    title.textContent = 'نام‌هایی که در شب یلدا آشکار می‌شوند';
+    note.textContent = 'آرزوها ثبت می‌شوند، اما تعداد و نام‌ها تا زمان گشایش آسمان پنهان می‌مانند؛ متن آرزوها خصوصی می‌ماند.';
+    const revealTimer = window.setInterval(() => {
+      if (Date.now() >= revealAt) {
+        window.clearInterval(revealTimer);
+        title.textContent = 'نام‌های آشکارشدهٔ یلدا';
+        updateRevealInfo();
+        updateForm();
+        loadWall();
+      } else {
+        updateRevealInfo();
+      }
+    }, 1000);
   }
 })();
