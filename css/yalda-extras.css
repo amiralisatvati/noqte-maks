@@ -31,3 +31,14 @@ canvas.xp-sky{width:100%;height:260px;border-radius:14px;background:linear-gradi
 .xp-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
 .xp-banner{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:96;padding:22px 34px;border-radius:18px;background:rgba(23,33,58,.95);border:1px solid #e2bd78;color:#ffd58c;font-size:clamp(22px,5vw,34px);text-align:center;animation:xp-pop .6s ease both}
 @media(prefers-reduced-motion:reduce){.xp-plate,.xp-banner{animation:none}.xp-progress i{transition:none}}
+/* Illustrated table objects: lighter controls and clearer shapes than emoji-only chips. */
+.xp-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px}
+.xp-chip-art{display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px}
+.xp-chip-art svg{display:block;width:100%;height:100%;overflow:visible}
+.xp-chip-emoji{font-size:21px;line-height:1}
+.xp-chip-label{font-size:13px}
+.xp-plate{display:grid;place-items:center;width:72px;height:72px;padding:7px;border-radius:50%;border:1px solid rgba(226,189,120,.2);background:rgba(20,29,47,.38);font-size:0;transform:translate(50%,-50%)}
+.xp-plate .xp-chip-art{width:53px;height:53px}
+.xp-plate .xp-chip-emoji{font-size:30px}
+.xp-plate:hover{border-color:rgba(226,189,120,.72);background:rgba(226,189,120,.1)}
+@media(max-width:520px){.xp-chip{padding:6px 10px}.xp-chip-label{font-size:12px}.xp-plate{width:62px;height:62px}.xp-plate .xp-chip-art{width:46px;height:46px}}

@@ -59,3 +59,23 @@
 @keyframes reveal-soft{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.yalda-header .main-nav{display:none}.yalda-main{width:min(100% - 26px,620px)}.yalda-hero{padding:58px 8px 35px;min-height:420px}.pomegranate-panel{grid-template-columns:1fr;text-align:center}.pomegranate-panel .panel-copy .eyebrow{justify-content:center}.pomegranate-panel .panel-copy>p{margin-inline:auto}.pomegranate-button{max-width:205px;grid-row:1}.story-grid,.greeting-builder{grid-template-columns:1fr}.greeting-preview{max-width:360px}.group-turn{flex-wrap:wrap}.yalda-decor{gap:13px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.yalda-decor span,.pomegranate-button,.pomegranate-left,.pomegranate-right,.pomegranate-seeds,.book-cover,.candle-light{animation:none!important;transition:none!important}.night-particles{display:none}}
+
+
+/* A quieter Yalda still-life: two clear illustrations instead of a row of emojis. */
+.yalda-page .night-particles{opacity:.22}
+.yalda-page .candle-light{background:radial-gradient(circle 230px at var(--light-x,50%) var(--light-y,50%),rgba(255,191,105,.2),rgba(255,163,75,.045) 48%,rgba(5,9,20,.46) 100%)}
+.yalda-still-life{gap:clamp(34px,7vw,82px);margin-top:24px;align-items:end;min-height:145px}
+.yalda-object{display:grid;justify-items:center;gap:2px;margin:0;min-width:105px}
+.yalda-object svg{display:block;overflow:visible;filter:drop-shadow(0 13px 15px rgba(4,9,18,.24))}
+.yalda-watermelon-art svg{width:clamp(128px,17vw,184px);height:auto}
+.yalda-candle-art svg{width:clamp(82px,10vw,112px);height:auto}
+.yalda-object figcaption{color:#cdbb9e;font-size:11px;letter-spacing:.04em}
+.yalda-flame{transform-box:fill-box;transform-origin:50% 90%;animation:yalda-flame 2.4s ease-in-out infinite}
+@keyframes yalda-flame{0%,100%{transform:rotate(-2deg) scale(.96)}50%{transform:rotate(2deg) scale(1.04)}}
+@media(max-width:760px){
+  .yalda-still-life{gap:42px;margin-top:22px;min-height:112px}
+  .yalda-watermelon-art svg{width:138px}
+  .yalda-candle-art svg{width:88px}
+  .yalda-object figcaption{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.yalda-flame{animation:none}}
