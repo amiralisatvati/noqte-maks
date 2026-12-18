@@ -4,10 +4,36 @@ const hourly=[{a:0,b:5,t:"نیمه‌شب است؛ آرام‌تر بخوان، 
 function updateHour(){const h=new Date().getHours(),item=hourly.find(x=>h>=x.a&&h<x.b);if($("#hourly-message")&&item)$("#hourly-message").textContent=item.t;}updateHour();setInterval(updateHour,60000);
 $("#candle-toggle")?.addEventListener("click",()=>{const on=!document.body.classList.contains("candle-mode");document.body.classList.toggle("candle-mode",on);$("#candle-toggle").setAttribute("aria-pressed",String(on));$("#candle-toggle").textContent=on?"خاموش کردن شمع":"روشن کردن شمع";});
 window.addEventListener("pointermove",e=>{if(document.body.classList.contains("candle-mode")){document.body.style.setProperty("--light-x",e.clientX+"px");document.body.style.setProperty("--light-y",e.clientY+"px");}},{passive:true});
+let fallbacks=[];
 const fruit=$("#pomegranate"),reveal=$("#pomegranate-reveal");
-function openFruit(){const on=!fruit.classList.contains("is-open");fruit.classList.toggle("is-open",on);$("#open-pomegranate").setAttribute("aria-expanded",String(on));fruit.setAttribute("aria-label",on?"بستن انار":"باز کردن انار");reveal.hidden=!on;if(on)reveal.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});}
-fruit?.addEventListener("click",openFruit);$("#open-pomegranate")?.addEventListener("click",openFruit);
-let people=[],turn=0,results=[],fallbacks=[];try{const r=await fetch("./data/hafez-fallbacks.json");if(r.ok)fallbacks=await r.json();}catch{}
+async function openFruit(){
+  const on=!fruit.classList.contains("is-open");
+  fruit.classList.toggle("is-open",on);
+  $("#open-pomegranate").setAttribute("aria-expanded",String(on));
+  fruit.setAttribute("aria-label",on?"بستن انار":"باز کردن انار");
+  reveal.hidden=!on;
+  if(!on)return;
+  reveal.textContent="دانه‌ها که پیدا شدند، حافظ هم از راه می‌رسد…";
+  reveal.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+  try{
+    const poem=await getRandomFaal(fallbacks);
+    const text=document.createElement("span");
+    text.style.whiteSpace="pre-line";
+    text.textContent=poem.text;
+    const source=document.createElement("a");
+    source.className="source-link";
+    source.href=poem.sourceUrl||"https://ganjoor.net";
+    source.target="_blank";
+    source.rel="noopener noreferrer";
+    source.textContent="حافظ · "+(poem.title||"غزل")+" ↗";
+    reveal.replaceChildren(text,document.createElement("br"),source);
+  }catch{reveal.textContent="این بار فال گشوده نشد؛ کمی بعد دوباره امتحان کن.";}
+}
+fruit?.addEventListener("click",openFruit);
+$("#open-pomegranate")?.addEventListener("click",openFruit);
+let people=[],turn=0,results=[];
+try{const response=await fetch("./data/hafez-fallbacks.json");if(response.ok)fallbacks=await response.json();}catch{}
+
 function status(t){$("#group-status").textContent=t;}
 function renderTurn(){$("#group-current-name").textContent=people[turn]||"—";$("#group-turn-count").textContent="نفر "+(turn+1).toLocaleString("fa-IR")+" از "+people.length.toLocaleString("fa-IR");}
 async function drawFaal(){const btn=$("#next-person");btn.disabled=true;renderTurn();$("#group-book").classList.remove("is-open");$("#group-poem-title").textContent="لحظه‌ای برای نیت";$("#group-poem-text").textContent="چند لحظه مکث کن…";status("در حال گشودن فال حافظ");try{const p=await getRandomFaal(fallbacks);results[turn]={name:people[turn],title:p.title,text:p.text,sourceUrl:p.sourceUrl};$("#group-poem-title").textContent="فالِ "+people[turn]+" · "+p.title;$("#group-poem-text").textContent=p.text;$("#group-poem-source").href=p.sourceUrl||"https://ganjoor.net";$("#group-book").classList.add("is-open");status(p.offlineFallback?"اتصال برقرار نشد؛ از غزل پشتیبان استفاده شد.":"فال از گنجور دریافت شد.");}catch{status("فال دریافت نشد؛ اتصال را بررسی کن و دوباره تلاش کن.");}finally{btn.disabled=false;}}
