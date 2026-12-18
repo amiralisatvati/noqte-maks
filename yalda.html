@@ -17,6 +17,11 @@
 <nav class="main-nav" aria-label="ناوبری اصلی"><a href="./" class="nav-link">خانه</a><a href="discover.html" class="nav-link">جست‌وجو</a><a href="#group-faal" class="nav-link">فال گروهی</a><a href="#night-stories" class="nav-link">قصهٔ شب</a><a href="#yalda-proverbs" class="nav-link">مثل‌های فارسی</a></nav>
 <div class="header-tools"><button class="button button-outline yalda-toggle" type="button" data-yalda-toggle aria-pressed="false">حالت یلدایی</button></div>
 </div></header>
+<nav class="yalda-quickbar" aria-label="میانبرهای شب یلدا">
+<button type="button" class="yalda-quick" data-yalda-quick="watermelon"><span aria-hidden="true">🍉</span><span>هندوانه</span></button>
+<button type="button" class="yalda-quick" data-yalda-quick="candle"><span aria-hidden="true">🕯️</span><span>شمع</span></button>
+<button type="button" class="yalda-quick" data-yalda-quick="sofre"><span aria-hidden="true">🍽️</span><span>سفرهٔ یلدا</span></button>
+</nav>
 <main class="yalda-main" id="main">
 <section class="yalda-hero"><div class="yalda-hero-glow" aria-hidden="true"></div>
 <p class="eyebrow"><span class="eyebrow-line"></span> یک شب، هزار خاطره</p><h1>به بلندای <em>یلدا</em></h1>
@@ -72,7 +77,7 @@
 <div class="group-setup" id="group-setup"><label for="group-names">نام همراهان <span>نام‌ها را با ویرگول جدا کن</span></label><textarea id="group-names" rows="2" placeholder="مثلاً: سارا، امیر، نازنین، علی"></textarea><button class="button button-yalda" id="start-group" type="button">شروع فال گروهی</button></div>
 <div class="group-session" id="group-session" hidden><div class="group-turn"><span class="mini-label">نوبت نیت</span><strong id="group-current-name">—</strong><span id="group-turn-count"></span></div>
 <div class="book-stage" id="group-book"><div class="book-cover"><span>✳</span><b>فال حافظ</b><small>نقطه‌مکث</small></div>
-<article class="group-poem" id="group-poem" aria-live="polite"><p class="group-poem-title" id="group-poem-title">غزل این نوبت</p><blockquote id="group-poem-text">برای گشودن فال، نیت کن.</blockquote><a id="group-poem-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع در گنجور ↗</a></article></div>
+<article class="group-poem" id="group-poem" aria-live="polite"><p class="group-poem-title" id="group-poem-title">غزل این نوبت</p><blockquote id="group-poem-text">برای گشودن فال، نیت کن.</blockquote><aside class="poem-interpretation" id="group-poem-interpretation" hidden></aside><a id="group-poem-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع در گنجور ↗</a><a class="yalda-donate" id="group-donate" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer" hidden>حمایت از نقطه‌مکث ☕</a></article></div>
 <div class="group-actions"><button class="button button-yalda" id="next-person" type="button">فال نفر بعدی</button><button class="button button-outline" id="share-group" type="button">کپی نتیجهٔ جمع</button><button class="button button-outline" id="reset-group" type="button">شروع دوباره</button></div><p class="group-status" id="group-status" role="status" aria-live="polite"></p></div>
 </section>
 <section class="night-panel reading-panel" id="shahnameh" aria-labelledby="shahnameh-title"><div class="section-heading"><p class="eyebrow">از دفتر حماسه</p><h2 id="shahnameh-title">چند بیت شاهنامه</h2><p>هر بار چند بیت تازه از شاهنامه؛ برای شنیدن صدای دیگری از فردوسی، گزیده را عوض کن.</p></div>
@@ -105,7 +110,7 @@
 <div class="section-heading"><p class="eyebrow">یک یادگاری برای فرستادن</p><h2 id="greeting-title">کارت تبریک یلدایی بساز</h2><p>نام دوستت را بنویس؛ با هر بار ساخت کارت، شعر، فونت و رنگ‌بندی تازه‌ای می‌گیری.</p></div>
 <div class="greeting-builder"><div class="greeting-fields"><label for="recipient-name">برای</label><input id="recipient-name" maxlength="28" placeholder="نام دوستت">
 <p class="greeting-hint">متن و طرح به‌صورت تصادفی انتخاب می‌شوند؛ می‌توانی چند بار کارت تازه بسازی.</p>
-<button class="button button-yalda" id="make-greeting" type="button">ساخت کارت تصادفی</button><div class="greeting-actions"><button class="button button-outline" id="download-greeting" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-greeting" type="button">اشتراک‌گذاری</button></div></div>
+<button class="button button-yalda" id="make-greeting" type="button">ساخت کارت تصادفی</button><div class="greeting-actions"><button class="button button-outline" id="download-greeting" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-greeting" type="button">اشتراک‌گذاری</button><a class="yalda-donate" id="card-donate" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer" hidden>حمایت از نقطه‌مکث ☕</a></div></div>
 <div class="greeting-preview"><canvas id="yalda-canvas" width="540" height="675" aria-label="پیش‌نمایش کارت تبریک یلدا"></canvas></div></div>
 </section>
 <footer class="yalda-footer"><p>بلندترین شب هم می‌گذرد؛ قصه و کلمه می‌مانند.</p><a href="resources.html">منابع و حقوق ↗</a> · <a href="./">بازگشت به دفتر نقطه‌مکث ↗</a></footer>
