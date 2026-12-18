@@ -229,3 +229,89 @@
 
 .yalda-hero-actions{position:relative;z-index:36;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
 .yalda-gathering-menu>summary{white-space:nowrap}
+
+/* Nastaliq headline type and B Nazanin-friendly reading typography. */
+@font-face{
+ font-family:"IranNastaliq";
+ src:url("../assets/fonts/IranNastaliq.ttf") format("truetype");
+ font-style:normal;font-weight:400;font-display:swap
+}
+.yalda-page{
+ --yalda-reading-font:"B Nazanin","BNazanin","Noto Naskh Arabic","Vazirmatn",Tahoma,serif;
+ --yalda-display-font:"IranNastaliq","B Nazanin","Noto Naskh Arabic",Tahoma,serif;
+ font-family:var(--yalda-reading-font);
+ font-size:17px
+}
+.yalda-page h1,.yalda-page h2,.yalda-page h3,
+.yalda-page .gathering-menu-title,.yalda-page .xp-table-core strong{
+ font-family:var(--yalda-display-font);font-weight:400
+}
+.yalda-hero h1{font-size:clamp(54px,7vw,78px);line-height:1.9;letter-spacing:0;padding:0 0 8px}
+.section-heading h2,.panel-copy h2{font-size:clamp(30px,4.2vw,43px);line-height:1.85}
+.yalda-page p,.yalda-page label,.yalda-page input,.yalda-page textarea,
+.yalda-page button,.yalda-page a,.yalda-page .story-card p{
+ font-family:var(--yalda-reading-font)
+}
+.yalda-page .classic-verse,.yalda-page .group-poem blockquote,
+.yalda-page .story-card blockquote,.yalda-page .xp-q,
+.yalda-page .xp-opt,.yalda-page .xp-read,.yalda-page .xp-reader-poem,
+.yalda-page .xp-reader-preview{
+ font-family:"B Nazanin","BNazanin","Noto Naskh Arabic","Vazirmatn",Tahoma,serif
+}
+
+/* A compact horizontal ribbon replaces the oversized hero still-life artwork. */
+.yalda-experience-ribbon{
+ position:relative;z-index:38;display:flex;align-items:center;gap:8px;
+ width:min(100%,1040px);max-width:100%;margin:24px auto 0;padding:7px;
+ border:1px solid rgba(226,189,120,.28);border-radius:18px;
+ background:linear-gradient(100deg,rgba(10,20,39,.88),rgba(40,29,53,.88));
+ box-shadow:0 14px 34px rgba(0,0,0,.2);backdrop-filter:blur(15px)
+}
+.yalda-experience-ribbon .yalda-gathering-menu{flex:0 0 auto;z-index:45}
+.yalda-experience-ribbon .yalda-gathering-menu>summary{
+ min-height:42px;padding:8px 13px;border-radius:12px;
+ border-color:rgba(226,189,120,.35);white-space:nowrap;
+ font-size:12px
+}
+.yalda-ribbon-track{
+ display:flex;flex:1 1 auto;min-width:0;gap:7px;overflow-x:auto;overflow-y:hidden;
+ padding:2px 2px 5px;scrollbar-width:thin;scrollbar-color:rgba(226,189,120,.42) transparent;
+ scroll-snap-type:x proximity;overscroll-behavior-inline:contain
+}
+.yalda-ribbon-track::-webkit-scrollbar{height:4px}
+.yalda-ribbon-track::-webkit-scrollbar-thumb{background:rgba(226,189,120,.35);border-radius:99px}
+.yalda-ribbon-item{
+ display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;
+ min-height:40px;padding:7px 12px;border:1px solid rgba(226,189,120,.17);
+ border-radius:12px;background:rgba(255,255,255,.035);color:#f2e3ce;
+ font:500 12px/1.5 var(--yalda-reading-font);white-space:nowrap;
+ scroll-snap-align:start;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s
+}
+.yalda-ribbon-item>span{font-size:17px;line-height:1}
+.yalda-ribbon-item b{font:500 12px/1.5 var(--yalda-reading-font)}
+.yalda-ribbon-item:hover,.yalda-ribbon-item:focus-visible{
+ background:rgba(226,189,120,.13);border-color:rgba(226,189,120,.55);
+ color:#fff0d6;outline:none;transform:translateY(-1px)
+}
+.yalda-ribbon-item:active{transform:scale(.97)}
+.yalda-ribbon-item[aria-pressed=true]{border-color:#e2bd78;background:rgba(226,189,120,.16)}
+.yalda-ribbon-item.is-activated{animation:ribbon-surprise .72s ease}
+@keyframes ribbon-surprise{0%,100%{box-shadow:0 0 0 rgba(248,211,148,0)}42%{box-shadow:0 0 0 4px rgba(248,211,148,.22),0 0 24px rgba(248,211,148,.2)}}
+.yalda-gathering-panel{width:min(580px,calc(100vw - 28px));padding:17px}
+.gathering-menu-desc{margin:0 0 13px;color:#d6c6b2;font-size:12px;line-height:1.8}
+.gathering-menu-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gathering-menu-links a{font-size:12px}
+.yalda-experience-ribbon .gathering-sound-toggle{font-size:14px;min-height:42px}
+@media(max-width:680px){
+ .yalda-experience-ribbon{width:calc(100% + 10px);margin:18px -5px 0;padding:6px;border-radius:14px;gap:6px}
+ .yalda-experience-ribbon .yalda-gathering-menu>summary{padding:7px 10px;font-size:11px;gap:5px}
+ .yalda-ribbon-track{gap:6px}
+ .yalda-ribbon-item{min-height:38px;padding:6px 10px;font-size:11px}
+ .yalda-ribbon-item b{font-size:11px}
+ .gathering-menu-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .yalda-gathering-panel{inset-inline-end:0;transform:none;width:min(520px,calc(100vw - 24px))}
+ .yalda-hero{min-height:0;padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .yalda-ribbon-item,.yalda-ribbon-item.is-activated,.yalda-quick-burst i{animation:none!important;transition:none!important}
+}
