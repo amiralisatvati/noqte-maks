@@ -13,6 +13,7 @@ const serviceWorker = await readFile(path.join(root, "sw.js"), "utf8");
 const stylesheet = await readFile(path.join(root, "css/style.css"), "utf8");
 const discoverScript = await readFile(path.join(root, "js/discover.js"), "utf8");
 const appScript = await readFile(path.join(root, "js/app.js"), "utf8");
+const hafezHome = home.slice(home.indexOf('id="hafez"'), home.indexOf('id="favorites"'));
 
 assert.equal(normalizeSearchText("  كِتاب   يَسْري "), "کتاب یسری");
 assert.equal(normalizeSearchText("يى ك"), "یی ک");
@@ -33,9 +34,13 @@ assert.equal(matchesDiscoveryFilters({
   searchableText: "شعری دربارهٔ آزادی"
 }), false);
 assert.ok(discoverScript.includes("matchesDiscoveryFilters"), "discover UI must use tested search logic");
-assert.ok(stylesheet.includes("@keyframes orbit-point"), "headings must have a subtle orbiting point");
-assert.ok(stylesheet.includes("offset-path: ellipse("), "orbit point must travel around the heading");
-assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"), "orbit animation must respect reduced-motion preferences");
+assert.ok(home.includes('<div class="stage">') && home.includes('<svg class="mandala"'), "the home quote must have a decorative mandala stage");
+assert.ok(stylesheet.includes("@keyframes spin") && stylesheet.includes("animation: spin 120s"), "the mandala must rotate slowly");
+assert.ok(stylesheet.includes("@keyframes pulse") && stylesheet.includes("@keyframes intent"), "the Hafez star must pulse and animate during intention");
+assert.ok(stylesheet.includes("translateY(10px) scale(.98)") && appScript.includes("}, 220);"), "the quote card must fade and move when content changes");
+assert.ok(hafezHome.includes('class="prompt-ornament star" id="star"'), "the Hafez intention star must be present");
+assert.ok(appScript.includes('faalStar: $("#star")') && appScript.includes('setTimeout(resolve, 1400)'), "the Hafez star animation must be triggered before loading a poem");
+assert.ok(stylesheet.includes("@media (prefers-reduced-motion: reduce)"), "decorative motion must respect reduced-motion preferences");
 assert.ok(stylesheet.includes("--bg: #17263f") && stylesheet.includes("--surface: #2a4160"), "the refreshed palette must be lighter than the previous midnight theme");
 assert.ok(serviceWorker.includes('"./discover.html"') && serviceWorker.includes('"./js/discover.js"') && serviceWorker.includes('"./js/discover-utils.js"'));
 assert.ok(!appScript.includes("ui.searchResults") && !appScript.includes("activePoet"), "home app must not depend on removed discovery controls");
@@ -75,4 +80,4 @@ const jsonLd = JSON.parse(jsonLdMatch[1]);
 assert.equal(jsonLd["@type"], "CollectionPage");
 assert.equal(jsonLd.url, "https://amiralisatvati.github.io/noqte-maks/discover.html");
 
-console.log("✓ Discovery page: SEO, static cards, Persian search, combined filters, service-worker cache and home-page isolation checked.");
+console.log("✓ Discovery SEO/search, lighter palette, mandala, quote transitions, Hafez intention animation and reduced-motion behavior checked.");
