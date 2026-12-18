@@ -24,5 +24,5 @@ assert.ok(css.includes(".wish-form")&&css.includes(".wish-card")&&css.includes("
 assert.ok(sql.includes("enable row level security")&&sql.includes("for insert")&&sql.includes("for select"),"database must use RLS for insert and select");
 assert.ok(sql.includes("2026-12-21 17:00:00+03:30"),"database must hide wishes until the Yalda reveal time");
 assert.ok(!/create policy.*for (update|delete)/is.test(sql),"public visitors must not receive update or delete policies");
-assert.ok(sw.includes("noqte-maks-v13")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
+assert.ok(sw.includes("noqte-maks-v14")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
 console.log("✓ Shared Yalda wish wall, delayed reveal, RLS policy, public-only config and safe rendering are wired.");
