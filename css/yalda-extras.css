@@ -42,3 +42,24 @@ canvas.xp-sky{width:100%;height:260px;border-radius:14px;background:linear-gradi
 .xp-plate .xp-chip-emoji{font-size:30px}
 .xp-plate:hover{border-color:rgba(226,189,120,.72);background:rgba(226,189,120,.1)}
 @media(max-width:520px){.xp-chip{padding:6px 10px}.xp-chip-label{font-size:12px}.xp-plate{width:62px;height:62px}.xp-plate .xp-chip-art{width:46px;height:46px}}
+
+
+/* More complete Yalda table and a genuinely readable single-poem mode. */
+.xp-items-intro{margin:0 auto;color:#d9cdbd;text-align:center;font-size:13px;line-height:1.9;max-width:680px}
+.xp-items{gap:9px}
+.xp-items-count{margin:0;text-align:center;color:#f0d19a;font-size:12px}
+.xp-table[data-empty=true]::after{content:"سفره‌ات هنوز چیده نشده";position:absolute;inset:0;display:grid;place-items:center;color:#d7c7b1;font-size:13px;pointer-events:none}
+.xp-chip{min-height:44px}
+.xp-chip[aria-pressed=true]{box-shadow:0 0 0 2px rgba(226,189,120,.12),0 5px 16px rgba(0,0,0,.12)}
+.xp-plate:focus-visible,.xp-chip:focus-visible{outline:2px solid #f3cf8d;outline-offset:3px}
+.xp-reader-dialog{max-height:88vh;overflow-y:auto;text-align:center;background:linear-gradient(145deg,#17223b,#251d35 62%,#312138);border-color:rgba(226,189,120,.58)}
+.xp-reader-title{margin:0;color:#ffe1ad;font-size:clamp(22px,4vw,30px)}
+.xp-reader-byline{margin:4px 0 16px;color:#c7b59d;font-size:12px}
+.xp-reader-poem{--reader-font-size:25px;white-space:pre-line;text-align:center;color:#f7e7cf;font:500 var(--reader-font-size)/2.15 "Noto Naskh Arabic",serif;line-height:2.15;margin:12px auto 22px;max-width:650px}
+.xp-reader-preview{margin:0 auto;color:#e8d2b2;text-align:center;font:500 clamp(18px,2.8vw,22px)/2 "Noto Naskh Arabic",serif}
+@media(max-width:560px){
+ .xp-chip{padding:6px 9px;min-height:40px}
+ .xp-chip-label{font-size:11px}
+ .xp-reader-dialog{padding:18px 14px}
+ .xp-reader-poem{line-height:2;font-size:calc(var(--reader-font-size)*.9)}
+}
