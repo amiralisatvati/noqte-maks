@@ -188,3 +188,8 @@
  .yalda-quick,.yalda-donate,.yalda-quick-toast{transition:none}
  .yalda-watermelon-art.is-surprise,.yalda-candle-art.is-surprise .yalda-flame,.xp-table.is-surprise,.yalda-quick-burst i{animation:none}
 }
+
+/* Typography: use the bundled Persian fonts consistently on the Yalda page. */
+.yalda-page{font-family:"Vazirmatn",Tahoma,sans-serif}
+.yalda-page h1,.yalda-page h2,.yalda-page h3,.yalda-quick{font-family:"Vazirmatn",Tahoma,sans-serif}
+.yalda-page .classic-verse,.yalda-page .group-poem blockquote,.yalda-page .story-card blockquote,.yalda-page .xp-q,.yalda-page .xp-read{font-family:"Noto Naskh Arabic","Aref Ruqaa",serif}
