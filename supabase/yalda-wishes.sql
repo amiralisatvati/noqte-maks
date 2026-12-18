@@ -1,6 +1,6 @@
--- Run this once in Supabase SQL Editor.
--- Wishes are accepted immediately, but SELECT is blocked until Yalda begins.
--- Initial reveal: 30 Azar 1405 / 21 Dec 2026 at 17:00 Asia/Tehran.
+-- Run the complete script again in Supabase SQL Editor to apply the name-only public wall.
+-- Anyone may submit a wish. Visitors can read the count and display names only.
+-- The wish column is deliberately not granted to anon/authenticated, even after Yalda.
 
 create table if not exists public.yalda_wishes (
   id uuid primary key default gen_random_uuid(),
@@ -13,8 +13,14 @@ create table if not exists public.yalda_wishes (
 );
 
 alter table public.yalda_wishes enable row level security;
+
+-- Remove the earlier table-wide SELECT grant, and any column-level SELECT grant.
 revoke all on table public.yalda_wishes from anon, authenticated;
-grant insert, select on table public.yalda_wishes to anon, authenticated;
+revoke select (id, display_name, wish, created_at) on table public.yalda_wishes from anon, authenticated;
+
+-- Insert only the two form fields. Public reads are limited to these three safe columns.
+grant insert (display_name, wish) on table public.yalda_wishes to anon, authenticated;
+grant select (id, display_name, created_at) on table public.yalda_wishes to anon, authenticated;
 
 drop policy if exists "Anyone may submit a Yalda wish" on public.yalda_wishes;
 create policy "Anyone may submit a Yalda wish"
@@ -28,11 +34,12 @@ with check (
 );
 
 drop policy if exists "Wishes become public on Yalda" on public.yalda_wishes;
-create policy "Wishes become public on Yalda"
+drop policy if exists "Public may see Yalda names only" on public.yalda_wishes;
+create policy "Public may see Yalda names only"
 on public.yalda_wishes
 for select
 to anon, authenticated
-using (now() >= timestamptz '2026-12-21 17:00:00+03:30');
+using (true);
 
 -- Do not create UPDATE or DELETE policies for public visitors.
--- For next year's Yalda, update the timestamp in this policy and in js/yalda-wishes.js.
+-- The wish text remains private before, during, and after Yalda.
