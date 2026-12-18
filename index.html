@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="color-scheme" content="dark">
   <title>نقطه‌مکث — برای لحظه‌هایی که به یک کلمه نیاز داری</title>
-  <meta name="description" content="نقطه‌مکث، دفتر کوچک دیجیتال برای کشف شعر و جمله‌های فارسی، جست‌وجوی آثار، نگه‌داشتن نوشته‌های محبوب و گرفتن فال حافظ از گنجور.">
+  <meta name="description" content="نقطه‌مکث، دفتر ادبی فارسی برای خواندن شعر و نوشته‌های کوتاه، دریافت فال حافظ، ذخیرهٔ متن‌های محبوب و مکثی میان کلمات.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="application-name" content="نقطه‌مکث">
   <meta name="author" content="Noqte Maks">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نقطه‌مکث">
   <meta property="og:title" content="نقطه‌مکث — برای لحظه‌هایی که به یک کلمه نیاز داری">
-  <meta property="og:description" content="دفتر کوچک دیجیتال برای کشف شعر، جمله‌های فارسی و فال حافظ.">
+  <meta property="og:description" content="دفتر ادبی فارسی برای خواندن شعر، نوشته‌های کوتاه و فال حافظ.">
   <meta property="og:url" content="https://amiralisatvati.github.io/noqte-maks/">
   <meta property="og:image" content="https://amiralisatvati.github.io/noqte-maks/assets/og-cover.png">
   <meta property="og:image:alt" content="نشان و هویت بصری نقطه‌مکث">
@@ -41,7 +41,7 @@
       </a>
       <nav class="main-nav" aria-label="ناوبری اصلی">
         <a href="#home" class="nav-link is-active">خانه</a>
-        <a href="#discover" class="nav-link">کشف کلمات</a>
+        <a href="discover.html" class="nav-link">جست‌وجو</a>
         <a href="#hafez" class="nav-link">فال حافظ</a>
         <a href="#favorites" class="nav-link">علاقه‌مندی‌ها</a>
         <a href="#about" class="nav-link">درباره</a>
@@ -108,7 +108,7 @@
           <button type="button" class="filter-chip" data-filter="طنز و کنایه" aria-pressed="false">طنز و کنایه</button>
         </div>
       </div>
-      <div class="hero-footnote"><span>۰۱</span> <span>هر بار، کلمه‌ای تازه</span><span class="footnote-line"></span><a href="#discover">بیشتر بخوان <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-footnote"><span>۰۱</span> <span>هر بار، کلمه‌ای تازه</span><span class="footnote-line"></span><a href="discover.html">جست‌وجو در نوشته‌ها <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="hafez-section page-section" id="hafez" aria-labelledby="hafez-title">
@@ -155,37 +155,6 @@
     </section>
 
 
-    <section class="section-block discover-section page-section" id="discover" aria-labelledby="discover-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">بگرد، پیدا کن، بمان</p>
-          <h2 id="discover-title">کشفِ کلمات</h2>
-          <p class="section-description">شاید چیزی که دنبالش هستی، همین نزدیکی باشد.</p>
-        </div>
-        <div class="search-box">
-          <span class="search-symbol" aria-hidden="true">⌕</span>
-          <label class="visually-hidden" for="search-input">جست‌وجو در شعرها و نویسندگان</label>
-          <input id="search-input" type="search" placeholder="جست‌وجوی شعر، شاعر یا کلمه…" autocomplete="off">
-          <kbd>جست‌وجو</kbd>
-        </div>
-        <label class="poet-filter-label" for="poet-filter">شاعر
-          <select id="poet-filter"><option value="all">همهٔ شاعران</option></select>
-        </label>
-      </div>
-      <div class="discovery-row">
-        <div class="discovery-note">
-          <span class="mini-label">پیشنهاد نقطه‌مکث</span>
-          <h3>از مسیر همیشگی بیرون بزن.</h3>
-          <p>یک متن از میان نوشته‌هایی که کمتر دیده‌ای، منتظر توست.</p>
-        </div>
-        <button class="button button-dark" id="discover-random" type="button">کشف اتفاقی <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="results-header"><span id="results-count">منتخب‌های نقطه‌مکث</span><span class="small-muted">محتواهای دارای منبع مشخص</span></div>
-      <div class="content-grid" id="search-results" aria-live="polite">
-        <p class="empty-state">در حال بارگذاری نوشته‌ها…</p>
-      </div>
-    </section>
-
     <section class="section-block favorites-section page-section" id="favorites" aria-labelledby="favorites-title">
       <div class="section-heading compact-heading">
         <div>
@@ -225,6 +194,7 @@
   <footer class="site-footer">
     <a class="brand footer-brand" href="#home"><img src="assets/logo/mark.svg" width="28" height="28" alt=""><span class="brand-word">نقطه‌مکث</span></a>
     <span>ساخته‌شده برای لحظه‌های مکث.</span>
+    <a href="discover.html">جست‌وجوی نوشته‌ها</a>
     <a href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع شعرها: گنجور ↗</a>
     <a href="resources.html">منابع و حقوق</a>
     <a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer">حمایت از نقطه‌مکث ☕</a>
@@ -251,7 +221,7 @@
   </dialog>
   <nav class="mobile-dock" aria-label="ناوبری موبایل">
     <a href="#home"><span aria-hidden="true">⌂</span><small>خانه</small></a>
-    <a href="#discover"><span aria-hidden="true">⌕</span><small>کشف</small></a>
+    <a href="discover.html" aria-label="رفتن به صفحهٔ جست‌وجو"><span aria-hidden="true">⌕</span><small>جست‌وجو</small></a>
     <a href="#hafez"><span aria-hidden="true">✳</span><small>فال</small></a>
     <a href="#favorites"><span aria-hidden="true">♡</span><small>علاقه‌ها</small></a>
     <a href="#about"><span aria-hidden="true">«</span><small>درباره</small></a>
@@ -284,9 +254,9 @@
 
   <script type="module">
     import("./js/app.js").catch(() => {
-      const area = document.querySelector("#search-results");
+      const area = document.querySelector(".quote-card");
       const message = document.createElement("p");
-      message.className = "empty-state";
+      message.className = "empty-state app-load-error";
       message.textContent = "بارگذاری برنامه ممکن نشد. صفحه را دوباره بارگذاری کن.";
       const retry = document.createElement("button");
       retry.type = "button";
