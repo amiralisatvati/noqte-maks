@@ -1,4 +1,4 @@
-const CACHE = "noqte-maks-v8";
+const CACHE = "noqte-maks-v9";
 const CORE = [
   "./", "./index.html", "./discover.html", "./resources.html", "./css/style.css",
   "./js/app.js", "./js/discover.js", "./js/discover-utils.js", "./js/data.js", "./js/hafez.js", "./js/share.js",
