@@ -80,6 +80,32 @@
   const consent = $('input[type="checkbox"]');
   const honey = $('.wish-honeypot');
   const submit = $('button[type="submit"]');
+  const promptTray = document.createElement('div');
+  promptTray.className = 'wish-prompts';
+  promptTray.setAttribute('role', 'group');
+  promptTray.setAttribute('aria-label', 'جمله‌های پیشنهادی برای شروع آرزو');
+  const promptLabel = document.createElement('span');
+  promptLabel.className = 'wish-prompts-label';
+  promptLabel.textContent = 'برای شروع:';
+  promptTray.append(promptLabel);
+  [
+    'امیدوارم روزهای روشن‌تری در پیش باشد.',
+    'آرزو دارم عزیزانم همیشه سلامت و دل‌آرام باشند.',
+    'کاش هیچ‌کس در این شب تنها نماند.'
+  ].forEach(text => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'wish-prompt';
+    button.textContent = text;
+    button.addEventListener('click', () => {
+      wish.value = text;
+      wish.dispatchEvent(new Event('input', { bubbles: true }));
+      wish.focus();
+      wish.setSelectionRange(wish.value.length, wish.value.length);
+    });
+    promptTray.append(button);
+  });
+  form.querySelector('.wish-char-count').before(promptTray);
   const setStatus = (message, kind = '') => {
     status.textContent = message;
     status.dataset.state = kind;
@@ -215,6 +241,8 @@
     title.textContent = 'آرزوهای آشکارشدهٔ یلدا';
     loadWall();
   } else if (configured) {
+    title.textContent = 'آرزوهایی که در یلدا آشکار می‌شوند';
+    note.textContent = 'آرزوها ثبت می‌شوند، اما برای حفظ غافلگیری تا زمان گشوده شدن آسمان نمایش داده نخواهند شد.';
     const revealTimer = window.setInterval(() => {
       if (Date.now() >= revealAt) {
         window.clearInterval(revealTimer);
