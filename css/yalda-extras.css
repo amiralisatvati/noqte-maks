@@ -81,7 +81,7 @@ canvas.xp-sky{
 .xp-chip-label{font-size:12px;text-align:right;line-height:1.55}
 .xp-table-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.85fr);gap:16px;align-items:center;width:min(100%,650px);margin:0 auto}
 .xp-table{width:min(100%,380px);min-width:0;justify-self:center;box-shadow:inset 0 0 28px rgba(255,213,160,.07),0 12px 26px rgba(0,0,0,.13)}
-.xp-plate{width:70px;height:70px;background:rgba(18,29,48,.65);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.xp-plate{width:70px;height:70px;background:rgba(18,29,48,.65);box-shadow:0 8px 18px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
 .xp-plate .xp-chip-art{width:54px;height:50px;flex-basis:54px}
 .xp-plate .xp-chip-emoji{font-size:34px}
 .xp-emoji-tray{
