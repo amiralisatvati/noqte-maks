@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#17263f">
   <meta name="color-scheme" content="dark">
   <title>نقطه‌مکث — برای لحظه‌هایی که به یک کلمه نیاز داری</title>
   <meta name="description" content="نقطه‌مکث، دفتر ادبی فارسی برای خواندن شعر و نوشته‌های کوتاه، دریافت فال حافظ، ذخیرهٔ متن‌های محبوب و مکثی میان کلمات.">
@@ -42,6 +42,7 @@
       <nav class="main-nav" aria-label="ناوبری اصلی">
         <a href="#home" class="nav-link is-active" aria-current="location">خانه</a>
         <a href="discover.html" class="nav-link">جست‌وجو</a>
+        <a href="yalda.html" class="nav-link">شب‌نشینی یلدا</a>
         <a href="#hafez" class="nav-link">فال حافظ</a>
         <a href="#favorites" class="nav-link">علاقه‌مندی‌ها</a>
         <a href="#about" class="nav-link">درباره</a>
@@ -61,6 +62,25 @@
         <p class="hero-description">به نقطه‌مکث خوش آمدی. اینجا می‌توانی میان شعرها، جمله‌ها و کلمات کمی مکث کنی.</p>
       </div>
 
+      <div class="stage">
+        <svg class="mandala" viewBox="0 0 200 200" fill="none" stroke="#8bdde9" stroke-width=".42" aria-hidden="true">
+          <defs><ellipse id="mandala-petal" cx="100" cy="42" rx="9" ry="38"/></defs>
+          <use href="#mandala-petal"/>
+          <use href="#mandala-petal" transform="rotate(30 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(60 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(90 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(120 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(150 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(180 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(210 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(240 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(270 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(300 100 100)"/>
+          <use href="#mandala-petal" transform="rotate(330 100 100)"/>
+          <circle cx="100" cy="100" r="62"/>
+          <circle cx="100" cy="100" r="80"/>
+          <circle cx="100" cy="100" r="96" stroke="#b7a5ff"/>
+        </svg>
       <article class="quote-card" aria-labelledby="content-text">
         <div class="card-topline">
           <span class="card-index">یک مکث، یک کلمه</span>
@@ -78,7 +98,13 @@
           <span class="brand-signature">نقطه‌مکث <b>·</b></span>
         </div>
       </article>
+      </div>
 
+      <aside class="yalda-home-card" aria-label="شمارش معکوس شب یلدا">
+        <div><span class="mini-label">قرارِ بلندترین شب سال</span><strong id="yalda-countdown">در حال محاسبه…</strong><small id="yalda-date-label">شب ۳۰ آذر</small></div>
+        <a href="yalda.html">ورود به شب‌نشینی یلدا ↗</a>
+        <button class="button button-outline" type="button" data-yalda-toggle aria-pressed="false">حالت یلدایی</button>
+      </aside>
       <div class="today-strip" aria-label="متن امروز">
         <div><span class="mini-label">پیشنهاد امروز</span><p id="today-date">یک مکث برای امروز</p></div>
         <button class="text-button" id="today-content" type="button">متن امروز را ببین ↗</button>
@@ -118,7 +144,7 @@
         <h2 id="hafez-title">فال حافظ بگیر</h2>
         <p class="hafez-intro">نیتی کن، لحظه‌ای آرام بگیر و بگذار حافظ با تو سخن بگوید.</p>
         <div class="hafez-prompt" id="hafez-prompt">
-          <span class="prompt-ornament" aria-hidden="true">✳</span>
+          <span class="prompt-ornament star" id="star" aria-hidden="true">✳</span>
           <p>نیت کن و برای گشودن فال کلیک کن.</p>
           <button class="button button-gold" id="get-faal" type="button">گرفتن فال <span aria-hidden="true">↗</span></button>
           <span class="small-muted light-muted">غزل تصادفی از API گنجور</span>
@@ -224,7 +250,7 @@
     <a href="discover.html" aria-label="رفتن به صفحهٔ جست‌وجو"><span aria-hidden="true">⌕</span><small>جست‌وجو</small></a>
     <a href="#hafez"><span aria-hidden="true">✳</span><small>فال</small></a>
     <a href="#favorites"><span aria-hidden="true">♡</span><small>علاقه‌ها</small></a>
-    <a href="#about"><span aria-hidden="true">«</span><small>درباره</small></a>
+    <a href="yalda.html"><span aria-hidden="true">✦</span><small>یلدا</small></a>
   </nav>
   <noscript><p class="noscript-note">برای نمایش شعرها، فال و تعامل‌های نقطه‌مکث، JavaScript را در مرورگر فعال کن.</p></noscript>
 
@@ -252,6 +278,7 @@
     <div class="dialog-actions"><button class="button button-primary" id="download-image" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-image" type="button">ارسال تصویر</button></div>
   </dialog>
 
+  <script type="module" src="js/site-mood.js"></script>
   <script type="module">
     import("./js/app.js").catch(() => {
       const area = document.querySelector(".quote-card");

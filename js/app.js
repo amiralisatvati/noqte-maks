@@ -39,6 +39,7 @@ const ui = {
   historyList: $("#history-list"),
   clearHistory: $("#clear-history"),
   faalPrompt: $("#hafez-prompt"),
+  faalStar: $("#star"),
   faalResult: $("#hafez-result"),
   getFaal: $("#get-faal"),
   hafezTitle: $("#hafez-poem-title"),
@@ -112,12 +113,31 @@ function setSource(target, item) {
   }
 }
 
+function revealQuoteWords(element, text) {
+  element.replaceChildren();
+  element.setAttribute("aria-label", text);
+  const parts = String(text).split(/(\s+)/u);
+  let wordIndex = 0;
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\s+$/u.test(part)) { element.append(document.createTextNode(part)); continue; }
+    const word = document.createElement("span");
+    word.className = "reveal-word";
+    word.style.setProperty("--word-index", String(wordIndex++));
+    word.textContent = part;
+    element.append(word);
+  }
+}
+
+let renderCurrentTimer = null;
+
 function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
   if (!item || typeof item.text !== "string") return;
   state.current = item;
+  if (renderCurrentTimer) window.clearTimeout(renderCurrentTimer);
   ui.quoteCard.classList.add("is-changing");
-  window.setTimeout(() => {
-    ui.quoteText.textContent = item.text;
+  renderCurrentTimer = window.setTimeout(() => {
+    revealQuoteWords(ui.quoteText, item.text);
     ui.quoteAuthor.textContent = item.author ? `— ${item.author}` : "";
     ui.quoteKind.textContent = getContentLabel(item);
     ui.quoteSerial.textContent = `NO. ${String(item.id).slice(-3).toUpperCase()}`;
@@ -127,7 +147,8 @@ function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
     ui.favoriteContent.title = isFavorite(item.id) ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها";
     ui.quoteText.style.fontSize = item.text.split("\n").filter(Boolean).length > 4 ? "21px" : "";
     ui.quoteCard.classList.remove("is-changing");
-  }, 130);
+    renderCurrentTimer = null;
+  }, 220);
   if (addToHistory) {
     addHistory(item);
     registerView(item.id);
@@ -399,6 +420,9 @@ function renderHafez(item, { history = true } = {}) {
   ui.hafezStatus.textContent = item.offlineFallback
     ? "اتصال زنده به گنجور برقرار نشد؛ این غزل از بانک محلیِ تأییدشده نمایش داده شده است."
     : "فال از گنجور دریافت شد.";
+  ui.faalResult.classList.remove("book-opening");
+  void ui.faalResult.offsetWidth;
+  ui.faalResult.classList.add("book-opening");
   if (history) addFaalHistory(item);
 }
 
@@ -406,10 +430,12 @@ async function handleFaal() {
   ui.getFaal.disabled = true;
   ui.newFaal.disabled = true;
   ui.hafezStatus.textContent = "چند لحظه برای نیت کردن…";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   ui.faalPrompt.classList.add("is-thinking");
+  ui.faalStar?.classList.add("intent");
   try {
-    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      await new Promise((resolve) => window.setTimeout(resolve, 1150));
+    if (!reduceMotion) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1400));
     }
     const item = await getRandomFaal(state.fallbacks);
     renderHafez(item);
@@ -418,6 +444,7 @@ async function handleFaal() {
     notify("ارتباط با گنجور برقرار نشد.");
   } finally {
     ui.faalPrompt.classList.remove("is-thinking");
+    ui.faalStar?.classList.remove("intent");
     ui.getFaal.disabled = false;
     ui.newFaal.disabled = false;
   }
@@ -551,6 +578,21 @@ function setupNavigation() {
     });
   }, { rootMargin: "-25% 0px -60% 0px" });
   sections.forEach((section) => observer.observe(section));
+}
+
+function setupQuoteSwipe() {
+  let startX = 0, startY = 0;
+  ui.quoteCard.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    startX = event.clientX; startY = event.clientY;
+  });
+  ui.quoteCard.addEventListener("pointerup", (event) => {
+    const dx = event.clientX - startX, dy = event.clientY - startY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      ui.quoteCard.classList.add("swipe-out");
+      window.setTimeout(() => { showRandom(); ui.quoteCard.classList.remove("swipe-out"); }, 170);
+    }
+  });
 }
 
 function bindEvents() {
@@ -690,6 +732,7 @@ async function init() {
   bindEvents();
   setupNavigation();
   setupMotion();
+  setupQuoteSwipe();
   await loadAndRender();
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
