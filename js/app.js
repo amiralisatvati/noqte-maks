@@ -666,6 +666,7 @@ async function loadAndRender() {
     notify(error.message || "خطا در بارگذاری اطلاعات.");
     return false;
   }
+  ui.quoteCard.querySelector(".load-retry")?.remove();
   renderStats();
   renderFavorites();
   renderHistory();
