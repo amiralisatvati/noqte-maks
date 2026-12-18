@@ -4,7 +4,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),read=f=>readFile(path.join(root,f),"utf8");
 const [html,css,js,mood,index,sw,sitemap,extraCss,extraJs,resources]=await Promise.all([read("yalda.html"),read("css/yalda.css"),read("js/yalda.js"),read("js/site-mood.js"),read("index.html"),read("sw.js"),read("sitemap.xml"),read("css/yalda-extras.css"),read("js/yalda-extras.js"),read("resources.html")]);
-for(const id of ["yalda-countdown","hourly-message","open-pomegranate","group-faal","shahnameh","night-stories","yalda-card","candle-toggle","greeting-verse","share-greeting"])assert.ok(html.includes('id="'+id+'"'),"missing Yalda feature: "+id);
+for(const id of ["yalda-countdown","hourly-message","open-pomegranate","group-faal","shahnameh","night-stories","yalda-card","candle-toggle","make-greeting","share-greeting","next-shahnameh","shahnameh-lines"])assert.ok(html.includes('id="'+id+'"'),"missing Yalda feature: "+id);
 for(const source of ["ganjoor.net/ferdousi/shahname/aghaz/sh1","ganjoor.net/saadi/golestan/gbab1/sh3","ganjoor.net/moulavi/masnavi/daftar1/sh2"])assert.ok(html.includes(source),"missing literary source: "+source);
 for(const feature of ["getRandomFaal","particles()","drawCard","candle-mode","is-open","getRandomFaal(fallbacks)"])assert.ok(js.includes(feature),"missing behavior: "+feature);
 assert.ok(mood.includes("p.month===9&&p.day===30"),"countdown must calculate 30 Azar in Persian calendar");
@@ -25,8 +25,10 @@ assert.ok(extraCss.includes(".xp-panel")&&extraCss.includes(".xp-sky")&&extraCss
 assert.ok(sw.includes("./js/yalda-extras.js")&&sw.includes("./css/yalda-extras.css"),"offline cache must include Yalda extras assets");
 assert.ok(html.includes('class="yalda-decor yalda-still-life"')&&html.includes("yalda-watermelon-art")&&html.includes("yalda-candle-art"),"hero must use calm illustrated watermelon and candle artwork instead of emoji decorations");
 assert.ok(css.includes(".yalda-still-life")&&css.includes(".yalda-flame")&&css.includes("prefers-reduced-motion"),"Yalda still-life art must be responsive and respect reduced motion");
-assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const drawObject=(g,it,x,y)=>")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'candle'"),"table builder must use vector artwork for watermelon and candle");
-assert.ok(extraCss.includes(".xp-chip-art svg")&&extraCss.includes(".xp-plate .xp-chip-art"),"table controls must display the vector fruit and candle artwork");
+assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const drawObject=(g,it,x,y)=>")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'pomegranate'")&&extraJs.includes("icon:'candle'"),"table builder must use vector artwork for watermelon, pomegranate and candle");
+assert.ok(extraJs.includes("function reader()")&&extraJs.includes("غزل کامل")&&extraJs.includes("saadi/mavaez/ghazal2/sh13"),"reader mode must show one complete poem rather than isolated couplets");
+assert.ok(extraJs.includes("خرمالو و مرکبات")&&extraJs.includes("لبو و کدو")&&extraJs.includes("آینه"),"Yalda table must include seasonal foods and traditional objects");
+assert.ok(extraCss.includes(".xp-chip-art svg")&&extraCss.includes(".xp-plate .xp-chip-art")&&extraCss.includes(".xp-reader-poem"),"table controls and complete-poem reading mode must be styled");
 
 
 assert.ok(html.includes('id="yalda-proverbs"'),"Yalda must include the Persian proverb collection");
@@ -35,4 +37,7 @@ assert.ok(html.includes("fa.wikiquote.org/wiki/ضرب‌المثل‌های_فا
 assert.ok(resources.includes("ganjoor.net/faq")&&resources.includes("ganjoor-data")&&resources.includes("MasalBench")&&resources.includes("GPL-2.0")&&resources.includes("CC BY-SA 4.0"),"resources page must document the selected sources and rights status");
 assert.ok(sitemap.includes("https://amiralisatvati.github.io/noqte-maks/resources.html"),"resources page must be listed in sitemap");
 
-console.log("✓ Yalda countdown, themes, group Faal, extras, proverb attributions, resource guide, pomegranate, candlelight, particles, literature and share card are wired.");
+assert.ok(html.includes('id="shahnameh-lines"')&&html.includes('id="next-shahnameh"'),"Shahnameh section must support random verse refresh");
+assert.ok(js.includes("showRandomShahnameh")&&js.includes("CARD_POEMS")&&js.includes("CARD_FONTS")&&js.includes("newCard()"),"Shahnameh verses and greeting card text/font/theme must be randomized");
+assert.ok(html.includes("شعر، فونت و رنگ‌بندی تازه")&&!html.includes('id="greeting-verse"'),"greeting card must explain random text and style instead of a fixed select");
+console.log("✓ Yalda poetry randomizer, complete reading mode, richer table, animated extras and random card generator are wired.");
