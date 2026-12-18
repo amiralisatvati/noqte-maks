@@ -40,7 +40,45 @@ if(actions){
   addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("reading-on"))set(false);});
 }
 
-/* 3) قالب‌های کارت تبریک */
+/* 3) قالب، قلم و متن تصادفی کارت تبریک */
+const verse=$("#greeting-verse");
+if(verse){
+  const themes={
+    night:["#321c32","#6b293e","#1c2b43"],
+    anar:["#3a0d1a","#8e1f3a","#2a0a14"],
+    aurora:["#0d2a3a","#1f6b6b","#2b1c4a"],
+    gold:["#2b2112","#6b4a1c","#1c1a14"]
+  };
+  const fonts={
+    vazir:'"Vazirmatn",Tahoma,sans-serif',
+    naskh:'"Noto Naskh Arabic",serif',
+    aref:'"Aref Ruqaa",serif',
+    tahoma:'Tahoma,sans-serif'
+  };
+  const controls=document.createElement("div");
+  controls.className="greeting-style-controls";
+  controls.innerHTML='<label for="greeting-theme">قالب رنگی</label><select id="greeting-theme"><option value="night">شب یلدا</option><option value="anar">اناری</option><option value="aurora">شفق</option><option value="gold">زرین</option></select><label for="greeting-font">فونت نوشته</label><select id="greeting-font"><option value="vazir">وزیرمتن</option><option value="naskh">نسخ</option><option value="aref">عارف</option><option value="tahoma">Tahoma</option></select>';
+  const surprise=document.createElement("button");
+  surprise.type="button";surprise.className="button button-outline greeting-random";
+  surprise.textContent="تصادفی‌سازی متن و ظاهر";
+  verse.after(controls);controls.append(surprise);
+  const theme=$("#greeting-theme"),font=$("#greeting-font");
+  const apply=()=>{
+    window.__yaldaTheme=themes[theme.value]||themes.night;
+    window.__yaldaFont=fonts[font.value]||fonts.vazir;
+    $("#make-greeting")?.click();
+  };
+  theme.addEventListener("change",apply);font.addEventListener("change",apply);
+  surprise.addEventListener("click",()=>{
+    if(verse.options.length>1)verse.selectedIndex=Math.floor(Math.random()*verse.options.length);
+    const themeKeys=Object.keys(themes),fontKeys=Object.keys(fonts);
+    theme.value=themeKeys[Math.floor(Math.random()*themeKeys.length)];
+    font.value=fontKeys[Math.floor(Math.random()*fontKeys.length)];
+    apply();
+  });
+  window.__yaldaTheme=themes.night;window.__yaldaFont=fonts.vazir;
+  $("#make-greeting")?.click();
+}
 const verse=$("#greeting-verse");
 if(verse){
   const themes={night:["#321c32","#6b293e","#1c2b43"],anar:["#3a0d1a","#8e1f3a","#2a0a14"],aurora:["#0d2a3a","#1f6b6b","#2b1c4a"],gold:["#2b2112","#6b4a1c","#1c1a14"]};
