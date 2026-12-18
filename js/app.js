@@ -39,6 +39,7 @@ const ui = {
   historyList: $("#history-list"),
   clearHistory: $("#clear-history"),
   faalPrompt: $("#hafez-prompt"),
+  faalStar: $("#star"),
   faalResult: $("#hafez-result"),
   getFaal: $("#get-faal"),
   hafezTitle: $("#hafez-poem-title"),
@@ -112,11 +113,14 @@ function setSource(target, item) {
   }
 }
 
+let renderCurrentTimer = null;
+
 function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
   if (!item || typeof item.text !== "string") return;
   state.current = item;
+  if (renderCurrentTimer) window.clearTimeout(renderCurrentTimer);
   ui.quoteCard.classList.add("is-changing");
-  window.setTimeout(() => {
+  renderCurrentTimer = window.setTimeout(() => {
     ui.quoteText.textContent = item.text;
     ui.quoteAuthor.textContent = item.author ? `— ${item.author}` : "";
     ui.quoteKind.textContent = getContentLabel(item);
@@ -127,7 +131,8 @@ function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
     ui.favoriteContent.title = isFavorite(item.id) ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها";
     ui.quoteText.style.fontSize = item.text.split("\n").filter(Boolean).length > 4 ? "21px" : "";
     ui.quoteCard.classList.remove("is-changing");
-  }, 130);
+    renderCurrentTimer = null;
+  }, 220);
   if (addToHistory) {
     addHistory(item);
     registerView(item.id);
@@ -406,10 +411,12 @@ async function handleFaal() {
   ui.getFaal.disabled = true;
   ui.newFaal.disabled = true;
   ui.hafezStatus.textContent = "چند لحظه برای نیت کردن…";
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   ui.faalPrompt.classList.add("is-thinking");
+  ui.faalStar?.classList.add("intent");
   try {
-    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      await new Promise((resolve) => window.setTimeout(resolve, 1150));
+    if (!reduceMotion) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1400));
     }
     const item = await getRandomFaal(state.fallbacks);
     renderHafez(item);
@@ -418,6 +425,7 @@ async function handleFaal() {
     notify("ارتباط با گنجور برقرار نشد.");
   } finally {
     ui.faalPrompt.classList.remove("is-thinking");
+    ui.faalStar?.classList.remove("intent");
     ui.getFaal.disabled = false;
     ui.newFaal.disabled = false;
   }
