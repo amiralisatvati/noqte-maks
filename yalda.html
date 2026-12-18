@@ -17,18 +17,41 @@
 <nav class="main-nav" aria-label="ناوبری اصلی"><a href="./" class="nav-link">خانه</a><a href="discover.html" class="nav-link">جست‌وجو</a><a href="#group-faal" class="nav-link">فال گروهی</a><a href="#night-stories" class="nav-link">قصهٔ شب</a><a href="#yalda-proverbs" class="nav-link">مثل‌های فارسی</a></nav>
 <div class="header-tools"><button class="button button-outline yalda-toggle" type="button" data-yalda-toggle aria-pressed="false">حالت یلدایی</button></div>
 </div></header>
-<nav class="yalda-quickbar" aria-label="میانبرهای شب یلدا">
-<button type="button" class="yalda-quick" data-yalda-quick="watermelon"><span aria-hidden="true">🍉</span><span>هندوانه</span></button>
-<button type="button" class="yalda-quick" data-yalda-quick="candle"><span aria-hidden="true">🕯️</span><span>شمع</span></button>
-<button type="button" class="yalda-quick" data-yalda-quick="sofre"><span aria-hidden="true">🍽️</span><span>سفرهٔ یلدا</span></button>
-</nav>
 <main class="yalda-main" id="main">
 <section class="yalda-hero"><div class="yalda-hero-glow" aria-hidden="true"></div>
 <p class="eyebrow"><span class="eyebrow-line"></span> یک شب، هزار خاطره</p><h1>به بلندای <em>یلدا</em></h1>
 <p class="yalda-lead">برای شبی که قصه‌ها طولانی‌ترند، شعرها نزدیک‌تر و کنار هم بودن، گرم‌تر.</p>
 <div class="yalda-countdown" aria-live="polite"><span class="countdown-label">تا شب یلدا</span><strong id="yalda-countdown">در حال محاسبه…</strong><span id="yalda-date-label" class="muted">شب ۳۰ آذر</span></div>
 <p id="hourly-message" class="hourly-message">هر ساعتی از شب، قصه‌ای برای خودش دارد.</p>
-<div class="yalda-hero-actions"><a class="button button-yalda" href="#group-faal">شروع شب‌نشینی <span aria-hidden="true">↘</span></a><button class="button button-outline" id="candle-toggle" type="button" aria-pressed="false">روشن کردن شمع</button></div>
+<div class="yalda-hero-actions">
+<a class="button button-yalda" href="#group-faal">شروع شب‌نشینی <span aria-hidden="true">↘</span></a>
+<button class="button button-outline" id="candle-toggle" type="button" aria-pressed="false">روشن کردن شمع</button>
+<details class="yalda-gathering-menu">
+<summary class="button button-outline"><span aria-hidden="true">✦</span> امکانات شب‌نشینی <span class="gathering-caret" aria-hidden="true">⌄</span></summary>
+<div class="yalda-gathering-panel">
+<p class="gathering-menu-title">یک شب، چند تجربه</p>
+<div class="gathering-menu-actions">
+<button type="button" data-yalda-quick="watermelon">🍉 هندوانه</button>
+<button type="button" data-yalda-quick="pomegranate">❤️ انار</button>
+<button type="button" data-yalda-quick="candle">🕯️ شمع</button>
+<button type="button" data-yalda-quick="sofre">🍽️ سفرهٔ یلدا</button>
+</div>
+<div class="gathering-menu-links">
+<a href="#group-faal">📖 فال گروهی</a>
+<a href="#shahnameh">⚔️ شاهنامه</a>
+<a href="#night-stories">📜 قصه‌ها</a>
+<a href="#yalda-proverbs">💬 مثل‌ها</a>
+<a href="#xp-reader">🎼 حالت خواندن</a>
+<a href="#xp-quiz">🎯 بازی یلدایی</a>
+<a href="#xp-mem">💭 خاطره‌ها</a>
+<a href="#xp-sky">🌌 آسمان آرزوها</a>
+<a href="#xp-plan">🕰️ برنامهٔ شب</a>
+<a href="#yalda-card">💌 کارت تبریک</a>
+</div>
+<button class="gathering-sound-toggle" type="button" data-sound-toggle aria-pressed="true">🔊 صدا روشن است</button>
+</div>
+</details>
+</div>
 <div class="yalda-decor yalda-still-life" role="group" aria-label="تصویرهای سفرهٔ یلدا">
 <figure class="yalda-object yalda-watermelon-art">
 <svg viewBox="0 0 220 160" aria-hidden="true" focusable="false">
