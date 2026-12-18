@@ -163,7 +163,7 @@ const CARD_POEMS=[
  {text:"شب اگر طولانی‌ست، به روشنایی یک دانه امید می‌بندیم.",by:"نقطه‌مکث",url:""},
  {text:"بلندترین شب هم می‌گذرد؛ قصه و کلمه می‌مانند.",by:"نقطه‌مکث",url:""}
 ];
-const CARD_FONTS=['"Aref Ruqaa"','"Noto Naskh Arabic"','"Vazirmatn"'];
+const CARD_FONTS=['"IranNastaliq"','"B Nazanin"','"Aref Ruqaa"','"Noto Naskh Arabic"','"Vazirmatn"'];
 const CARD_TITLES=['شب یلدا مبارک','بلندترین شب، دل‌های نزدیک','یلدا؛ بهانهٔ کنار هم بودن'];
 const CARD_THEMES=[
  {top:'#321c32',mid:'#6b293e',bottom:'#1c2b43',gold:'#f3c77f',text:'#f7e7d2',soft:'#edcf9f',border:'rgba(238,195,126,.76)'},
