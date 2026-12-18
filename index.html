@@ -88,6 +88,7 @@
         <button class="icon-button" id="favorite-content" type="button" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false" title="افزودن به علاقه‌مندی‌ها"><span aria-hidden="true">♡</span></button>
         <button class="icon-button" id="image-content" type="button" aria-label="ساخت کارت تصویری" title="ساخت کارت تصویری"><span aria-hidden="true">▧</span></button>
       </div>
+      <div class="collection-stats" aria-label="آمار دفتر نقطه‌مکث"><span><strong>۳۵</strong> نوشته و شعر</span><i></i><span><strong>۵</strong> صدای ادبی</span><i></i><span>یک جای کوچک برای مکث</span></div>
       <div class="filter-wrap">
         <span class="filter-label">حس و حال این لحظه</span>
         <div class="category-filters" id="category-filters" role="group" aria-label="فیلتر محتوای تصادفی">
@@ -105,6 +106,44 @@
       </div>
       <div class="hero-footnote"><span>۰۱</span> <span>هر بار، کلمه‌ای تازه</span><span class="footnote-line"></span><a href="#discover">بیشتر بخوان <span aria-hidden="true">↓</span></a></div>
     </section>
+
+    <section class="hafez-section page-section" id="hafez" aria-labelledby="hafez-title">
+      <div class="hafez-side-mark" aria-hidden="true">ح</div>
+      <div class="hafez-content">
+        <p class="eyebrow light-eyebrow">از دفتر غزل‌ها</p>
+        <h2 id="hafez-title">فال حافظ بگیر</h2>
+        <p class="hafez-intro">نیتی کن، لحظه‌ای آرام بگیر و بگذار حافظ با تو سخن بگوید.</p>
+        <div class="hafez-prompt" id="hafez-prompt">
+          <span class="prompt-ornament" aria-hidden="true">✳</span>
+          <p>نیت کن و برای گشودن فال کلیک کن.</p>
+          <button class="button button-gold" id="get-faal" type="button">گرفتن فال <span aria-hidden="true">↗</span></button>
+          <span class="small-muted light-muted">غزل تصادفی از API گنجور</span>
+        </div>
+        <div class="hafez-result" id="hafez-result" hidden>
+          <div class="hafez-result-head">
+            <div><span class="mini-label light-muted">غزل تو</span><h3 id="hafez-poem-title">—</h3></div>
+            <span class="offline-label" id="hafez-mode" hidden>نسخهٔ محلی پشتیبان</span>
+          </div>
+          <div class="hafez-poem" id="hafez-poem-text" tabindex="0"></div>
+          <div class="hafez-credit"><span>حافظ شیرازی</span><a id="hafez-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">مشاهده در گنجور ↗</a></div>
+          <details class="interpretation-details" id="interpretation-details">
+            <summary>تعبیر این فال</summary>
+            <p id="hafez-interpretation">برای این غزل هنوز تعبیرِ مستقل و قابل استنادی در بانک نقطه‌مکث ثبت نشده است. به همین دلیل، تعبیر تصادفی یا ساختگی نمایش داده نمی‌شود.</p>
+          </details>
+          <div class="hafez-actions">
+            <button class="button button-gold" id="new-faal" type="button">فال تازه</button>
+            <button class="button button-light-outline" id="copy-faal" type="button">کپی متن</button>
+            <button class="button button-light-outline" id="share-faal" type="button">اشتراک‌گذاری</button>
+            <button class="button button-light-outline" id="print-faal" type="button">چاپ</button>
+            <button class="button button-light-outline" id="favorite-faal" type="button" aria-pressed="false">♡ ذخیره فال</button>
+          </div>
+          <div class="faal-history"><span class="mini-label light-muted">فال‌های قبلی این نشست</span><div id="faal-history-list"></div></div>
+        </div>
+        <p class="hafez-status" id="hafez-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="hafez-footer"><span>حافظ، برای هر لحظه یک آینه</span><span class="hafez-footer-line"></span><span>NOQTE MAKS</span></div>
+    </section>
+
 
     <section class="section-block discover-section page-section" id="discover" aria-labelledby="discover-title">
       <div class="section-heading">
@@ -152,43 +191,6 @@
       </div>
     </section>
 
-    <section class="hafez-section page-section" id="hafez" aria-labelledby="hafez-title">
-      <div class="hafez-side-mark" aria-hidden="true">ح</div>
-      <div class="hafez-content">
-        <p class="eyebrow light-eyebrow">از دفتر غزل‌ها</p>
-        <h2 id="hafez-title">فال حافظ بگیر</h2>
-        <p class="hafez-intro">نیتی کن، لحظه‌ای آرام بگیر و بگذار حافظ با تو سخن بگوید.</p>
-        <div class="hafez-prompt" id="hafez-prompt">
-          <span class="prompt-ornament" aria-hidden="true">✳</span>
-          <p>نیت کن و برای گشودن فال کلیک کن.</p>
-          <button class="button button-gold" id="get-faal" type="button">گرفتن فال <span aria-hidden="true">↗</span></button>
-          <span class="small-muted light-muted">غزل تصادفی از API گنجور</span>
-        </div>
-        <div class="hafez-result" id="hafez-result" hidden>
-          <div class="hafez-result-head">
-            <div><span class="mini-label light-muted">غزل تو</span><h3 id="hafez-poem-title">—</h3></div>
-            <span class="offline-label" id="hafez-mode" hidden>نسخهٔ محلی پشتیبان</span>
-          </div>
-          <div class="hafez-poem" id="hafez-poem-text" tabindex="0"></div>
-          <div class="hafez-credit"><span>حافظ شیرازی</span><a id="hafez-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">مشاهده در گنجور ↗</a></div>
-          <details class="interpretation-details" id="interpretation-details">
-            <summary>تعبیر این فال</summary>
-            <p id="hafez-interpretation">برای این غزل هنوز تعبیرِ مستقل و قابل استنادی در بانک نقطه‌مکث ثبت نشده است. به همین دلیل، تعبیر تصادفی یا ساختگی نمایش داده نمی‌شود.</p>
-          </details>
-          <div class="hafez-actions">
-            <button class="button button-gold" id="new-faal" type="button">فال تازه</button>
-            <button class="button button-light-outline" id="copy-faal" type="button">کپی متن</button>
-            <button class="button button-light-outline" id="share-faal" type="button">اشتراک‌گذاری</button>
-            <button class="button button-light-outline" id="print-faal" type="button">چاپ</button>
-            <button class="button button-light-outline" id="favorite-faal" type="button" aria-pressed="false">♡ ذخیره فال</button>
-          </div>
-          <div class="faal-history"><span class="mini-label light-muted">فال‌های قبلی این نشست</span><div id="faal-history-list"></div></div>
-        </div>
-        <p class="hafez-status" id="hafez-status" role="status" aria-live="polite"></p>
-      </div>
-      <div class="hafez-footer"><span>حافظ، برای هر لحظه یک آینه</span><span class="hafez-footer-line"></span><span>NOQTE MAKS</span></div>
-    </section>
-
     <section class="about-section page-section" id="about" aria-labelledby="about-title">
       <div class="about-mark" aria-hidden="true">«</div>
       <div class="about-copy">
@@ -197,6 +199,7 @@
         <p>نقطه‌مکث یک دفتر کوچک دیجیتال است برای پیدا کردن همان یک بیت، یک جمله یا یک غزل که شاید در لحظه‌ای خاص به آن نیاز داشته باشی. نه قرار است چیزی را توضیح بدهد و نه عجله‌ای برای تمام‌شدن دارد.</p>
         <p class="about-signature">برای لحظه‌هایی که به یک کلمه نیاز داری.</p>
       </div>
+      <div class="support-card"><span class="mini-label">اگر اینجا برایت مکثی ساخت</span><strong>ادامهٔ این دفتر با همراهی تو ممکن می‌شود.</strong><p>اگر دوست داشتی از ادامهٔ نقطه‌مکث حمایت کنی، می‌توانی یک قهوه مهمانمان کنی.</p><a class="support-link" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer">دعوت به یک قهوه <span aria-hidden="true">↗</span></a></div>
       <div class="about-side-note"><span>یک نفس عمیق</span><span class="side-line"></span><span>و ادامه بده.</span></div>
     </section>
   </main>
@@ -205,6 +208,7 @@
     <a class="brand footer-brand" href="#home"><img src="assets/logo/mark.svg" width="28" height="28" alt=""><span class="brand-word">نقطه‌مکث</span></a>
     <span>ساخته‌شده برای لحظه‌های مکث.</span>
     <a href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع شعرها: گنجور ↗</a>
+    <a href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer">حمایت از نقطه‌مکث ☕</a>
     <span class="footer-year">© <span id="current-year"></span></span>
   </footer>
 
