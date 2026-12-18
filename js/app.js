@@ -113,6 +113,22 @@ function setSource(target, item) {
   }
 }
 
+function revealQuoteWords(element, text) {
+  element.replaceChildren();
+  element.setAttribute("aria-label", text);
+  const parts = String(text).split(/(\s+)/u);
+  let wordIndex = 0;
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\s+$/u.test(part)) { element.append(document.createTextNode(part)); continue; }
+    const word = document.createElement("span");
+    word.className = "reveal-word";
+    word.style.setProperty("--word-index", String(wordIndex++));
+    word.textContent = part;
+    element.append(word);
+  }
+}
+
 let renderCurrentTimer = null;
 
 function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
@@ -121,7 +137,7 @@ function renderCurrent(item, { addToHistory = true, scroll = false } = {}) {
   if (renderCurrentTimer) window.clearTimeout(renderCurrentTimer);
   ui.quoteCard.classList.add("is-changing");
   renderCurrentTimer = window.setTimeout(() => {
-    ui.quoteText.textContent = item.text;
+    revealQuoteWords(ui.quoteText, item.text);
     ui.quoteAuthor.textContent = item.author ? `— ${item.author}` : "";
     ui.quoteKind.textContent = getContentLabel(item);
     ui.quoteSerial.textContent = `NO. ${String(item.id).slice(-3).toUpperCase()}`;
@@ -404,6 +420,9 @@ function renderHafez(item, { history = true } = {}) {
   ui.hafezStatus.textContent = item.offlineFallback
     ? "اتصال زنده به گنجور برقرار نشد؛ این غزل از بانک محلیِ تأییدشده نمایش داده شده است."
     : "فال از گنجور دریافت شد.";
+  ui.faalResult.classList.remove("book-opening");
+  void ui.faalResult.offsetWidth;
+  ui.faalResult.classList.add("book-opening");
   if (history) addFaalHistory(item);
 }
 
@@ -561,6 +580,21 @@ function setupNavigation() {
   sections.forEach((section) => observer.observe(section));
 }
 
+function setupQuoteSwipe() {
+  let startX = 0, startY = 0;
+  ui.quoteCard.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    startX = event.clientX; startY = event.clientY;
+  });
+  ui.quoteCard.addEventListener("pointerup", (event) => {
+    const dx = event.clientX - startX, dy = event.clientY - startY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      ui.quoteCard.classList.add("swipe-out");
+      window.setTimeout(() => { showRandom(); ui.quoteCard.classList.remove("swipe-out"); }, 170);
+    }
+  });
+}
+
 function bindEvents() {
   ui.nextContent.addEventListener("click", showRandom);
   ui.filters.addEventListener("click", (event) => {
@@ -698,6 +732,7 @@ async function init() {
   bindEvents();
   setupNavigation();
   setupMotion();
+  setupQuoteSwipe();
   await loadAndRender();
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
