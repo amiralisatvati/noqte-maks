@@ -3,7 +3,7 @@ name: Publish project source
 on:
   push:
     paths:
-      - "noqte-maks-site.tar.gz"
+      - ".publish/ready"
   workflow_dispatch:
 
 permissions:
@@ -18,10 +18,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Unpack website files
+      - name: Rebuild and unpack site archive
         run: |
-          tar -xzf noqte-maks-site.tar.gz -C .
-          rm noqte-maks-site.tar.gz
+          cat .publish/chunk-*.b64 | base64 --decode > /tmp/noqte-maks-site.tar.gz
+          tar -xzf /tmp/noqte-maks-site.tar.gz -C .
+          rm -rf .publish
 
       - name: Commit website files
         run: |
