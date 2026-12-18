@@ -1,4 +1,4 @@
-import { loadLocalContent, loadHafezFallbacks, loadInterpretations, searchContent, getContentLabel } from "./data.js";
+import { loadLocalContent, loadHafezFallbacks, loadInterpretations, getContentLabel } from "./data.js";
 import {
   getFavorites, saveFavorite, removeFavorite, getHistory, addHistory,
   clearHistory, registerView, isFavorite
@@ -16,7 +16,6 @@ const state = {
   current: null,
   currentFaal: null,
   activeFilter: "all",
-  activePoet: "all",
   recentIds: [],
   faalHistory: [],
   toastTimer: null,
@@ -35,10 +34,6 @@ const ui = {
   favoriteContent: $("#favorite-content"),
   imageContent: $("#image-content"),
   filters: $("#category-filters"),
-  searchInput: $("#search-input"),
-  searchResults: $("#search-results"),
-  resultsCount: $("#results-count"),
-  discoverRandom: $("#discover-random"),
   favoritesList: $("#favorites-list"),
   favoritesCount: $("#favorites-count"),
   historyList: $("#history-list"),
@@ -51,7 +46,6 @@ const ui = {
   hafezSource: $("#hafez-source"),
   hafezMode: $("#hafez-mode"),
   hafezStatus: $("#hafez-status"),
-  poetFilter: $("#poet-filter"),
   focusButton: $("#focus-content"),
   focusDialog: $("#focus-dialog"),
   focusText: $("#focus-text"),
@@ -166,14 +160,6 @@ function renderStats() {
   if (authorStat) authorStat.textContent = poets.size.toLocaleString("fa-IR");
 }
 
-function renderPoetOptions() {
-  const current = state.activePoet;
-  ui.poetFilter.replaceChildren(new Option("همهٔ شاعران", "all"));
-  const poets = [...new Set(state.items.filter((item) => item.verified === true).map((item) => item.author))].sort((a,b) => a.localeCompare(b, "fa"));
-  poets.forEach((poet) => ui.poetFilter.add(new Option(poet, poet)));
-  ui.poetFilter.value = poets.includes(current) ? current : "all";
-}
-
 function showToday() {
   if (!state.items.length) return;
   const now = new Date();
@@ -263,21 +249,6 @@ function createTile(item, { favorite = false } = {}) {
   credit.append(author, actions);
   article.append(meta, text, credit);
   return article;
-}
-
-function renderResults(items = filteredItems()) {
-  ui.searchResults.replaceChildren();
-  ui.resultsCount.textContent = `${items.length.toLocaleString("fa-IR")} نوشته`;
-  if (!items.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty-state";
-    empty.textContent = "چیزی با این مشخصات پیدا نشد. واژهٔ دیگری را امتحان کن.";
-    ui.searchResults.append(empty);
-    return;
-  }
-  const fragment = document.createDocumentFragment();
-  items.forEach((item) => fragment.append(createTile(item)));
-  ui.searchResults.append(fragment);
 }
 
 function downloadFavorites() {
@@ -380,7 +351,7 @@ function selectFilter(filter) {
     button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
-  renderResults();
+  showRandom();
 }
 
 function openShareDialog(item) {
@@ -542,6 +513,27 @@ async function openSharedItem() {
   return false;
 }
 
+function setupMotion() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(
+    ".hero-copy, .quote-card, .today-strip, .collection-stats, .filter-wrap, .hafez-content, .favorites-section, .about-section, .support-card"
+  );
+  if (!targets.length) return;
+  document.body.classList.add("motion-ready");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  targets.forEach((target) => {
+    target.classList.add("motion-reveal");
+    observer.observe(target);
+  });
+}
+
 function setupNavigation() {
   const links = [...document.querySelectorAll(".nav-link")];
   const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
@@ -562,17 +554,6 @@ function bindEvents() {
     const button = event.target.closest("[data-filter]");
     if (button) selectFilter(button.dataset.filter);
   });
-  ui.searchInput.addEventListener("input", () => {
-    const queryResults = searchContent(state.items, ui.searchInput.value);
-    renderResults(queryResults.filter((item) =>
-      matchesFilter(item, state.activeFilter) &&
-      (state.activePoet === "all" || item.author === state.activePoet)
-    ));
-  });
-  ui.poetFilter.addEventListener("change", () => {
-    state.activePoet = ui.poetFilter.value;
-    renderResults(filteredItems());
-  });
   ui.todayButton.addEventListener("click", showToday);
   ui.focusButton.addEventListener("click", openFocusMode);
   $("#focus-close").addEventListener("click", () => ui.focusDialog.close());
@@ -580,13 +561,6 @@ function bindEvents() {
   ui.exportFavorites.addEventListener("click", downloadFavorites);
   ui.importFavorites.addEventListener("click", () => ui.importFavoriteFile.click());
   ui.importFavoriteFile.addEventListener("change", () => importFavorites(ui.importFavoriteFile.files?.[0]));
-  ui.discoverRandom.addEventListener("click", () => {
-    const item = chooseRandom(state.items, true);
-    if (item) {
-      renderCurrent(item, { scroll: true });
-      notify("یک نوشتهٔ کمتر دیده‌شده پیدا شد.");
-    }
-  });
   ui.favoriteContent.addEventListener("click", () => {
     if (!state.current) return;
     if (isFavorite(state.current.id)) {
@@ -685,26 +659,18 @@ async function loadAndRender() {
     ]);
   } catch (error) {
     ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. اتصال را بررسی کن و دوباره تلاش کن.";
-    ui.searchResults.replaceChildren();
-    const warning = document.createElement("div");
-    warning.className = "empty-state";
-    const message = document.createElement("p");
-    message.textContent = "بانک محتوای نقطه‌مکث در دسترس نیست. ممکن است شبکه یا فایل‌های داده موقتاً مشکل داشته باشند.";
     const retry = document.createElement("button");
     retry.type = "button";
-    retry.className = "button button-primary";
+    retry.className = "button button-outline load-retry";
     retry.textContent = "تلاش دوباره";
     retry.addEventListener("click", loadAndRender);
-    warning.append(message, retry);
-    ui.searchResults.append(warning);
+    ui.quoteCard.append(retry);
     notify(error.message || "خطا در بارگذاری اطلاعات.");
     return false;
   }
   renderStats();
-  renderPoetOptions();
   renderFavorites();
   renderHistory();
-  renderResults();
   const shared = await openSharedItem();
   if (!shared) showToday();
   return true;
@@ -716,6 +682,7 @@ async function init() {
   updateProfileBadge();
   bindEvents();
   setupNavigation();
+  setupMotion();
   await loadAndRender();
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
