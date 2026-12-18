@@ -114,3 +114,7 @@
 .wish-retry{display:block;margin:10px auto;padding:8px 18px;border:1px solid rgba(226,189,120,.45);border-radius:999px;background:rgba(226,189,120,.1);color:#ffe1ad;font:500 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
 .wish-retry[hidden]{display:none}
 .wish-wall-note{min-height:26px;margin:6px auto 4px}
+
+.wish-wall[aria-busy="true"]{opacity:.62;filter:saturate(.7)}
+.wish-card-name{visibility:visible!important;opacity:1!important}
+.wish-card-star{visibility:visible!important;opacity:1}
