@@ -37,11 +37,17 @@
   const summary = document.createElement('p');
   summary.className = 'xp-note wish-wall-note';
   summary.setAttribute('aria-live', 'polite');
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'wish-retry';
+  retry.textContent = 'تلاش دوباره برای دریافت نام‌ها';
+  retry.hidden = true;
   const wall = document.createElement('ol');
   wall.className = 'wish-wall';
   wall.setAttribute('aria-label', 'نام کسانی که آرزو ثبت کرده‌اند');
   wall.setAttribute('aria-live', 'polite');
-  body.append(form, status, privacy, title, summary, wall);
+  wall.setAttribute('aria-busy', 'false');
+  body.append(form, status, privacy, title, summary, retry, wall);
 
   const $ = selector => form.querySelector(selector);
   const name = $('#wish-name');
@@ -101,33 +107,55 @@
   async function loadWall() {
     if (!configured || loadingWall) return;
     loadingWall = true;
-    summary.textContent = 'در حال شمردن آرزوها و گردآوری نام‌ها…';
+    retry.hidden = true;
+    wall.setAttribute('aria-busy', 'true');
+    summary.textContent = 'در حال دریافت نام ستاره‌های آسمان…';
     try {
-      const response = await fetch(api + '?select=id,display_name&order=created_at.asc&limit=1000', {
+      const response = await fetch(api + '?select=id,display_name,created_at&order=created_at.asc&limit=500', {
         headers: { apikey: key, Prefer: 'count=exact' }, cache: 'no-store'
       });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const rows = await response.json();
+      if (!response.ok) {
+        const detail = (await response.text()).slice(0, 180);
+        const error = new Error('HTTP ' + response.status + (detail ? ': ' + detail : ''));
+        error.status = response.status;
+        throw error;
+      }
+      const payload = await response.json();
+      const rows = Array.isArray(payload) ? payload : [];
       const range = response.headers.get('content-range') || '';
-      const totalFromHeader = Number(range.split('/')[1]);
-      const total = Number.isFinite(totalFromHeader) && range.includes('/') ? totalFromHeader : rows.length;
+      const rawTotal = range.includes('/') ? range.split('/').pop() : '';
+      const total = /^\d+$/.test(rawTotal) ? Number(rawTotal) : rows.length;
       wall.replaceChildren();
-      if (!total) {
-        summary.textContent = 'هنوز آرزویی ثبت نشده است؛ شاید اولین نام در این آسمان، نام تو باشد.';
+      wall.dataset.state = rows.length ? 'loaded' : 'empty';
+      wall.setAttribute('aria-label', total ? fa(total) + ' آرزو ثبت شده؛ نام‌ها' : 'هنوز نامی ثبت نشده است');
+      if (!total || !rows.length) {
+        summary.textContent = total
+          ? fa(total) + ' آرزو ثبت شده، اما نامی از پایگاه داده دریافت نشد. دریافت را دوباره امتحان کن.'
+          : 'هنوز آرزویی ثبت نشده است؛ شاید اولین نام در این آسمان، نام تو باشد.';
+        const empty = document.createElement('li');
+        empty.className = 'wish-empty';
+        const star = document.createElement('b');
+        star.textContent = '✦';
+        const line = document.createElement('span');
+        line.textContent = total ? 'نام‌ها هنوز از پایگاه داده قابل دریافت نیستند.' : 'وقتی اولین آرزو ثبت شود، نام فرستنده اینجا روشن می‌شود.';
+        empty.append(star, line);
+        wall.append(empty);
+        if (total) retry.hidden = false;
       } else {
-        summary.textContent = fa(total) + ' آرزو ثبت شده است؛ نام ' + fa(rows.length) + ' نفر در فهرست دیده می‌شود.';
+        summary.textContent = fa(total) + ' آرزو ثبت شده است؛ این‌ها نام کسانی هستند که به آسمان آرزو سپرده‌اند.';
         rows.forEach((row, i) => {
           const card = document.createElement('li');
           card.className = 'wish-card';
           const star = document.createElement('span');
           star.className = 'wish-card-star';
+          star.setAttribute('aria-hidden', 'true');
           star.textContent = '✦';
           const number = document.createElement('span');
           number.className = 'wish-card-number';
           number.textContent = 'ستارهٔ ' + fa(i + 1);
           const person = document.createElement('strong');
           person.className = 'wish-card-name';
-          person.textContent = row.display_name || 'یک دوست';
+          person.textContent = String(row.display_name || '').trim() || 'نام ثبت نشده';
           card.append(star, number, person);
           wall.append(card);
         });
@@ -139,13 +167,29 @@
         }
       }
     } catch (error) {
-      summary.textContent = 'گرفتن فهرست نام‌ها ممکن نشد؛ فایل SQL به‌روزشده را در Supabase اجرا و دسترسی Data API را بررسی کن.';
-      console.error('Yalda wishes:', error);
+      wall.replaceChildren();
+      wall.dataset.state = 'error';
+      const code = error.status || 0;
+      if (code === 401 || code === 403 || code === 400) {
+        summary.textContent = 'دسترسی نمایش نام‌ها از Supabase رد شد (' + code + '). فایل supabase/yalda-wishes.sql را دوباره در SQL Editor اجرا کن تا مجوز خواندن ستون نام فعال شود.';
+      } else if (code === 404) {
+        summary.textContent = 'جدول آرزوها در Data API پیدا نشد (404). در تنظیمات Supabase، جدول yalda_wishes را برای Data API در معرض API قرار بده.';
+      } else {
+        summary.textContent = 'اتصال به آسمان آرزوها برقرار نشد. اینترنت، آدرس پروژه و تنظیمات Data API را بررسی کن.';
+      }
+      retry.hidden = false;
+      console.error('Yalda wish names:', error);
     } finally {
       loadingWall = false;
+      wall.setAttribute('aria-busy', 'false');
       if (!poll) poll = window.setInterval(loadWall, 30000);
     }
   }
+
+  retry.addEventListener('click', () => {
+    summary.textContent = 'دوباره در حال دریافت نام‌ها…';
+    loadWall();
+  });
 
   wish.addEventListener('input', () => {
     form.querySelector('.wish-char-count').textContent = fa(wish.value.length) + ' از ۱۸۰ نویسه';
