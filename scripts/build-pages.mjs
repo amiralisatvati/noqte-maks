@@ -6,13 +6,42 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = "https://amiralisatvati.github.io/noqte-maks/";
 const content = JSON.parse(await readFile(path.join(root, "data/content.json"), "utf8"));
 const fallbacks = JSON.parse(await readFile(path.join(root, "data/hafez-fallbacks.json"), "utf8"));
+const discoverTemplate = await readFile(path.join(root, "templates/discover.html"), "utf8");
 const allItems = [...content, ...fallbacks];
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[char]);
+
+const discoverCards = content.map((item, index) => {
+  const categories = item.categories || [];
+  const tags = categories.map((category) => '<span>' + escapeHtml(category) + '</span>').join('');
+  const searchText = [item.text, item.author, item.source, ...categories, ...(item.tags || [])].join(' ');
+  const source = item.sourceUrl
+    ? '<a class="tile-source-link" href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">مشاهدهٔ منبع ↗</a>'
+    : '<span class="tile-source-original">متن تألیفی نقطه‌مکث</span>';
+  const typeLabel = item.type === "original" ? "متن تألیفی" : "شعر";
+  const itemUrl = './?item=' + encodeURIComponent(item.id);
+  return '<article class="content-tile discover-tile" data-discover-card data-item-id="' + escapeHtml(item.id) +
+    '" data-author="' + escapeHtml(item.author) + '" data-type="' + escapeHtml(item.type) +
+    '" data-categories="' + escapeHtml(categories.join('|')) + '" data-search="' + escapeHtml(searchText) +
+    '" style="--tile-index:' + index + '">' +
+    '<div class="tile-meta"><span class="tile-categories">' + tags + '</span><span class="tile-kind">' + typeLabel + '</span></div>' +
+    '<p class="tile-text">' + escapeHtml(item.text) + '</p>' +
+    '<div class="tile-credit"><span>— ' + escapeHtml(item.author) + '</span>' +
+    '<a class="tile-open" href="' + itemUrl + '" aria-label="بازکردن نوشته از ' + escapeHtml(item.author) + '">↗</a></div>' +
+    '<div class="tile-source">' + source + '</div>' +
+    '</article>';
+}).join('\\n');
+
+const discoverCount = content.length.toLocaleString("fa-IR");
+const discoverHtml = discoverTemplate
+  .replaceAll('<!-- DISCOVER_COUNT -->۳۵', '<!-- DISCOVER_COUNT -->' + discoverCount)
+  .replace('<!-- DISCOVER_CARDS -->', discoverCards);
+await writeFile(path.join(root, "discover.html"), discoverHtml, "utf8");
+
 const pagesRoot = path.join(root, "p");
 await rm(pagesRoot, { recursive: true, force: true });
-const urls = [base];
+const urls = [base, new URL("discover.html", base).href];
 
 for (const item of allItems) {
   const id = encodeURIComponent(item.id);
@@ -61,4 +90,4 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 urls.map((url) => '  <url><loc>' + escapeHtml(url) + '</loc></url>').join("\n") +
 '\n</urlset>\n';
 await writeFile(path.join(root, "sitemap.xml"), sitemap, "utf8");
-console.log("Generated " + allItems.length + " static content and offline Hafez pages.");
+console.log("Generated " + allItems.length + " static content and offline Hafez pages plus the searchable discovery page.");
