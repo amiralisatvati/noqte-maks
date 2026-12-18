@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),read=f=>readFile(path.join(root,f),"utf8");
-const [html,css,js,mood,index,sw,sitemap,extraCss,extraJs,resources]=await Promise.all([read("yalda.html"),read("css/yalda.css"),read("js/yalda.js"),read("js/site-mood.js"),read("index.html"),read("sw.js"),read("sitemap.xml"),read("css/yalda-extras.css"),read("js/yalda-extras.js"),read("resources.html")]);
+const [html,css,js,mood,index,sw,sitemap,extraCss,extraJs,resources,plus]=await Promise.all([read("yalda.html"),read("css/yalda.css"),read("js/yalda.js"),read("js/site-mood.js"),read("index.html"),read("sw.js"),read("sitemap.xml"),read("css/yalda-extras.css"),read("js/yalda-extras.js"),read("resources.html"),read("js/yalda-plus.js")]);
 for(const id of ["yalda-countdown","hourly-message","open-pomegranate","group-faal","shahnameh","night-stories","yalda-card","candle-toggle","greeting-verse","share-greeting"])assert.ok(html.includes('id="'+id+'"'),"missing Yalda feature: "+id);
 for(const source of ["ganjoor.net/ferdousi/shahname/aghaz/sh1","ganjoor.net/saadi/golestan/gbab1/sh3","ganjoor.net/moulavi/masnavi/daftar1/sh2"])assert.ok(html.includes(source),"missing literary source: "+source);
 for(const feature of ["getRandomFaal","particles()","drawCard","candle-mode","is-open","getRandomFaal(fallbacks)"])assert.ok(js.includes(feature),"missing behavior: "+feature);
@@ -36,3 +36,8 @@ assert.ok(resources.includes("ganjoor.net/faq")&&resources.includes("ganjoor-dat
 assert.ok(sitemap.includes("https://amiralisatvati.github.io/noqte-maks/resources.html"),"resources page must be listed in sitemap");
 
 console.log("✓ Yalda countdown, themes, group Faal, extras, proverb attributions, resource guide, pomegranate, candlelight, particles, literature and share card are wired.");
+assert.ok(html.includes('id="new-shahnameh-lines"')&&extraJs.includes("const SHAHNAMEH_LINES")&&extraJs.includes("function shahnameh()"),"Shahnameh lines must be randomized and refreshable");
+assert.ok(extraJs.includes("hafez-fallbacks.json")&&extraJs.includes("یک غزل کامل")&&extraJs.includes("غزل دیگر"),"reading mode must display one complete poem at a time");
+assert.ok(extraJs.includes("icon:'pomegranate'")&&extraJs.includes("icon:'book'")&&extraJs.includes("شیرینی و نقل")&&extraJs.includes("خرمالو")&&extraJs.includes("چای و دمنوش"),"Sofreh must include pomegranate, Hafez book and common Yalda foods");
+assert.ok(plus.includes("greeting-theme")&&plus.includes("greeting-font")&&plus.includes("تصادفی‌سازی متن و ظاهر"),"card must offer working palette, font and random text controls");
+assert.ok(js.includes("window.__yaldaTheme")&&js.includes("window.__yaldaFont"),"card drawing must use the chosen palette and font");
