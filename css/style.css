@@ -1470,3 +1470,6 @@ button:disabled { opacity: .58; cursor: wait; transform: none; }
   .motion-ready .motion-reveal { opacity:1 !important; transform:none !important; }
   .discover-tile.filter-enter { animation:none !important; }
 }
+
+.mobile-dock a[aria-current="location"] { color:#67e8f9; }
+.mobile-dock a[aria-current="location"] span { color:#a78bfa; }
