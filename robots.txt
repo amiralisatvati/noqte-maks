@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amiralisatvati.github.io/noqte-maks/sitemap.xml

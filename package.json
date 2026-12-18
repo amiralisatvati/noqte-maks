@@ -1,0 +1,11 @@
+{
+  "name": "noqte-maks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimal Persian literary pause experience for GitHub Pages.",
+  "scripts": {
+    "test": "node tests/validate-data.mjs && node tests/validate-hafez.mjs && node tests/validate-share.mjs && node tests/validate-storage.mjs",
+    "check": "node --check js/app.js && node --check js/data.js && node --check js/hafez.js && node --check js/share.js && node --check js/storage.js"
+  }
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "verse-hafez-184-01",
+    "type": "poem",
+    "text": "دوش دیدم که ملائک درِ میخانه زدند\nگِلِ آدم بسرشتند و به پیمانه زدند",
+    "author": "حافظ",
+    "categories": ["عرفانی", "تأمل‌برانگیز"],
+    "source": "گنجور · غزلیات حافظ · غزل ۱۸۴",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh184",
+    "verified": true,
+    "tags": ["حافظ", "آفرینش", "عشق", "غزل"]
+  },
+  {
+    "id": "verse-hafez-184-02",
+    "type": "poem",
+    "text": "آسمان بارِ امانت نتوانست کشید\nقرعهٔ کار به نامِ منِ دیوانه زدند",
+    "author": "حافظ",
+    "categories": ["فلسفی", "تأمل‌برانگیز"],
+    "source": "گنجور · غزلیات حافظ · غزل ۱۸۴",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh184",
+    "verified": true,
+    "tags": ["حافظ", "امانت", "انسان", "غزل"]
+  },
+  {
+    "id": "verse-hafez-037-01",
+    "type": "poem",
+    "text": "بیا که قصرِ اَمَل سخت سست‌بنیادست\nبیار باده که بنیادِ عمر بر بادست",
+    "author": "حافظ",
+    "categories": ["تأمل‌برانگیز", "فلسفی"],
+    "source": "گنجور · غزلیات حافظ · غزل ۳۷",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh37",
+    "verified": true,
+    "tags": ["حافظ", "عمر", "گذشت زمان", "غزل"]
+  },
+  {
+    "id": "verse-hafez-037-02",
+    "type": "poem",
+    "text": "غمِ جهان مخور و پندِ من مَبَر از یاد\nکه این لطیفهٔ عشقم ز رهروی یادست",
+    "author": "حافظ",
+    "categories": ["امیدبخش", "تأمل‌برانگیز"],
+    "source": "گنجور · غزلیات حافظ · غزل ۳۷",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh37",
+    "verified": true,
+    "tags": ["حافظ", "اندوه", "آرامش", "غزل"]
+  },
+  {
+    "id": "verse-hafez-374-01",
+    "type": "poem",
+    "text": "بیا تا گل برافشانیم و می در ساغر اندازیم\nفلک را سقف بشکافیم و طرحی نو دراندازیم",
+    "author": "حافظ",
+    "categories": ["امیدبخش", "عاشقانه"],
+    "source": "گنجور · غزلیات حافظ · غزل ۳۷۴",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh374",
+    "verified": true,
+    "tags": ["حافظ", "تغییر", "شادی", "غزل"]
+  },
+  {
+    "id": "verse-hafez-003-01",
+    "type": "poem",
+    "text": "اگر آن تُرکِ شیرازی به دست آرَد دلِ ما را\nبه خالِ هِندویَش بَخشَم سَمَرقند و بُخارا را",
+    "author": "حافظ",
+    "categories": ["عاشقانه"],
+    "source": "گنجور · غزلیات حافظ · غزل ۳",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh3",
+    "verified": true,
+    "tags": ["حافظ", "عشق", "شیراز", "غزل"]
+  },
+  {
+    "id": "verse-hafez-183-01",
+    "type": "poem",
+    "text": "دوش وقتِ سَحَر، از غُصّه نجاتم دادند\nواندر آن ظلمتِ شب، آبِ حیاتم دادند",
+    "author": "حافظ",
+    "categories": ["امیدبخش", "عرفانی"],
+    "source": "گنجور · غزلیات حافظ · غزل ۱۸۳",
+    "sourceUrl": "https://ganjoor.net/hafez/ghazal/sh183",
+    "verified": true,
+    "tags": ["حافظ", "سحر", "رهایی", "غزل"]
+  },
+  {
+    "id": "verse-saadi-013-01",
+    "type": "poem",
+    "text": "به جهان خُرَّم از آنم که جهان خُرَّم از اوست\nعاشقم بر همه عالم که همه عالم از اوست",
+    "author": "سعدی",
+    "categories": ["عرفانی", "امیدبخش"],
+    "source": "گنجور · مواعظ سعدی · غزل ۱۳",
+    "sourceUrl": "https://ganjoor.net/saadi/mavaez/ghazal2/sh13",
+    "verified": true,
+    "tags": ["سعدی", "جهان", "عشق", "غزل"]
+  },
+  {
+    "id": "verse-saadi-013-02",
+    "type": "poem",
+    "text": "به غنیمت شِمُر ای دوست دَمِ عیسیِ صبح\nتا دلِ مُرده مگر زنده کنی کاین دَم از اوست",
+    "author": "سعدی",
+    "categories": ["امیدبخش", "تأمل‌برانگیز"],
+    "source": "گنجور · مواعظ سعدی · غزل ۱۳",
+    "sourceUrl": "https://ganjoor.net/saadi/mavaez/ghazal2/sh13",
+    "verified": true,
+    "tags": ["سعدی", "صبح", "زندگی", "غزل"]
+  },
+  {
+    "id": "verse-saadi-golestan-010",
+    "type": "poem",
+    "text": "بنی‌آدم اعضایِ یکدیگرند\nکه در آفرینش ز یک گوهرند\n\nچو عضوی به درد آورد روزگار\nدگر عضوها را نماند قرار\n\nتو کز محنتِ دیگران بی‌غمی\nنشاید که نامت نهند آدمی",
+    "author": "سعدی",
+    "categories": ["انسانی", "تأمل‌برانگیز"],
+    "source": "گنجور · گلستان · باب اول · حکایت ۱۰",
+    "sourceUrl": "https://ganjoor.net/saadi/golestan/gbab1/sh10",
+    "verified": true,
+    "tags": ["سعدی", "همدلی", "انسانیت", "گلستان"]
+  },
+  {
+    "id": "verse-saadi-405-01",
+    "type": "poem",
+    "text": "به راهِ بادیه رفتن به از نشستنِ باطل\nوگر مراد نیابم به قدرِ وسع بکوشم",
+    "author": "سعدی",
+    "categories": ["امیدبخش", "فلسفی"],
+    "source": "گنجور · دیوان اشعار سعدی · غزل ۴۰۵",
+    "sourceUrl": "https://ganjoor.net/saadi/divan/ghazals/sh405",
+    "verified": true,
+    "tags": ["سعدی", "تلاش", "کوشش", "غزل"]
+  },
+  {
+    "id": "verse-rumi-masnavi-001-01",
+    "type": "poem",
+    "text": "بشنو این نی چون شکایت می‌کند\nاز جدایی‌ها حکایت می‌کند",
+    "author": "مولانا",
+    "categories": ["غمگین", "عرفانی"],
+    "source": "گنجور · مثنوی معنوی · دفتر اول · سرآغاز",
+    "sourceUrl": "https://ganjoor.net/moulavi/masnavi/daftar1/sh1",
+    "verified": true,
+    "tags": ["مولانا", "فراق", "نی", "مثنوی"]
+  },
+  {
+    "id": "verse-rumi-masnavi-001-02",
+    "type": "poem",
+    "text": "هر کسی کو دور ماند از اصلِ خویش\nباز جوید روزگارِ وصلِ خویش",
+    "author": "مولانا",
+    "categories": ["تأمل‌برانگیز", "عرفانی"],
+    "source": "گنجور · مثنوی معنوی · دفتر اول · سرآغاز",
+    "sourceUrl": "https://ganjoor.net/moulavi/masnavi/daftar1/sh1",
+    "verified": true,
+    "tags": ["مولانا", "بازگشت", "اشتیاق", "مثنوی"]
+  },
+  {
+    "id": "verse-rumi-shams-2219-01",
+    "type": "poem",
+    "text": "من غلامِ قمرم، غیرِ قمر هیچ مگو\nپیشِ من جز سخنِ شمع و شکر هیچ مگو",
+    "author": "مولانا",
+    "categories": ["عاشقانه", "عرفانی"],
+    "source": "گنجور · دیوان شمس · غزل ۲۲۱۹",
+    "sourceUrl": "https://ganjoor.net/moulavi/shams/ghazalsh/sh2219",
+    "verified": true,
+    "tags": ["مولانا", "عشق", "دیوان شمس", "غزل"]
+  },
+  {
+    "id": "verse-khayyam-066-01",
+    "type": "poem",
+    "text": "این قافلهٔ عمر عجب می‌گذرد\nدریاب دمی که با طرب می‌گذرد",
+    "author": "خیام",
+    "categories": ["فلسفی", "تأمل‌برانگیز"],
+    "source": "گنجور · رباعیات خیام · رباعی ۶۶",
+    "sourceUrl": "https://ganjoor.net/khayyam/robaee/sh66",
+    "verified": true,
+    "tags": ["خیام", "عمر", "لحظه", "رباعی"]
+  },
+  {
+    "id": "verse-ferdowsi-aghaz-001",
+    "type": "poem",
+    "text": "به نامِ خداوندِ جان و خرد\nکز این برتر، اندیشه، برنگذرد",
+    "author": "فردوسی",
+    "categories": ["فلسفی", "عرفانی"],
+    "source": "گنجور · شاهنامه · آغاز کتاب",
+    "sourceUrl": "https://ganjoor.net/ferdousi/shahname/aghaz/sh1",
+    "verified": true,
+    "tags": ["فردوسی", "خرد", "آغاز", "شاهنامه"]
+  },
+  {
+    "id": "verse-babataher-162-01",
+    "type": "poem",
+    "text": "به صحرا بنگرم صحرا ته وینم\nبه دریا بنگرم دریا ته وینم\n\nبه هر جا بنگرم کوه و در و دشت\nنشانِ رویِ زیبای ته وینم",
+    "author": "باباطاهر",
+    "categories": ["عاشقانه", "عرفانی"],
+    "source": "گنجور · دوبیتی‌ها · دوبیتی ۱۶۲",
+    "sourceUrl": "https://ganjoor.net/babataher/2beytiha/sh162",
+    "verified": true,
+    "tags": ["باباطاهر", "دوبیتی", "عشق", "نگاه"]
+  },
+  {
+    "id": "original-noqte-001",
+    "type": "original",
+    "text": "گاهی لازم نیست چیزی را حل کنی؛\nکافی‌ست کمی کنارِ خودت بنشینی.",
+    "author": "نقطه‌مکث · متن تألیفی",
+    "categories": ["تأمل‌برانگیز", "آرامش"],
+    "source": "متن تألیفی نقطه‌مکث",
+    "sourceUrl": null,
+    "verified": false,
+    "tags": ["مکث", "آرامش", "خودشناسی"]
+  },
+  {
+    "id": "original-noqte-002",
+    "type": "original",
+    "text": "همهٔ راه‌ها قرار نیست زود به مقصد برسند؛\nبعضی راه‌ها برای دیدنِ مسیرند.",
+    "author": "نقطه‌مکث · متن تألیفی",
+    "categories": ["امیدبخش", "تأمل‌برانگیز"],
+    "source": "متن تألیفی نقطه‌مکث",
+    "sourceUrl": null,
+    "verified": false,
+    "tags": ["راه", "زندگی", "صبر"]
+  },
+  {
+    "id": "original-noqte-003",
+    "type": "original",
+    "text": "بعضی دلتنگی‌ها جواب نمی‌خواهند؛\nفقط جایی آرام برای نشستن می‌خواهند.",
+    "author": "نقطه‌مکث · متن تألیفی",
+    "categories": ["غمگین", "تأمل‌برانگیز"],
+    "source": "متن تألیفی نقطه‌مکث",
+    "sourceUrl": null,
+    "verified": false,
+    "tags": ["دلتنگی", "سکوت", "احساس"]
+  }
+]
