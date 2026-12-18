@@ -145,10 +145,7 @@ function matchesFilter(item, filter) {
 }
 
 function filteredItems() {
-  return state.items.filter((item) =>
-    matchesFilter(item, state.activeFilter) &&
-    (state.activePoet === "all" || item.author === state.activePoet)
-  );
+  return state.items.filter((item) => matchesFilter(item, state.activeFilter));
 }
 
 function renderStats() {
@@ -659,6 +656,7 @@ async function loadAndRender() {
     ]);
   } catch (error) {
     ui.quoteText.textContent = "بارگذاری نوشته‌ها ممکن نشد. اتصال را بررسی کن و دوباره تلاش کن.";
+    ui.quoteCard.querySelector(".load-retry")?.remove();
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button-outline load-retry";
