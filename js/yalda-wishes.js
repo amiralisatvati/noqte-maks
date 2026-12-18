@@ -15,7 +15,7 @@
   const oldCount = body.querySelector('.xp-note');
   if (oldCount) oldCount.remove();
   const description = section.querySelector('.section-heading > p:last-child');
-  if (description) description.textContent = 'نامت را بنویس و آرزویت را به این آسمان بسپار؛ همهٔ آرزوها با هم در شب یلدا آشکار می‌شوند.';
+  if (description) description.textContent = 'نام یا لقب دلخواهت را انتخاب کن، آرزویت را در چند جمله بنویس و به آسمان بسپار؛ در شب یلدا، آرزوها کنار هم خوانده می‌شوند.';
 
   const form = document.createElement('form');
   form.className = 'wish-form';
@@ -43,7 +43,38 @@
   const wall = document.createElement('ol');
   wall.className = 'wish-wall';
   wall.setAttribute('aria-live', 'polite');
+
+  const revealBox = document.createElement('aside');
+  revealBox.className = 'wish-reveal-box';
+  revealBox.setAttribute('role', 'group');
+  const revealIcon = document.createElement('span');
+  revealIcon.className = 'wish-reveal-icon';
+  revealIcon.setAttribute('aria-hidden', 'true');
+  revealIcon.textContent = '✦';
+  const revealCopy = document.createElement('div');
+  revealCopy.className = 'wish-reveal-copy';
+  const revealHeading = document.createElement('strong');
+  revealHeading.className = 'wish-reveal-heading';
+  const revealMessage = document.createElement('p');
+  revealMessage.className = 'wish-reveal-message';
+  revealMessage.setAttribute('aria-live', 'polite');
+  const revealCountdown = document.createElement('span');
+  revealCountdown.className = 'wish-reveal-countdown';
+  revealCountdown.setAttribute('aria-label', 'زمان باقی‌مانده تا آشکار شدن آرزوها');
+  revealCountdown.setAttribute('aria-live', 'off');
+  const revealSteps = document.createElement('div');
+  revealSteps.className = 'wish-reveal-steps';
+  ['آرزو کن', 'به آسمان بسپار', 'در یلدا با هم بخوان'].forEach((label, index) => {
+    const step = document.createElement('span');
+    step.textContent = label;
+    step.dataset.step = String(index + 1);
+    revealSteps.append(step);
+  });
+  revealCopy.append(revealHeading, revealMessage, revealCountdown, revealSteps);
+  revealBox.append(revealIcon, revealCopy);
   body.append(form, status, privacy, title, note, wall);
+  if (canvas) canvas.after(revealBox);
+  else body.prepend(revealBox);
 
   const $ = selector => form.querySelector(selector);
   const name = $('#wish-name');
@@ -51,11 +82,62 @@
   const consent = $('input[type="checkbox"]');
   const honey = $('.wish-honeypot');
   const submit = $('button[type="submit"]');
+  const promptTray = document.createElement('div');
+  promptTray.className = 'wish-prompts';
+  promptTray.setAttribute('role', 'group');
+  promptTray.setAttribute('aria-label', 'جمله‌های پیشنهادی برای شروع آرزو');
+  const promptLabel = document.createElement('span');
+  promptLabel.className = 'wish-prompts-label';
+  promptLabel.textContent = 'برای شروع:';
+  promptTray.append(promptLabel);
+  [
+    'امیدوارم روزهای روشن‌تری در پیش باشد.',
+    'آرزو دارم عزیزانم همیشه سلامت و دل‌آرام باشند.',
+    'کاش هیچ‌کس در این شب تنها نماند.'
+  ].forEach(text => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'wish-prompt';
+    button.textContent = text;
+    button.addEventListener('click', () => {
+      wish.value = text;
+      wish.dispatchEvent(new Event('input', { bubbles: true }));
+      wish.focus();
+      wish.setSelectionRange(wish.value.length, wish.value.length);
+    });
+    promptTray.append(button);
+  });
+  form.querySelector('.wish-char-count').before(promptTray);
   const setStatus = (message, kind = '') => {
     status.textContent = message;
     status.dataset.state = kind;
   };
   const fa = n => Number(n).toLocaleString('fa-IR');
+  const updateRevealInfo = () => {
+    const remaining = revealAt - Date.now();
+    if (!configured) {
+      revealBox.dataset.state = 'setup';
+      revealHeading.textContent = 'آسمان آرزوها در حال آماده شدن است';
+      revealMessage.textContent = 'اتصال بخش آرزوهای مشترک هنوز کامل نشده؛ پس از تکمیل اتصال، می‌توانی آرزویت را ثبت کنی.';
+      revealCountdown.textContent = 'زمان آشکار شدن: ۳۰ آذر ۱۴۰۵، ساعت ۱۷:۰۰ به وقت تهران';
+      return;
+    }
+    if (remaining > 0) {
+      revealBox.dataset.state = 'waiting';
+      revealHeading.textContent = 'ستاره‌ها فعلاً پنهان‌اند';
+      revealMessage.textContent = 'آرزوها ثبت می‌شوند، اما طبق قرار، همه با هم در شب یلدا برای عموم آشکار خواهند شد.';
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      revealCountdown.textContent = `${fa(days)} روز · ${fa(hours)} ساعت · ${fa(minutes)} دقیقه · ${fa(seconds)} ثانیه تا گشوده شدن آسمان`;
+    } else {
+      revealBox.dataset.state = 'open';
+      revealHeading.textContent = 'آسمان آرزوها گشوده شد';
+      revealMessage.textContent = 'حالا می‌توانی آرزوهای ثبت‌شده را بخوانی؛ شاید آرزوی تو هم چراغی در دل کسی روشن کند.';
+      revealCountdown.textContent = '۳۰ آذر ۱۴۰۵ · ساعت ۱۷:۰۰ به وقت تهران';
+    }
+  };
   wish.addEventListener('input', () => {
     form.querySelector('.wish-char-count').textContent = `${fa(wish.value.length)} از ۱۸۰ نویسه`;
   });
@@ -80,8 +162,10 @@
   };
 
   let poll = null;
+  let loadingWall = false;
   async function loadWall() {
-    if (!configured || Date.now() < revealAt) return;
+    if (!configured || Date.now() < revealAt || loadingWall) return;
+    loadingWall = true;
     note.textContent = 'در حال گشودن آرزوها…';
     try {
       const response = await fetch(`${api}?select=id,display_name,wish&order=created_at.asc&limit=500`, {
@@ -112,10 +196,13 @@
           wall.append(card);
         });
       }
-      if (!poll) poll = window.setInterval(loadWall, 30000);
+      revealMessage.textContent = 'آرزوهای ثبت‌شده حالا کنار هم قرار گرفته‌اند؛ با حوصله بخوانشان.';
     } catch (error) {
-      note.textContent = 'باز کردن آسمان آرزوها ممکن نشد؛ اتصال پایگاه داده را بررسی کن.';
+      note.textContent = 'باز کردن آسمان آرزوها ممکن نشد؛ اتصال پایگاه داده را بررسی کن. دوباره تلاش می‌کنیم.';
       console.error('Yalda wishes:', error);
+    } finally {
+      loadingWall = false;
+      if (!poll) poll = window.setInterval(loadWall, 30000);
     }
   }
 
@@ -150,15 +237,24 @@
     }
   });
 
+  updateRevealInfo();
   updateForm();
   if (configured && Date.now() >= revealAt) {
     title.textContent = 'آرزوهای آشکارشدهٔ یلدا';
     loadWall();
   } else if (configured) {
-    window.setTimeout(() => {
-      title.textContent = 'شب یلدا رسیده؛ آرزوها را ببین';
-      loadWall();
-      updateForm();
-    }, revealAt - Date.now() + 1000);
+    title.textContent = 'آرزوهایی که در یلدا آشکار می‌شوند';
+    note.textContent = 'آرزوها ثبت می‌شوند، اما برای حفظ غافلگیری تا زمان گشوده شدن آسمان نمایش داده نخواهند شد.';
+    const revealTimer = window.setInterval(() => {
+      if (Date.now() >= revealAt) {
+        window.clearInterval(revealTimer);
+        title.textContent = 'آرزوهای آشکارشدهٔ یلدا';
+        updateRevealInfo();
+        updateForm();
+        loadWall();
+      } else {
+        updateRevealInfo();
+      }
+    }, 1000);
   }
 })();

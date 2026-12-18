@@ -79,3 +79,46 @@
   .yalda-object figcaption{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.yalda-flame{animation:none}}
+
+
+/* Warm, restrained motion for the candle, pomegranate and Hafez book. */
+.yalda-candle-art{position:relative;isolation:isolate}
+.yalda-candle-art::before{
+  content:"";position:absolute;z-index:-1;width:90%;height:90%;left:5%;top:3%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,190,103,.28),rgba(255,170,85,.08) 42%,transparent 72%);
+  filter:blur(8px);animation:candle-aura 3.2s ease-in-out infinite;
+}
+.yalda-flame{filter:drop-shadow(0 0 8px rgba(255,180,83,.62))}
+.yalda-candle-art svg{position:relative}
+@keyframes candle-aura{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+
+.pomegranate-button:not(.is-open) svg{transform-origin:50% 70%;animation:pomegranate-breathe 4.2s ease-in-out infinite}
+.pomegranate-button:not(.is-open) .pomegranate-leaf{transform-box:fill-box;transform-origin:50% 90%;animation:pomegranate-leaf 3.8s ease-in-out infinite}
+.pomegranate-button.is-open svg{filter:drop-shadow(0 0 18px rgba(245,174,103,.24))}
+@keyframes pomegranate-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+@keyframes pomegranate-leaf{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+
+.book-cover{transform-style:preserve-3d;overflow:visible}
+.book-cover::before{
+  content:"";position:absolute;z-index:0;inset:5px -8px -5px 5px;border-radius:8px 0 0 8px;
+  background:repeating-linear-gradient(to bottom,#f2dfbd 0 2px,#d8c29f 2px 3px);
+  box-shadow:4px 4px 12px rgba(7,12,24,.24);
+}
+.book-cover::after{
+  content:"";position:absolute;z-index:0;inset:10px 12px;border:1px solid rgba(244,207,145,.48);
+  border-left:0;border-radius:3px 0 0 3px;pointer-events:none;
+  background:linear-gradient(112deg,transparent 0 38%,rgba(255,230,173,.14) 49%,transparent 60%);
+  background-size:230% 100%;animation:book-foil 5s ease-in-out infinite;
+}
+.book-cover span,.book-cover b,.book-cover small{position:relative;z-index:1}
+.book-cover span{display:grid;place-items:center;width:66px;height:66px;margin-bottom:12px;border:1px solid rgba(245,210,151,.42);border-radius:50%;text-shadow:0 0 18px rgba(255,213,140,.4);animation:book-star-turn 9s linear infinite}
+.book-stage.is-open .book-cover{animation:none}
+.book-stage.is-open .group-poem{animation:book-page-reveal .8s .18s both}
+@keyframes book-foil{0%,100%{background-position:130% 0}50%{background-position:-25% 0}}
+@keyframes book-star-turn{0%,85%,100%{transform:rotate(0) scale(1)}92%{transform:rotate(8deg) scale(1.06)}}
+@keyframes book-page-reveal{from{opacity:.72;filter:brightness(.85);transform:translateY(5px)}to{opacity:1;filter:brightness(1);transform:translateY(0)}}
+
+@media(prefers-reduced-motion:reduce){
+  .yalda-candle-art::before,.pomegranate-button:not(.is-open) svg,.pomegranate-button:not(.is-open) .pomegranate-leaf,
+  .book-cover::after,.book-cover span,.book-stage.is-open .group-poem{animation:none!important}
+}
