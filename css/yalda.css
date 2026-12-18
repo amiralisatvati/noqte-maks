@@ -100,7 +100,7 @@
 
 .book-cover{transform-style:preserve-3d;overflow:visible}
 .book-cover::before{
-  content:"";position:absolute;z-index:-1;inset:5px -8px -5px 5px;border-radius:8px 0 0 8px;
+  content:"";position:absolute;z-index:0;inset:5px -8px -5px 5px;border-radius:8px 0 0 8px;
   background:repeating-linear-gradient(to bottom,#f2dfbd 0 2px,#d8c29f 2px 3px);
   box-shadow:4px 4px 12px rgba(7,12,24,.24);
 }
