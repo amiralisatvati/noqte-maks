@@ -1,0 +1,39 @@
+@font-face{font-family:'NM Ruqaa';src:url('../assets/fonts/ArefRuqaa-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'NM Ruqaa';src:url('../assets/fonts/ArefRuqaa-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.brand-word,.hero-copy h1,.section-heading h2,.hafez-content h2,.about-copy h2,.cx-stories h2,.cx-dialog h2{font-family:'NM Ruqaa','Noto Naskh Arabic',serif}
+.hero-copy h1{font-weight:700}
+#cx-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.6}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% -10%,var(--cx-glow,transparent),transparent 55%)}
+body[data-time-theme='morning']{--cx-glow:rgba(255,210,140,.14)}
+body[data-time-theme='day']{--cx-glow:rgba(139,221,233,.1)}
+body[data-time-theme='sunset']{--cx-glow:rgba(255,140,80,.16)}
+body[data-time-theme='night']{--cx-glow:rgba(120,110,255,.14)}
+.cx-w{display:inline-block;opacity:0;transform:translateY(8px);animation:cx-w .55s ease forwards}
+@keyframes cx-w{to{opacity:1;transform:none}}
+.quote-card{touch-action:pan-y}
+.quote-card.cx-sl{animation:cx-sl .45s ease}
+.quote-card.cx-sr{animation:cx-sr .45s ease}
+@keyframes cx-sl{from{transform:translateX(60px) rotate(3deg);opacity:.3}to{transform:none;opacity:1}}
+@keyframes cx-sr{from{transform:translateX(-60px) rotate(-3deg);opacity:.3}to{transform:none;opacity:1}}
+.cx-anar{position:fixed;inset:0;display:grid;place-items:center;z-index:80;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.4),transparent 62%);animation:cx-fade 1.7s both}
+@keyframes cx-fade{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.cx-half path{fill:#b3243b;stroke:#d9b46a;stroke-width:1.2}
+.cx-l{transform-origin:60px 60px;animation:cx-l .7s .3s ease-out both}
+.cx-r{transform-origin:60px 60px;animation:cx-r .7s .3s ease-out both}
+@keyframes cx-l{to{transform:translateX(-26px) rotate(-14deg)}}
+@keyframes cx-r{to{transform:translateX(26px) rotate(14deg)}}
+.cx-crown{fill:#d9344f;stroke:#d9b46a;stroke-width:1}
+.cx-seed{fill:#e0334f;opacity:0;animation:cx-seed 1s ease-in both}
+@keyframes cx-seed{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+body.cx-candle::after{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle 230px at var(--cx,50%) var(--cy,40%),rgba(255,190,90,.12) 0,rgba(0,0,0,.4) 38%,rgba(2,3,10,.94) 100%)}
+.cx-group{max-width:530px;margin:14px auto 0;border:1px solid rgba(189,160,106,.22);border-radius:9px;padding:10px 14px;color:#cdbf9f}
+.cx-group summary{cursor:pointer;font-size:12px}
+.cx-group-form{display:flex;gap:8px;margin-top:10px}
+.cx-group-form input,.cx-dialog input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(224,204,169,.3);color:inherit;border-radius:6px;padding:8px 10px;font:inherit}
+.cx-dialog input{width:100%;background:#f7f0e6;color:#493c2d;border-color:#cbb99d}
+.cx-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cx-turn{margin:8px 0 0;font-size:12px;color:#e6c18a}
+.cx-stories{text-align:center;border-top:1px solid var(--line)}
+.cx-story-text{font-family:'Noto Naskh Arabic',serif;font-size:clamp(20px,2.6vw,25px);line-height:2.2;max-width:620px;margin:18px auto 8px}
+.cx-story-tag{font-size:11px;color:#9d9182;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){.cx-w{opacity:1;transform:none;animation:none}.cx-anar{animation-duration:.6s}.cx-half,.cx-seed,.quote-card.cx-sl,.quote-card.cx-sr{animation:none}}
