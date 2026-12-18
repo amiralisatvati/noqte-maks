@@ -23,7 +23,7 @@ assert.ok(extraCss.includes(".xp-panel")&&extraCss.includes(".xp-sky")&&extraCss
 assert.ok(sw.includes("./js/yalda-extras.js")&&sw.includes("./css/yalda-extras.css"),"offline cache must include Yalda extras assets");
 assert.ok(html.includes('class="yalda-decor yalda-still-life"')&&html.includes("yalda-watermelon-art")&&html.includes("yalda-candle-art"),"hero must use calm illustrated watermelon and candle artwork instead of emoji decorations");
 assert.ok(css.includes(".yalda-still-life")&&css.includes(".yalda-flame")&&css.includes("prefers-reduced-motion"),"Yalda still-life art must be responsive and respect reduced motion");
-assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("function drawObject(g,it,x,y)")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'candle'"),"table builder must use vector artwork for watermelon and candle");
+assert.ok(extraJs.includes("function itemArt(it)")&&extraJs.includes("const drawObject=(g,it,x,y)=>")&&extraJs.includes("icon:'watermelon'")&&extraJs.includes("icon:'candle'"),"table builder must use vector artwork for watermelon and candle");
 assert.ok(extraCss.includes(".xp-chip-art svg")&&extraCss.includes(".xp-plate .xp-chip-art"),"table controls must display the vector fruit and candle artwork");
 
 
