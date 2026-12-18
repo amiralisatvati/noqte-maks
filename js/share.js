@@ -4,7 +4,12 @@ export function createShareUrl(item) {
   const base = new URL("./", window.location.href);
   base.search = "";
   base.hash = "";
-  base.searchParams.set("item", buildShareId(item));
+  const id = buildShareId(item);
+  const isOfflineHafez = String(id).startsWith("hafez-") && item.offlineFallback === true;
+  if (!String(id).startsWith("hafez-") || isOfflineHafez) {
+    return new URL(`p/${encodeURIComponent(id)}/`, base).toString();
+  }
+  base.searchParams.set("item", id);
   return base.toString();
 }
 
