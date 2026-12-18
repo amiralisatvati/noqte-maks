@@ -1866,3 +1866,26 @@ body {
   .mandala, .star { animation: none !important; }
   .stage .quote-card { transition: none !important; }
 }
+
+
+/* ── Seasonal mood, time palettes and tactile quote interactions ── */
+body[data-time-theme="morning"]{--time-glow:rgba(235,178,112,.14);--time-secondary:rgba(226,189,120,.08)}
+body[data-time-theme="day"]{--time-glow:rgba(75,197,225,.13);--time-secondary:rgba(126,180,220,.07)}
+body[data-time-theme="sunset"]{--time-glow:rgba(190,126,180,.15);--time-secondary:rgba(226,157,113,.08)}
+body[data-time-theme="night"]{--time-glow:rgba(92,126,195,.15);--time-secondary:rgba(116,96,176,.08)}
+body[data-time-theme]{background-image:radial-gradient(ellipse at 50% -10%,var(--time-glow),transparent 48%),radial-gradient(ellipse at 95% 55%,var(--time-secondary),transparent 40%);background-attachment:fixed}
+.hero-section{background:radial-gradient(ellipse at 50% 37%,var(--time-glow),transparent 52%)}
+body.yalda-theme:not(.yalda-page){--gold:#e6b56f;--copper:#c76b65;background-color:#241c31;background-image:radial-gradient(ellipse at 50% -12%,rgba(190,48,70,.23),transparent 48%),radial-gradient(ellipse at 92% 50%,rgba(231,174,99,.12),transparent 40%)}
+body.yalda-theme:not(.yalda-page) .site-header{background:rgba(37,27,46,.94);border-bottom-color:rgba(230,181,111,.22)}
+body.yalda-theme:not(.yalda-page) .hero-section{background:radial-gradient(ellipse at 50% 37%,rgba(190,48,70,.16),transparent 50%)}
+body.yalda-theme:not(.yalda-page) .eyebrow,body.yalda-theme:not(.yalda-page) .text-button{color:#efc47e}
+.yalda-home-card{width:min(100%,760px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;padding:14px 18px;margin:0 auto 20px;border:1px solid rgba(226,189,120,.28);border-radius:14px;background:linear-gradient(110deg,rgba(52,65,91,.76),rgba(67,49,67,.56))}
+.yalda-home-card>div{display:grid;gap:1px}.yalda-home-card .mini-label{color:#d7c6ae;font-size:10px}.yalda-home-card strong{color:#f3cb8b;font-size:18px}.yalda-home-card small{color:#c1b6a9;font-size:10px}.yalda-home-card>a{color:#f0c77f;font-size:12px}.yalda-home-card .button{min-height:34px;padding:5px 10px;font-size:10px}
+.stage{touch-action:pan-y}.stage::before,.stage::after{content:"";position:absolute;z-index:0;width:min(88%,620px);height:calc(100% - 24px);top:17px;border-radius:14px;background:rgba(55,78,111,.55);border:1px solid rgba(120,157,193,.28);pointer-events:none}
+.stage::before{transform:translateX(-8px) rotate(1.2deg)}.stage::after{transform:translateX(8px) rotate(-1.2deg);opacity:.58}.stage .quote-card{z-index:1}.quote-card.swipe-out{opacity:0;transform:translateX(-35px) rotate(-2deg)}
+.quote-text .reveal-word{display:inline-block;opacity:0;transform:translateY(7px);animation:word-arrive .42s ease forwards;animation-delay:calc(var(--word-index,0) * 34ms)}
+@keyframes word-arrive{to{opacity:1;transform:translateY(0)}}
+.hafez-result.book-opening{transform-origin:center;animation:book-open .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes book-open{0%{opacity:0;transform:perspective(1100px) rotateY(-16deg) scale(.96);clip-path:inset(0 50% 0 50%)}60%{opacity:1;clip-path:inset(0 4% 0 4%)}100%{opacity:1;transform:perspective(1100px) rotateY(0) scale(1);clip-path:inset(0 0 0 0)}}
+@media(max-width:640px){.yalda-home-card{justify-content:center;text-align:center}.yalda-home-card>div{width:100%}.stage::before,.stage::after{width:94%}}
+@media(prefers-reduced-motion:reduce){.quote-text .reveal-word{opacity:1;transform:none;animation:none}.hafez-result.book-opening{animation:none;clip-path:none}.stage::before,.stage::after{transform:none}}
