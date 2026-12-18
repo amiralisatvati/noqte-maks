@@ -47,7 +47,7 @@ assert.ok(page.includes('id="discover-filters"'));
 assert.ok(page.includes('id="discover-results-count"'));
 assert.ok(page.includes('id="discover-current-year"'));
 assert.ok(page.includes('aria-current="page"'), "discovery navigation must expose the current page");
-assert.equal((page.match(/<h1(?:\\s|>)/g) || []).length, 1, "discovery page must have one primary heading");
+assert.equal((page.match(/<h1/g) || []).length, 1, "discovery page must have one primary heading");
 assert.ok(sitemap.includes("/discover.html"), "discovery page must be in sitemap");
 assert.ok(!home.includes('id="discover"'), "discovery section must not remain on the home page");
 assert.ok(home.includes('href="discover.html"'), "home navigation must link to the discovery page");
