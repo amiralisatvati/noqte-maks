@@ -454,3 +454,33 @@ select:focus-visible, summary:focus-visible {
   .quote-actions .button { padding-inline: 11px; }
   .filter-chip { padding-inline: 9px; }
 }
+
+
+/* ── Editorial additions: collection stats and creator support ── */
+.collection-stats {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:15px; margin:24px auto 8px; color:#958878; font-size:11px;
+}
+.collection-stats strong { color:#d5bb8c; font-size:15px; font-weight:600; margin-left:4px; }
+.collection-stats i { width:3px; height:3px; border-radius:50%; background:#9e8057; }
+.support-card {
+  grid-column:2; margin-top:28px; padding:22px 24px; max-width:540px;
+  border:1px solid rgba(189,160,106,.25); border-radius:9px;
+  background:linear-gradient(125deg,rgba(189,160,106,.09),rgba(42,36,29,.55));
+}
+.support-card .mini-label { margin-bottom:6px; }
+.support-card strong { display:block; color:#e7ddcf; font-size:16px; font-weight:500; }
+.support-card p { color:#a99d8d; font-size:11px; margin:7px 0 13px; }
+.support-link {
+  display:inline-flex; align-items:center; gap:9px; padding:8px 14px;
+  border:1px solid rgba(189,160,106,.45); border-radius:6px;
+  color:#e0c18b; font-size:11px; transition:.2s ease;
+}
+.support-link:hover { background:rgba(189,160,106,.12); border-color:#c5a36d; transform:translateY(-1px); }
+.site-footer a[href*="coffeebede"] { color:#c6a978; }
+.site-footer a[href*="coffeebede"]:hover { color:#f0d7a7; }
+@media (max-width:640px) {
+  .collection-stats { gap:9px; font-size:10px; margin:19px auto 7px; }
+  .collection-stats strong { font-size:13px; }
+  .support-card { margin-top:24px; padding:19px; }
+}
