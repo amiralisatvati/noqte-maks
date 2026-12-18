@@ -6,7 +6,7 @@
   "description": "A minimal Persian literary pause experience for GitHub Pages.",
   "scripts": {
     "test": "npm run build:pages && node tests/validate-data.mjs && node tests/validate-hafez.mjs && node tests/validate-share.mjs && node tests/validate-storage.mjs && node tests/validate-profile.mjs && node tests/validate-pages.mjs && node tests/validate-discover.mjs",
-    "check": "node --check js/app.js && node --check js/data.js && node --check js/hafez.js && node --check js/share.js && node --check js/storage.js && node --check js/profile.js && node --check js/discover.js && node --check scripts/build-pages.mjs",
+    "check": "node --check js/app.js && node --check js/data.js && node --check js/hafez.js && node --check js/share.js && node --check js/storage.js && node --check js/profile.js && node --check js/discover.js && node --check js/discover-utils.js && node --check scripts/build-pages.mjs",
     "build:pages": "node scripts/build-pages.mjs"
   }
 }
