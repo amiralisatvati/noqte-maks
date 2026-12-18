@@ -1,5 +1,5 @@
 -- Run the complete script again in Supabase SQL Editor to apply the name-only public wall.
--- Anyone may submit a wish. Visitors can read the count and display names only.
+-- Anyone may submit a wish. Count and display names become visible at the scheduled Yalda time.
 -- The wish column is deliberately not granted to anon/authenticated, even after Yalda.
 
 create table if not exists public.yalda_wishes (
@@ -39,7 +39,7 @@ create policy "Public may see Yalda names only"
 on public.yalda_wishes
 for select
 to anon, authenticated
-using (true);
+using (now() >= timestamptz '2026-12-21 17:00:00+03:30');
 
 -- Do not create UPDATE or DELETE policies for public visitors.
 -- The wish text remains private before, during, and after Yalda.
