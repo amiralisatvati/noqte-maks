@@ -13,6 +13,7 @@ assert.ok(html.includes('src="js/yalda-wishes-config.js"'),"public Supabase conf
 assert.ok(html.includes('src="js/yalda-wishes.js"'),"shared wish wall module must load");
 assert.ok(js.includes("2026-12-21T17:00:00+03:30"),"wish wall must reveal at 17:00 Tehran time on Yalda 1405");
 assert.ok(js.includes("updateRevealInfo")&&js.includes("ستاره‌ها فعلاً پنهان‌اند")&&js.includes("تا گشوده شدن آسمان"),"wish wall must explain the delayed reveal and show a live countdown");
+assert.ok(js.includes("wish-prompts")&&js.includes("کاش هیچ‌کس در این شب تنها نماند"),"wish wall must offer thoughtful writing prompts");
 assert.ok(js.includes("loadingWall")&&js.includes("setInterval(loadWall, 30000)"),"wish wall must prevent overlapping reads and retry after temporary failures");
 assert.ok(js.includes("method: 'POST'")&&js.includes("/rest/v1/yalda_wishes"),"wishes must be submitted to Supabase");
 assert.ok(js.includes("loadWall")&&js.includes("setInterval(loadWall, 30000)"),"public wish wall must refresh periodically");
