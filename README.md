@@ -69,7 +69,7 @@
 
 - index.html، discover.html (تولیدشده از templates/discover.html)، templates/discover.html و resources.html
 - css/style.css
-- js/app.js، js/discover.js، js/data.js، js/hafez.js، js/share.js، js/storage.js و js/profile.js
+- js/app.js، js/discover.js، js/discover-utils.js، js/data.js، js/hafez.js، js/share.js، js/storage.js و js/profile.js
 - data/content.json، data/hafez-fallbacks.json و data/interpretations.json
 - scripts/build-pages.mjs
 - tests/
