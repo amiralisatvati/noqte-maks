@@ -34,6 +34,11 @@
 .pomegranate-left,.pomegranate-right{fill:#c54b58;stroke:#e68a78;stroke-width:2;transform-origin:112px 110px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .pomegranate-right{fill:#9e334c}.pomegranate-seeds{fill:#f5c46e;opacity:.1;transition:opacity .5s .25s}.pomegranate-crack{fill:none;stroke:#f5b477;stroke-width:2;stroke-dasharray:4 5}
 .pomegranate-button.is-open .pomegranate-left{transform:translateX(-23px) rotate(-13deg)}.pomegranate-button.is-open .pomegranate-right{transform:translateX(23px) rotate(13deg)}.pomegranate-button.is-open .pomegranate-seeds{opacity:1}.pomegranate-button.is-open .pomegranate-crack{opacity:0}
+.pomegranate-seeds circle{transform-box:fill-box;transform-origin:center;opacity:0}
+.pomegranate-button.is-open .pomegranate-seeds circle{animation:seed-drop .72s cubic-bezier(.2,.8,.2,1) forwards}
+.pomegranate-button.is-open .pomegranate-seeds circle:nth-child(2n){animation-delay:.08s}
+.pomegranate-button.is-open .pomegranate-seeds circle:nth-child(3n){animation-delay:.16s}
+@keyframes seed-drop{0%{opacity:0;transform:translateY(-8px) scale(.5)}65%{opacity:1;transform:translateY(25px) scale(1.15)}100%{opacity:1;transform:translateY(18px) scale(1)}}
 .section-heading{max-width:740px;margin:0 auto 28px;text-align:center}.section-heading .eyebrow{justify-content:center}.section-heading p:last-child{color:#c9c0b5;margin:0}
 .group-setup{max-width:680px;margin:auto;display:grid;gap:12px}.group-setup label,.greeting-fields label{display:flex;gap:10px;align-items:baseline;color:#f0dfc7;font-size:13px}.group-setup label span{color:#b9aa9a;font-size:11px}
 .group-setup textarea,.greeting-fields input,.greeting-fields select{width:100%;border:1px solid rgba(215,195,169,.28);background:rgba(18,30,49,.55);color:#fff1df;border-radius:10px;padding:12px 14px;outline:none}
