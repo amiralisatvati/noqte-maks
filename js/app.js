@@ -532,13 +532,21 @@ function setupMotion() {
 }
 
 function setupNavigation() {
-  const links = [...document.querySelectorAll(".nav-link")];
-  const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const links = [...document.querySelectorAll(".nav-link, .mobile-dock a")];
+  const sections = links.map((link) => {
+    const href = link.getAttribute("href") || "";
+    return href.startsWith("#") ? document.querySelector(href) : null;
+  }).filter(Boolean);
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
       }
     });
   }, { rootMargin: "-25% 0px -60% 0px" });
