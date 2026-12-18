@@ -15,7 +15,7 @@
   const oldCount = body.querySelector('.xp-note');
   if (oldCount) oldCount.remove();
   const description = section.querySelector('.section-heading > p:last-child');
-  if (description) description.textContent = 'نام یا لقب دلخواهت را انتخاب کن، آرزویت را در چند جمله بنویس و به آسمان بسپار؛ در شب یلدا، آرزوها کنار هم خوانده می‌شوند.';
+  if (description) description.textContent = 'آرزویت را ثبت کن؛ تعداد آرزوها و نام همراهان در این آسمان دیده می‌شود، اما متن آرزوها خصوصی می‌ماند.';
 
   const form = document.createElement('form');
   form.className = 'wish-form';
@@ -25,7 +25,7 @@
     <label class="wish-label" for="wish-text">آرزوی یلدایی تو</label>
     <textarea class="xp-input wish-field wish-textarea" id="wish-text" name="wish" maxlength="180" rows="3" placeholder="آرزویت را در چند جمله بنویس…" required></textarea>
     <p class="wish-char-count">۰ از ۱۸۰ نویسه</p>
-    <label class="wish-consent"><input type="checkbox" required><span>می‌پذیرم که نام و آرزویم از شب یلدا برای همهٔ بازدیدکنندگان نمایش داده شود.</span></label>
+    <label class="wish-consent"><input type="checkbox" required><span>می‌پذیرم که نام یا لقبم در فهرست عمومی دیده شود؛ متن آرزویم منتشر نخواهد شد.</span></label>
     <input class="wish-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="button button-yalda wish-submit" type="submit">سپردن آرزو به آسمان</button>`;
   const status = document.createElement('p');
@@ -34,7 +34,7 @@
   status.setAttribute('aria-live', 'polite');
   const privacy = document.createElement('p');
   privacy.className = 'wish-privacy';
-  privacy.textContent = 'نام کوچک یا لقب بنویس؛ اطلاعات تماس، نشانی یا اطلاعات خصوصی وارد نکن. هر مرورگر یک آرزو ثبت می‌کند.';
+  privacy.textContent = 'نام کوچک یا لقب بنویس و اطلاعات خصوصی وارد نکن. فقط نام نمایش داده می‌شود؛ متن آرزو حتی پس از شب یلدا هم خصوصی می‌ماند. هر مرورگر یک آرزو ثبت می‌کند.';
   const title = document.createElement('h3');
   title.className = 'wish-wall-title';
   title.textContent = 'آرزوهای این آسمان';
@@ -119,22 +119,22 @@
       revealBox.dataset.state = 'setup';
       revealHeading.textContent = 'آسمان آرزوها در حال آماده شدن است';
       revealMessage.textContent = 'اتصال بخش آرزوهای مشترک هنوز کامل نشده؛ پس از تکمیل اتصال، می‌توانی آرزویت را ثبت کنی.';
-      revealCountdown.textContent = 'زمان آشکار شدن: ۳۰ آذر ۱۴۰۵، ساعت ۱۷:۰۰ به وقت تهران';
+      revealCountdown.textContent = 'شب یلدا · ۳۰ آذر ۱۴۰۵، ساعت ۱۷:۰۰ به وقت تهران';
       return;
     }
     if (remaining > 0) {
       revealBox.dataset.state = 'waiting';
-      revealHeading.textContent = 'ستاره‌ها فعلاً پنهان‌اند';
-      revealMessage.textContent = 'آرزوها ثبت می‌شوند، اما طبق قرار، همه با هم در شب یلدا برای عموم آشکار خواهند شد.';
+      revealHeading.textContent = 'ستاره‌ها و نام‌ها دیده می‌شوند';
+      revealMessage.textContent = 'تعداد آرزوها و نام همراهان نمایش داده می‌شود؛ متن آرزوها خصوصی می‌ماند.';
       const days = Math.floor(remaining / 86400000);
       const hours = Math.floor((remaining % 86400000) / 3600000);
       const minutes = Math.floor((remaining % 3600000) / 60000);
       const seconds = Math.floor((remaining % 60000) / 1000);
-      revealCountdown.textContent = `${fa(days)} روز · ${fa(hours)} ساعت · ${fa(minutes)} دقیقه · ${fa(seconds)} ثانیه تا گشوده شدن آسمان`;
+      revealCountdown.textContent = `${fa(days)} روز · ${fa(hours)} ساعت · ${fa(minutes)} دقیقه · ${fa(seconds)} ثانیه تا شب یلدا`;
     } else {
       revealBox.dataset.state = 'open';
-      revealHeading.textContent = 'آسمان آرزوها گشوده شد';
-      revealMessage.textContent = 'حالا می‌توانی آرزوهای ثبت‌شده را بخوانی؛ شاید آرزوی تو هم چراغی در دل کسی روشن کند.';
+      revealHeading.textContent = 'آسمان آرزوها روشن است';
+      revealMessage.textContent = 'نام‌ها و تعداد آرزوها کنار هم دیده می‌شوند؛ متن آرزوها خصوصی باقی می‌ماند.';
       revealCountdown.textContent = '۳۰ آذر ۱۴۰۵ · ساعت ۱۷:۰۰ به وقت تهران';
     }
   };
@@ -155,28 +155,26 @@
       submit.disabled = name.disabled = wish.disabled = consent.disabled = true;
       setStatus('از این مرورگر یک آرزو ثبت شده است؛ ممنون که ستاره‌ای به آسمان یلدا سپردی.', 'success');
     } else {
-      setStatus(Date.now() < revealAt
-        ? 'آرزویت ثبت می‌شود و تا شب یلدا برای همه پنهان می‌ماند.'
-        : 'شب یلدا رسیده؛ آرزویت را ثبت کن تا در کنار بقیه دیده شود.');
+      setStatus('آرزویت ثبت می‌شود؛ نامت در فهرست عمومی دیده خواهد شد و متن آرزو خصوصی می‌ماند.');
     }
   };
 
   let poll = null;
   let loadingWall = false;
   async function loadWall() {
-    if (!configured || Date.now() < revealAt || loadingWall) return;
+    if (!configured || loadingWall) return;
     loadingWall = true;
-    note.textContent = 'در حال گشودن آرزوها…';
+    note.textContent = 'در حال دریافت نام‌های آسمان آرزوها…';
     try {
-      const response = await fetch(`${api}?select=id,display_name,wish&order=created_at.asc&limit=500`, {
+      const response = await fetch(`${api}?select=id,display_name&order=created_at.asc&limit=1000`, {
         headers: { apikey: key }, cache: 'no-store'
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const rows = await response.json();
       wall.replaceChildren();
-      if (!rows.length) note.textContent = 'هنوز آرزویی ثبت نشده؛ شاید اولین ستاره از آنِ تو باشد.';
+      if (!rows.length) note.textContent = 'هنوز آرزویی ثبت نشده؛ شاید اولین نام از آنِ تو باشد.';
       else {
-        note.textContent = `${fa(rows.length)} آرزو در آسمان یلدا روشن شده است.`;
+        note.textContent = `${fa(rows.length)} آرزو در آسمان ثبت شده است؛ متن همهٔ آرزوها خصوصی می‌ماند.`;
         rows.forEach((row, i) => {
           const card = document.createElement('li');
           card.className = 'wish-card';
@@ -189,16 +187,13 @@
           const person = document.createElement('strong');
           person.className = 'wish-card-name';
           person.textContent = row.display_name || 'یک دوست';
-          const text = document.createElement('p');
-          text.className = 'wish-card-text';
-          text.textContent = row.wish || '';
-          card.append(star, number, person, text);
+          card.append(star, number, person);
           wall.append(card);
         });
       }
-      revealMessage.textContent = 'آرزوهای ثبت‌شده حالا کنار هم قرار گرفته‌اند؛ با حوصله بخوانشان.';
+      revealMessage.textContent = 'تعداد آرزوها و نام‌های ثبت‌شده نمایش داده می‌شوند؛ متن آرزوها خصوصی می‌ماند.';
     } catch (error) {
-      note.textContent = 'باز کردن آسمان آرزوها ممکن نشد؛ اتصال پایگاه داده را بررسی کن. دوباره تلاش می‌کنیم.';
+      note.textContent = 'دریافت نام‌ها ممکن نشد؛ اتصال پایگاه داده و اجرای فایل تنظیمات Supabase را بررسی کن. دوباره تلاش می‌کنیم.';
       console.error('Yalda wishes:', error);
     } finally {
       loadingWall = false;
@@ -226,10 +221,8 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 160)}`);
       try { localStorage.setItem(submittedKey, '1'); } catch { /* storage may be blocked */ }
       submit.disabled = name.disabled = wish.disabled = consent.disabled = true;
-      setStatus(Date.now() < revealAt
-        ? 'آرزویت با موفقیت ثبت شد؛ در شب یلدا همراه آرزوهای دیگران آشکار می‌شود. ✦'
-        : 'آرزویت ثبت شد و در آسمان یلدای همه قرار گرفت. ✦', 'success');
-      if (Date.now() >= revealAt) await loadWall();
+      setStatus('آرزویت ثبت شد؛ نامت به فهرست عمومی اضافه می‌شود و متن آرزو خصوصی می‌ماند. ✦', 'success');
+      await loadWall();
     } catch (error) {
       submit.disabled = false;
       setStatus('ثبت آرزو انجام نشد. اتصال اینترنت یا تنظیمات پایگاه داده را بررسی کن.', 'error');
@@ -237,24 +230,12 @@
     }
   });
 
+  title.textContent = 'نام‌های آسمان آرزوها';
   updateRevealInfo();
   updateForm();
-  if (configured && Date.now() >= revealAt) {
-    title.textContent = 'آرزوهای آشکارشدهٔ یلدا';
+  if (configured) {
+    note.textContent = 'نام‌ها و تعداد آرزوها نمایش داده می‌شوند؛ متن آرزوها برای همیشه خصوصی می‌ماند.';
     loadWall();
-  } else if (configured) {
-    title.textContent = 'آرزوهایی که در یلدا آشکار می‌شوند';
-    note.textContent = 'آرزوها ثبت می‌شوند، اما برای حفظ غافلگیری تا زمان گشوده شدن آسمان نمایش داده نخواهند شد.';
-    const revealTimer = window.setInterval(() => {
-      if (Date.now() >= revealAt) {
-        window.clearInterval(revealTimer);
-        title.textContent = 'آرزوهای آشکارشدهٔ یلدا';
-        updateRevealInfo();
-        updateForm();
-        loadWall();
-      } else {
-        updateRevealInfo();
-      }
-    }, 1000);
+    window.setInterval(updateRevealInfo, 1000);
   }
 })();
