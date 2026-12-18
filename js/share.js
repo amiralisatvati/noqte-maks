@@ -80,16 +80,16 @@ export async function drawShareCard(canvas, item, size = "1080x1350", displayNam
   try { await document.fonts.ready; } catch { /* fallback fonts remain available */ }
   const compact = height === 630;
   const margin = compact ? 78 : 92;
-  const ink = "#30271e";
-  const muted = "#8c785f";
-  const gold = "#a88755";
-  const paper = "#efe7d9";
+  const ink = "#e6eaf5";
+  const muted = "#93a0c4";
+  const gold = "#22d3ee";
+  const paper = "#131a33";
   context.fillStyle = paper;
   context.fillRect(0, 0, width, height);
-  context.strokeStyle = "rgba(156,113,84,.28)";
+  context.strokeStyle = "rgba(34,211,238,.30)";
   context.lineWidth = 2;
   context.strokeRect(28, 28, width - 56, height - 56);
-  context.strokeStyle = "rgba(156,113,84,.18)";
+  context.strokeStyle = "rgba(167,139,250,.22)";
   context.strokeRect(45, 45, width - 90, height - 90);
 
   const left = margin;
