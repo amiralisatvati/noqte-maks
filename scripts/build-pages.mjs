@@ -31,7 +31,7 @@ const discoverCards = content.map((item, index) => {
     '<a class="tile-open" href="' + itemUrl + '" aria-label="بازکردن نوشته از ' + escapeHtml(item.author) + '">↗</a></div>' +
     '<div class="tile-source">' + source + '</div>' +
     '</article>';
-}).join('\\n');
+}).join('\n');
 
 const discoverCount = content.length.toLocaleString("fa-IR");
 const discoverHtml = discoverTemplate
