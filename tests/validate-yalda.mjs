@@ -12,5 +12,5 @@ assert.ok(mood.includes("dataset.timeTheme"),"time-based theme must be applied")
 assert.ok(index.includes('href="yalda.html"')&&index.includes("yalda-home-card"),"home must link to Yalda");
 assert.ok(css.includes("prefers-reduced-motion"),"Yalda page must respect reduced motion");
 assert.ok(sw.includes("./yalda.html")&&sw.includes("./js/yalda.js")&&sw.includes("./css/yalda.css"),"offline cache must include Yalda assets");
-assert.ok(build.includes('new URL("yalda.html",base).href'),"Yalda page must be in sitemap");
+assert.ok(build.includes('new URL("yalda.html", base).href'),"Yalda page must be in sitemap");
 console.log("✓ Yalda countdown, themes, group Faal, pomegranate, candlelight, particles, literature and share card are wired.");
