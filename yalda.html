@@ -75,8 +75,10 @@
 <article class="group-poem" id="group-poem" aria-live="polite"><p class="group-poem-title" id="group-poem-title">غزل این نوبت</p><blockquote id="group-poem-text">برای گشودن فال، نیت کن.</blockquote><a id="group-poem-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع در گنجور ↗</a></article></div>
 <div class="group-actions"><button class="button button-yalda" id="next-person" type="button">فال نفر بعدی</button><button class="button button-outline" id="share-group" type="button">کپی نتیجهٔ جمع</button><button class="button button-outline" id="reset-group" type="button">شروع دوباره</button></div><p class="group-status" id="group-status" role="status" aria-live="polite"></p></div>
 </section>
-<section class="night-panel reading-panel" id="shahnameh" aria-labelledby="shahnameh-title"><div class="section-heading"><p class="eyebrow">از دفتر حماسه</p><h2 id="shahnameh-title">چند بیت شاهنامه</h2><p>آغاز شاهنامه؛ یادآوریِ خرد و روشنایی در بلندترین شب.</p></div>
-<blockquote class="classic-verse">به نام خداوندِ جان و خرد<br>کز این برتر، اندیشه، بر نگذرد<br><br>توانا بُوَد هر که دانا بُوَد<br>ز دانش، دلِ پیر، بُرنا بُوَد</blockquote>
+<section class="night-panel reading-panel" id="shahnameh" aria-labelledby="shahnameh-title"><div class="section-heading"><p class="eyebrow">از دفتر حماسه</p><h2 id="shahnameh-title">چند بیت شاهنامه</h2><p>هر بار چند بیت تازه از آغاز شاهنامه؛ با دکمه، گزیده‌ای دیگر بخوان.</p></div>
+<blockquote class="classic-verse" aria-live="polite">به نام خداوند جان و خرد
+کز این برتر اندیشه برنگذرد</blockquote>
+<div class="xp-row"><button class="button button-outline" id="new-shahnameh-lines" type="button">بیت‌های تازه</button></div>
 <a class="source-link" href="https://ganjoor.net/ferdousi/shahname/aghaz/sh1" target="_blank" rel="noopener noreferrer">خواندن آغاز شاهنامه در گنجور ↗</a></section>
 <section class="night-panel stories-panel" id="night-stories" aria-labelledby="stories-title">
 <div class="section-heading"><p class="eyebrow">قصه‌ای برای امشب</p><h2 id="stories-title">چراغ قصه را روشن کن</h2><p>حکایت‌های کوتاه از گلستان سعدی و مثنوی؛ برای خواندن آرام و بلندخوانی کنار هم.</p></div>
@@ -105,9 +107,17 @@
 <div class="greeting-builder"><div class="greeting-fields"><label for="recipient-name">برای</label><input id="recipient-name" maxlength="28" placeholder="نام دوستت">
 <label for="greeting-verse">متن کارت</label><select id="greeting-verse">
 <option value="شب اگر طولانی‌ست، به روشناییِ یک دانه امید می‌بندیم.">یک آرزوی یلدایی</option>
-<option value="به نام خداوندِ جان و خرد&#10;کز این برتر، اندیشه، بر نگذرد">بیتی از شاهنامه</option>
-<option value="بشنوید ای دوستان این داستان&#10;خود حقیقت نقدِ حالِ ماست آن">بیتی از مثنوی</option>
-<option value="بیا تا گل برافشانیم و می در ساغر اندازیم&#10;فلک را سقف بشکافیم و طرحی نو دراندازیم">بیتی از حافظ</option></select>
+<option value="در بلندترین شب سال، برایت فردایی روشن و دلی آرام آرزو می‌کنم.">فردایی روشن</option>
+<option value="بگذار امشب انارِ امید در دل‌هایمان دانه کند.">انار امید</option>
+<option value="کنار تو، طولانی‌ترین شب هم کوتاه و روشن است.">کنار تو</option>
+<option value="به گرمای یک یاد، به روشنایی یک آرزو؛ یلدایت مبارک.">گرمای یک یاد</option>
+<option value="هر دانهٔ انار، بهانه‌ای برای شکرگزاری و هر لبخند، چراغی برای این شب است.">دانه‌های انار</option>
+<option value="بیا تا گل برافشانیم و می در ساغر اندازیم&#10;فلک را سقف بشکافیم و طرحی نو دراندازیم">دو بیت از حافظ</option>
+<option value="به نام خداوند جان و خرد&#10;کز این برتر اندیشه برنگذرد">آغاز شاهنامه</option>
+<option value="بشنوید ای دوستان این داستان&#10;خود حقیقت نقد حال ماست آن">دو بیت از مثنوی</option>
+<option value="بنی‌آدم اعضای یکدیگرند&#10;که در آفرینش ز یک گوهرند">بنی‌آدم · سعدی</option>
+<option value="دوش دیدم که ملائک در میخانه زدند&#10;گل آدم بسرشتند و به پیمانه زدند">غزل حافظ</option>
+</select>
 <button class="button button-yalda" id="make-greeting" type="button">ساخت کارت</button><div class="greeting-actions"><button class="button button-outline" id="download-greeting" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-greeting" type="button">اشتراک‌گذاری</button></div></div>
 <div class="greeting-preview"><canvas id="yalda-canvas" width="540" height="675" aria-label="پیش‌نمایش کارت تبریک یلدا"></canvas></div></div>
 </section>
