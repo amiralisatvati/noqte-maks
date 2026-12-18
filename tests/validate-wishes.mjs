@@ -36,3 +36,5 @@ assert.ok(css.includes("wish-marker-glow")&&css.includes(".wish-card-star"),"wis
 
 assert.ok(js.includes("تلاش دوباره برای دریافت نام‌ها")&&js.includes("error.status")&&js.includes("person.textContent"),"wish wall must show names or a clear retryable Supabase error");
 assert.ok(css.includes(".wish-empty")&&css.includes(".wish-retry")&&css.includes(".wish-card-name"),"wish names, empty states and retry controls must be visible");
+
+assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم نشده است")&&js.includes("Content-Range")||js.includes("content-range"),"wish wall must explain setup issues and read totals");
