@@ -13,45 +13,79 @@ function panel(id,eyebrow,title,desc){const body=h('div',{class:'xp-body'});cons
 
 /* ۱) سفره‌ی یلدای تعاملی */
 const ITEMS=[
-{e:'🍉',icon:'watermelon',n:'هندوانه',t:'هندوانه از میوه‌های شناخته‌شدهٔ شب یلداست؛ سرخی آن یادآور گرما و روشنایی است.'},
-{e:'🍎',icon:'pomegranate',n:'انار',t:'انار با دانه‌های سرخش از نمادهای اصلی سفرهٔ یلداست.'},
-{e:'🥜',n:'آجیل و خشکبار',t:'آجیل، مغزها و میوه‌های خشک برای پذیرایی و دورهم‌نشینی.'},
-{e:'🕯️',icon:'candle',n:'شمع',t:'شمعی کوچک برای روشن‌تر کردن بلندترین شب سال.'},
-{e:'📖',n:'دیوان حافظ',t:'دیوان حافظ برای فال و شعرخوانی در جمع.'},
-{e:'🍬',n:'شیرینی و باسلوق',t:'شیرینی‌های خانگی و باسلوق برای پذیرایی یلدایی.'},
-{e:'🍊',n:'خرمالو و مرکبات',t:'خرمالو، پرتقال و میوه‌های فصل پاییز.'},
-{e:'🍎',n:'سیب',t:'سیب و دیگر میوه‌های فصل برای کامل شدن سفره.'},
-{e:'🍵',n:'چای و دمنوش',t:'چای یا دمنوش گرم برای شب‌نشینی طولانی.'},
-{e:'🍠',n:'لبو و کدو',t:'لبو و کدو تنبلِ پخته از خوراکی‌های محبوب زمستانی.'},
-{e:'🌴',n:'خرما و انجیر',t:'خرما و انجیر خشک در کنار آجیل و میوه‌ها.'},
-{e:'🪞',n:'آینه',t:'آینه برای آراستن سفره و بازتاب نور شمع.'}
-];
+{e:'🍉',icon:'watermelon',n:'هندوانه',t:'قاچ هندوانه؛ میوهٔ سرخ و آشنای شب یلدا.'},
+{e:'🍎',icon:'pomegranate',n:'انار',t:'انار سرخ و دانه‌هایش؛ یکی از نشانه‌های اصلی سفرهٔ یلدا.'},
+{e:'🥜',icon:'nuts',n:'آجیل و خشکبار',t:'آجیل، مغزها و میوه‌های خشک برای پذیرایی.'},
+{e:'🕯️',icon:'candle',n:'شمع',t:'نور شمع برای روشن‌تر کردن بلندترین شب سال.'},
+{e:'📖',icon:'book',n:'دیوان حافظ',t:'برای فال گرفتن و شعرخوانی در جمع.'},
+{e:'🍬',icon:'sweets',n:'شیرینی و باسلوق',t:'شیرینی‌های خانگی و باسلوق برای پذیرایی یلدایی.'},
+{e:'🍊',icon:'persimmon',n:'خرمالو و مرکبات',t:'خرمالو، پرتقال و میوه‌های فصل پاییز.'},
+{e:'🍏',icon:'apple',n:'سیب',t:'سیب و میوه‌های فصل برای کامل شدن سفره.'},
+{e:'🍵',icon:'tea',n:'چای و دمنوش',t:'یک استکان نوشیدنی گرم برای شب‌نشینی طولانی.'},
+{e:'🍠',icon:'beet',n:'لبو و کدو',t:'لبو و کدو پخته از خوراکی‌های محبوب زمستانی.'},
+{e:'🌴',icon:'dates',n:'خرما و انجیر',t:'خرما و انجیر خشک در کنار آجیل و میوه‌ها.'},
+{e:'🪞',icon:'mirror',n:'آینه',t:'آینه برای آراستن سفره و بازتاب نور شمع.'}
+];;
 function itemArt(it){
 const wrap=h('span',{class:'xp-chip-art','aria-hidden':'true'});
-if(it.icon==='watermelon')wrap.innerHTML='<svg viewBox="0 0 100 76"><path d="M8 53 Q50 -13 92 53 Q50 75 8 53Z" fill="#397b58"/><path d="M14 52 Q50 -3 86 52 Q50 68 14 52Z" fill="#b9cc70"/><path d="M20 50 Q50 7 80 50 Q50 61 20 50Z" fill="#e85163"/><g fill="#4a1828"><ellipse cx="38" cy="36" rx="2.5" ry="5"/><ellipse cx="51" cy="27" rx="2.5" ry="5"/><ellipse cx="64" cy="36" rx="2.5" ry="5"/></g></svg>';
-else if(it.icon==='pomegranate')wrap.innerHTML='<svg viewBox="0 0 80 82"><path d="M31 19 24 6 39 15 43 2 48 15 62 7 53 24" fill="#648d51" stroke="#416b42" stroke-width="2" stroke-linejoin="round"/><path d="M24 21 Q10 26 10 46 Q10 73 39 77 Q68 73 70 46 Q70 27 53 21 Q40 27 24 21Z" fill="#b92949" stroke="#7d1d39" stroke-width="3"/><path d="M18 45 Q23 28 39 30 Q55 28 63 45 Q60 66 40 70 Q20 67 18 45Z" fill="#e94d65"/><g fill="#ffd58d"><path d="M28 39l5 8-5 5-5-5Z"/><path d="M43 35l5 8-5 5-5-5Z"/><path d="M55 46l5 8-5 5-5-5Z"/><path d="M36 55l5 8-5 5-5-5Z"/></g></svg>';
-else if(it.icon==='candle')wrap.innerHTML='<svg viewBox="0 0 60 82"><path d="M30 3 C43 20 40 29 30 33 C18 30 19 18 30 3Z" fill="#f3a64f"/><path d="M30 13 Q38 25 30 29 Q24 26 30 13Z" fill="#ffe5a0"/><path d="M30 31V39" stroke="#573448" stroke-width="2.5"/><rect x="18" y="38" width="24" height="37" rx="5" fill="#e9c98e" stroke="#fff0c8" stroke-width="1.5"/><path d="M18 45Q30 50 42 45" fill="none" stroke="#c69a62" stroke-width="2"/></svg>';
-else wrap.textContent=it.e;
+const art={
+watermelon:'<svg viewBox="0 0 100 76"><path d="M8 53 Q50 -13 92 53 Q50 75 8 53Z" fill="#285f43" stroke="#183d30" stroke-width="2"/><path d="M14 52 Q50 -3 86 52 Q50 68 14 52Z" fill="#9ebc68"/><path d="M20 50 Q50 7 80 50 Q50 61 20 50Z" fill="#e94f61"/><g fill="#4a1828"><ellipse cx="38" cy="36" rx="2.7" ry="5.6"/><ellipse cx="51" cy="27" rx="2.7" ry="5.6"/><ellipse cx="64" cy="36" rx="2.7" ry="5.6"/><ellipse cx="47" cy="47" rx="2.3" ry="4.3"/></g><path d="M21 52Q50 68 79 52" fill="none" stroke="#f08b87" stroke-width="1.5"/></svg>',
+pomegranate:'<svg viewBox="0 0 80 82"><path d="M31 19 24 6 39 15 43 2 48 15 62 7 53 24" fill="#648d51" stroke="#416b42" stroke-width="2" stroke-linejoin="round"/><path d="M24 21Q10 26 10 46Q10 73 39 77Q68 73 70 46Q70 27 53 21Q40 27 24 21Z" fill="#9e1d3d" stroke="#f28b91" stroke-width="2.5"/><path d="M18 45Q23 28 39 30Q55 28 63 45Q60 66 40 70Q20 67 18 45Z" fill="#d53d58"/><g fill="#ffd58d"><path d="M28 39l5 8-5 5-5-5Z"/><path d="M43 35l5 8-5 5-5-5Z"/><path d="M55 46l5 8-5 5-5-5Z"/><path d="M36 55l5 8-5 5-5-5Z"/></g><path d="M22 35Q29 24 39 26" fill="none" stroke="#ffb5a4" stroke-width="2"/></svg>',
+nuts:'<svg viewBox="0 0 100 76"><ellipse cx="50" cy="57" rx="39" ry="13" fill="#9c5e39"/><path d="M11 45Q50 65 89 45L82 57Q50 78 18 57Z" fill="#d69a58" stroke="#f0cf9a" stroke-width="2"/><g stroke="#784323" stroke-width="1.5"><ellipse cx="28" cy="36" rx="9" ry="13" fill="#c38a4a" transform="rotate(-25 28 36)"/><ellipse cx="48" cy="30" rx="10" ry="14" fill="#8f5b38" transform="rotate(18 48 30)"/><ellipse cx="68" cy="36" rx="9" ry="13" fill="#e4b46a" transform="rotate(-18 68 36)"/><circle cx="39" cy="46" r="7" fill="#f1d29a"/><circle cx="59" cy="47" r="7" fill="#f2d6a1"/></g></svg>',
+candle:'<svg viewBox="0 0 60 82"><ellipse cx="30" cy="76" rx="17" ry="4" fill="#8d6949"/><path d="M30 3C43 20 40 29 30 33C18 30 19 18 30 3Z" fill="#f3a64f"/><path d="M30 13Q38 25 30 29Q24 26 30 13Z" fill="#fff1ba"/><path d="M30 31V39" stroke="#573448" stroke-width="2.5"/><rect x="18" y="38" width="24" height="37" rx="5" fill="#e9c98e" stroke="#fff0c8" stroke-width="1.5"/><path d="M18 45Q30 50 42 45M18 58Q30 63 42 58" fill="none" stroke="#c69a62" stroke-width="2"/><path d="M23 51V68" stroke="#fff8df" stroke-width="2" opacity=".55"/></svg>',
+book:'<svg viewBox="0 0 100 76"><path d="M8 14Q30 5 49 19V65Q29 52 8 60Z" fill="#9e3149" stroke="#e9bd7a" stroke-width="3"/><path d="M92 14Q70 5 51 19V65Q71 52 92 60Z" fill="#6f2940" stroke="#e9bd7a" stroke-width="3"/><path d="M50 19V66" stroke="#f5dcad" stroke-width="3"/><path d="M17 25Q31 20 42 29M17 36Q31 31 42 40M58 29Q72 20 84 25M58 40Q72 31 84 36" fill="none" stroke="#f5dcad" stroke-width="2"/><path d="M13 18L13 54M87 18V54" stroke="#d88a68" stroke-width="1.5"/></svg>',
+sweets:'<svg viewBox="0 0 100 76"><ellipse cx="50" cy="58" rx="42" ry="12" fill="#d9b887"/><ellipse cx="50" cy="52" rx="38" ry="10" fill="#fff0d6" stroke="#b88c5b" stroke-width="2"/><g stroke="#a76b50" stroke-width="1.4"><rect x="22" y="27" width="19" height="22" rx="4" fill="#e9c78e"/><rect x="43" y="21" width="20" height="27" rx="4" fill="#c66b53"/><rect x="65" y="29" width="15" height="19" rx="4" fill="#e4b875"/></g><g fill="#fff1c8"><circle cx="31" cy="34" r="2"/><circle cx="53" cy="29" r="2.2"/><circle cx="72" cy="35" r="1.8"/></g></svg>',
+persimmon:'<svg viewBox="0 0 100 76"><path d="M48 22Q29 6 15 24Q7 42 24 56Q41 67 51 49Z" fill="#e87830" stroke="#a94b27" stroke-width="2"/><path d="M52 22Q71 6 85 24Q93 42 76 56Q59 67 49 49Z" fill="#f18a35" stroke="#a94b27" stroke-width="2"/><path d="M49 22Q30 12 23 19M50 22Q70 12 78 19M50 19L50 9" fill="none" stroke="#557b46" stroke-width="4" stroke-linecap="round"/><path d="M25 29Q18 40 28 48M73 29Q82 40 72 48" fill="none" stroke="#ffd28b" stroke-width="2" opacity=".75"/></svg>',
+apple:'<svg viewBox="0 0 100 76"><path d="M50 22Q31 10 18 29Q9 51 31 64Q44 70 50 61Q58 70 71 64Q92 51 82 29Q69 10 50 22Z" fill="#c84c4c" stroke="#87323c" stroke-width="2"/><path d="M50 23Q47 11 54 5" stroke="#684329" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M53 12Q67 1 77 10Q65 22 53 12Z" fill="#648b51"/><path d="M25 33Q22 45 32 52" stroke="#f6b6a0" stroke-width="3" fill="none" opacity=".65"/></svg>',
+tea:'<svg viewBox="0 0 100 76"><path d="M18 34H73V55Q71 68 47 68Q22 68 18 55Z" fill="#e8d2ad" stroke="#ac805d" stroke-width="3"/><path d="M73 39Q95 35 88 53Q85 61 72 58" fill="none" stroke="#c89d6c" stroke-width="5"/><path d="M21 39H70V50Q50 56 21 50Z" fill="#9d3e2f"/><path d="M33 25Q24 13 34 5M50 25Q41 13 51 5M65 25Q57 14 66 8" fill="none" stroke="#f2dfbe" stroke-width="3" stroke-linecap="round"/><ellipse cx="47" cy="68" rx="30" ry="4" fill="#b68e64"/></svg>',
+beet:'<svg viewBox="0 0 100 76"><path d="M34 19Q20 5 15 13M42 20Q43 1 56 8M52 21Q69 5 77 13" fill="none" stroke="#63864d" stroke-width="4" stroke-linecap="round"/><path d="M22 28Q13 17 10 35Q9 58 31 63Q52 65 56 43Q60 22 39 24Z" fill="#a82048" stroke="#711b38" stroke-width="2"/><path d="M62 31Q51 20 49 38Q48 62 69 65Q91 62 92 42Q90 22 72 26Z" fill="#d44d62" stroke="#8e2440" stroke-width="2"/><path d="M24 35Q19 47 30 55M66 39Q60 50 73 57" fill="none" stroke="#f18b9a" stroke-width="2"/></svg>',
+dates:'<svg viewBox="0 0 100 76"><ellipse cx="50" cy="57" rx="40" ry="12" fill="#b57f4c"/><ellipse cx="50" cy="51" rx="36" ry="10" fill="#e8c58b"/><g fill="#804329" stroke="#552c24" stroke-width="1.5"><ellipse cx="29" cy="37" rx="8" ry="14" transform="rotate(-32 29 37)"/><ellipse cx="48" cy="32" rx="8" ry="14" transform="rotate(10 48 32)"/><ellipse cx="67" cy="37" rx="8" ry="14" transform="rotate(32 67 37)"/></g><path d="M25 29Q30 20 34 28M44 24Q49 15 53 25M63 29Q68 20 72 28" fill="none" stroke="#d99c67" stroke-width="2"/></svg>',
+mirror:'<svg viewBox="0 0 100 76"><path d="M50 8Q18 8 18 42Q18 63 50 68Q82 63 82 42Q82 8 50 8Z" fill="#b78a54" stroke="#f0d29b" stroke-width="4"/><path d="M50 15Q25 15 25 42Q25 57 50 61Q75 57 75 42Q75 15 50 15Z" fill="#9dc2c5" stroke="#ead1a2" stroke-width="2"/><path d="M35 28Q43 19 57 24L43 50Q33 49 35 28Z" fill="#f4f0dc" opacity=".65"/><path d="M34 67L25 75M66 67L75 75" stroke="#cfaa70" stroke-width="4"/></svg>'
+};
+wrap.innerHTML=art[it.icon]||'';
+if(!art[it.icon]){wrap.classList.add('xp-chip-emoji');wrap.textContent=it.e||'✦';}
 return wrap;
 }
 function sofre(){
-const body=panel('xp-sofre','یک سفره، یک شب','سفره‌ی یلدایت را بچین','از خوراکی‌ها و نشانه‌های آشنای یلدا انتخاب کن؛ چند مورد را با هم روی سفره بگذار و تصویرش را ذخیره کن.');
-const chosen=new Set(),note=h('p',{class:'xp-note',text:'برای دیدن توضیح هر مورد، روی تصویرش در سفره بزن.'}),count=h('p',{class:'xp-items-count',text:'۰ مورد انتخاب شده'});
+const body=panel('xp-sofre','یک سفره، یک شب','سفره‌ی یلدایت را بچین','نشانه‌های یلدا را انتخاب کن؛ یا ایموجی دلخواهت را به سفره اضافه کن.');
+const chosen=new Set(),customItems=[];
+const note=h('p',{class:'xp-note',text:'برای دیدن توضیح هر مورد، روی تصویرش در سفره بزن.'});
+const count=h('p',{class:'xp-items-count',text:'۰ مورد انتخاب شده'});
 const table=h('div',{class:'xp-table','aria-label':'پیش‌نمایش سفرهٔ یلدا','data-empty':'true'});
+const chips=h('div',{class:'xp-row xp-items','aria-label':'خوراکی‌ها و نشانه‌های سفره'});
 const name=h('input',{class:'xp-input',placeholder:'نام (اختیاری)',maxlength:'24','aria-label':'نام برای تصویر سفره'});
-const cv=h('canvas',{class:'xp-canvas',width:'540',height:'540','aria-label':'پیش‌نمایش تصویری سفرهٔ یلدا'});
+const cv=h('canvas',{class:'xp-canvas',width:'1080',height:'1080','aria-label':'پیش‌نمایش با وضوح بالا از سفرهٔ یلدا'});
+const allItems=()=>[...ITEMS,...customItems];
+const renderChip=it=>{
+ const c=h('button',{class:'xp-chip',type:'button','aria-pressed':String(chosen.has(it.n)),'aria-label':it.n,'title':it.n});
+ c.append(itemArt(it),h('span',{class:'xp-chip-label',text:it.n}));
+ c.addEventListener('click',()=>{
+  const on=!chosen.has(it.n);on?chosen.add(it.n):chosen.delete(it.n);
+  c.setAttribute('aria-pressed',String(on));place();draw();
+  note.textContent=on?it.n+' به سفره اضافه شد؛ '+it.t:it.n+' از سفره برداشته شد.';
+ });
+ chips.append(c);
+};
+ITEMS.forEach(renderChip);
 const place=()=>{
- table.replaceChildren();const list=ITEMS.filter(i=>chosen.has(i.n));table.dataset.empty=String(!list.length);
- list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2,b=h('button',{class:'xp-plate',type:'button','aria-label':it.n,'title':it.n});b.append(itemArt(it));b.style.left=(50+Math.cos(a)*34)+'%';b.style.top=(50+Math.sin(a)*34)+'%';b.addEventListener('click',()=>{note.textContent=it.n+'؛ '+it.t;});table.append(b);});
- count.textContent=fa(list.length)+' مورد از '+fa(ITEMS.length)+' مورد انتخاب شده';
+ table.replaceChildren();
+ const list=allItems().filter(i=>chosen.has(i.n));
+ table.dataset.empty=String(!list.length);
+ list.forEach((it,i)=>{
+  const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2;
+  const b=h('button',{class:'xp-plate',type:'button','aria-label':it.n,'title':it.n});
+  b.append(itemArt(it));b.style.left=(50+Math.cos(a)*34)+'%';b.style.top=(50+Math.sin(a)*34)+'%';
+  b.addEventListener('click',()=>{note.textContent=it.n+'؛ '+it.t;});table.append(b);
+ });
+ count.textContent=fa(list.length)+' مورد انتخاب شده';
 };
 const drawObject=(g,it,x,y)=>{
  g.save();g.translate(x,y);
  if(it.icon==='watermelon'){
-  g.beginPath();g.moveTo(-34,13);g.quadraticCurveTo(0,-43,34,13);g.quadraticCurveTo(0,31,-34,13);g.closePath();g.fillStyle='#397b58';g.fill();
-  g.beginPath();g.moveTo(-28,12);g.quadraticCurveTo(0,-34,28,12);g.quadraticCurveTo(0,25,-28,12);g.closePath();g.fillStyle='#b9cc70';g.fill();
-  g.beginPath();g.moveTo(-23,10);g.quadraticCurveTo(0,-27,23,10);g.quadraticCurveTo(0,20,-23,10);g.closePath();g.fillStyle='#e85163';g.fill();
-  g.fillStyle='#4a1828';[[-10,-2],[0,-12],[10,-2],[-5,8],[7,8]].forEach(([sx,sy])=>{g.beginPath();g.ellipse(sx,sy,2.2,4.2,-.2,0,Math.PI*2);g.fill();});
+  g.beginPath();g.moveTo(-34,13);g.quadraticCurveTo(0,-43,34,13);g.quadraticCurveTo(0,31,-34,13);g.closePath();g.fillStyle='#285f43';g.fill();
+  g.beginPath();g.moveTo(-28,12);g.quadraticCurveTo(0,-34,28,12);g.quadraticCurveTo(0,25,-28,12);g.closePath();g.fillStyle='#9ebc68';g.fill();
+  g.beginPath();g.moveTo(-23,10);g.quadraticCurveTo(0,-27,23,10);g.quadraticCurveTo(0,20,-23,10);g.closePath();g.fillStyle='#e94f61';g.fill();
+  g.fillStyle='#4a1828';[[-10,-2],[0,-12],[10,-2],[-5,8],[7,8]].forEach(([sx,sy])=>{g.beginPath();g.ellipse(sx,sy,2.4,4.5,-.2,0,Math.PI*2);g.fill();});
  }else if(it.icon==='pomegranate'){
   g.fillStyle='#648d51';g.beginPath();g.moveTo(-10,-29);g.lineTo(-18,-45);g.lineTo(-2,-34);g.lineTo(3,-49);g.lineTo(9,-33);g.lineTo(23,-43);g.lineTo(14,-25);g.closePath();g.fill();
   g.fillStyle='#b92949';g.strokeStyle='#7d1d39';g.lineWidth=3;g.beginPath();g.moveTo(-19,-24);g.bezierCurveTo(-39,-17,-36,20,-18,30);g.quadraticCurveTo(0,42,19,30);g.bezierCurveTo(38,18,37,-17,18,-24);g.quadraticCurveTo(0,-14,-19,-24);g.fill();g.stroke();
@@ -63,25 +97,57 @@ const drawObject=(g,it,x,y)=>{
   g.beginPath();g.moveTo(0,-8);g.quadraticCurveTo(-8,-20,0,-38);g.quadraticCurveTo(12,-22,5,-11);g.closePath();g.fillStyle='#f3a64f';g.fill();
   g.beginPath();g.moveTo(1,-13);g.quadraticCurveTo(-3,-22,1,-29);g.quadraticCurveTo(8,-18,1,-13);g.fillStyle='#ffe5a0';g.fill();
  }else{
-  g.font='54px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(it.e,0,0);
+  g.shadowColor='rgba(255,221,158,.28)';g.shadowBlur=7;
+  g.font='64px "Apple Color Emoji","Segoe UI Emoji",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(it.e||'✦',0,0);g.shadowBlur=0;
  }
  g.restore();
 };
 const draw=()=>{
- const g=cv.getContext('2d'),W=cv.width,H=cv.height,gr=g.createLinearGradient(0,0,W,H);
- gr.addColorStop(0,'#321c32');gr.addColorStop(.52,'#6b293e');gr.addColorStop(1,'#1c2b43');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const g=cv.getContext('2d'),W=540,H=540;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.scale(2,2);
+ const gr=g.createLinearGradient(0,0,W,H);
+ gr.addColorStop(0,'#2d1931');gr.addColorStop(.52,'#742b43');gr.addColorStop(1,'#172a43');
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
  g.fillStyle='rgba(245,207,146,.07)';g.beginPath();g.ellipse(W/2,H/2+12,215,190,0,0,Math.PI*2);g.fill();
- g.strokeStyle='rgba(238,195,126,.75)';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);
- g.strokeStyle='rgba(238,195,126,.28)';g.lineWidth=1.5;g.strokeRect(40,40,W-80,H-80);
- g.textAlign='center';g.direction='rtl';g.fillStyle='#f3c77f';g.font='700 31px Vazirmatn,Tahoma,sans-serif';g.fillText(name.value.trim()?'سفرهٔ یلدای '+name.value.trim():'سفرهٔ یلدا',W/2,82);
- const list=ITEMS.filter(i=>chosen.has(i.n));
- list.forEach((it,i)=>{const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2,x=W/2+Math.cos(a)*148,y=H/2+Math.sin(a)*145;drawObject(g,it,x,y);g.fillStyle='#f1d8ae';g.font='500 15px Vazirmatn,Tahoma,sans-serif';g.fillText(it.n,x,y+49,96);});
+ g.strokeStyle='rgba(238,195,126,.82)';g.lineWidth=3;g.strokeRect(24,24,W-48,H-48);
+ g.strokeStyle='rgba(238,220,184,.35)';g.lineWidth=1.5;g.strokeRect(40,40,W-80,H-80);
+ g.textAlign='center';g.direction='rtl';g.fillStyle='#f3c77f';g.font='700 31px Vazirmatn,Tahoma,sans-serif';
+ g.fillText(name.value.trim()?'سفرهٔ یلدای '+name.value.trim():'سفرهٔ یلدا',W/2,82);
+ const list=allItems().filter(i=>chosen.has(i.n));
+ list.forEach((it,i)=>{
+  const a=Math.PI*2*i/Math.max(list.length,1)-Math.PI/2,x=W/2+Math.cos(a)*145,y=H/2+Math.sin(a)*138;
+  drawObject(g,it,x,y);g.fillStyle='#f1d8ae';g.font='500 13px Vazirmatn,Tahoma,sans-serif';g.fillText(it.n,x,y+47,98);
+ });
  if(!list.length){g.fillStyle='rgba(255,239,213,.8)';g.font='400 21px Vazirmatn,Tahoma,sans-serif';g.fillText('اول چند نشانه از یلدا انتخاب کن',W/2,H/2+12);}
- g.fillStyle='#edcf9f';g.font='400 17px Vazirmatn,Tahoma,sans-serif';g.fillText('نقطه‌مکث · شب یلدا مبارک',W/2,H-53);
+ g.fillStyle='#edcf9f';g.font='400 16px Vazirmatn,Tahoma,sans-serif';g.fillText('نقطه‌مکث · شب یلدا مبارک',W/2,H-53);
 };
-const chips=ITEMS.map(it=>{const c=h('button',{class:'xp-chip',type:'button','aria-pressed':'false','aria-label':it.n});c.append(itemArt(it),h('span',{class:'xp-chip-label',text:it.n}));c.addEventListener('click',()=>{const on=!chosen.has(it.n);on?chosen.add(it.n):chosen.delete(it.n);c.setAttribute('aria-pressed',String(on));place();draw();note.textContent=on?it.n+' به سفره اضافه شد؛ '+it.t:it.n+' از سفره برداشته شد.';});return c;});
-const save=h('button',{class:'button button-yalda',type:'button',text:'ذخیرهٔ تصویر سفره',onclick:()=>{draw();cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=h('a',{href:u,download:'sofre-yalda.png'});a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');}});
-name.addEventListener('input',draw);body.append(h('p',{class:'xp-items-intro',text:'هندوانه و انار، آجیل و خشکبار، شمع، دیوان حافظ و خوراکی‌های فصل را هر طور دوست داری کنار هم بچین.'}),h('div',{class:'xp-row xp-items'},chips),count,table,note,name,cv,h('div',{class:'xp-row'},save));place();draw();
+const emojiInput=h('input',{class:'xp-input xp-emoji-input',placeholder:'ایموجی دلخواهت را بنویس… 🍋',maxlength:'12','aria-label':'ایموجی دلخواه'});
+const emojiAdd=h('button',{class:'button button-yalda xp-emoji-add',type:'button',text:'افزودن به سفره'});
+const presets=h('div',{class:'xp-emoji-presets'});
+const emojiTray=h('aside',{class:'xp-emoji-tray'},h('strong',{text:'ایموجی آزاد'}),h('p',{text:'هر نشانه‌ای دوست داری به سفره اضافه کن.'}),emojiInput,emojiAdd,presets);
+const emojiNames=['🍋','🍇','🌰','🍪','🌼','✨'];
+const addEmoji=value=>{
+ const emoji=String(value||emojiInput.value).trim();
+ if(!emoji||emoji.length>12||!/[\p{Extended_Pictographic}]/u.test(emoji)){
+  note.textContent='یک ایموجی معتبر وارد کن.';return;
+ }
+ if(customItems.some(x=>x.e===emoji)){note.textContent='این ایموجی از قبل به سفره اضافه شده است.';return;}
+ if(customItems.length>=8){note.textContent='حداکثر ۸ ایموجی دلخواه می‌توانی اضافه کنی.';return;}
+ const it={e:emoji,n:'نشانهٔ دلخواه '+fa(customItems.length+1),t:'ایموجی انتخابی تو برای سفرهٔ یلدا.'};
+ customItems.push(it);chosen.add(it.n);renderChip(it);place();draw();emojiInput.value='';
+ note.textContent=it.n+' به سفره اضافه شد.';
+};
+emojiNames.forEach(emoji=>{
+ const b=h('button',{class:'xp-emoji-preset',type:'button','aria-label':'افزودن '+emoji,text:emoji});
+ b.addEventListener('click',()=>addEmoji(emoji));presets.append(b);
+});
+emojiAdd.addEventListener('click',()=>addEmoji());
+emojiInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addEmoji();}});
+const tableLayout=h('div',{class:'xp-table-layout'},table,emojiTray);
+const save=h('button',{class:'button button-yalda',type:'button',text:'ذخیرهٔ تصویر باکیفیت',onclick:()=>{draw();cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=h('a',{href:u,download:'sofre-yalda-hd.png'});a.click();setTimeout(()=>URL.revokeObjectURL(u),2500);},'image/png');}});
+name.addEventListener('input',draw);
+body.append(h('p',{class:'xp-items-intro',text:'هندوانه و انار، آجیل و خشکبار، شمع و دیوان حافظ؛ هرچه روی سفره دوست داری انتخاب کن.'}),chips,count,tableLayout,note,name,cv,h('div',{class:'xp-row'},save));
+place();draw();
 }
 
 /* ۲) چله‌شمار */
@@ -149,15 +215,115 @@ function midnight(){const body=panel('xp-mid','نیمه‌شب','جشن نیمه
 setInterval(()=>{const n=new Date(),p=persianParts(n);const key=p.year+'-'+p.month+'-'+p.day;if(p.month===10&&p.day===1&&n.getHours()===0&&n.getMinutes()<5&&store.get('mid')!==key){store.set('mid',key);celebrate();}},20000);}
 
 /* ۸) آسمان آرزوها */
-function sky(){const body=panel('xp-sky','یک آرزو','آسمان آرزوها','روی آسمان بزن و برای هر آرزو یک ستاره روشن کن؛ تعداد و نام ثبت‌کنندگان هم پایین آسمان دیده می‌شود.');
-const cv=h('canvas',{class:'xp-sky',height:'260','aria-label':'آسمان شب؛ برای افزودن ستاره کلیک کن'}),count=h('p',{class:'xp-note',text:'هنوز ستاره‌ای در این آسمان روشن نکرده‌ای.'});body.append(cv,count);
-const g=cv.getContext('2d');let W=600;const H=260;const stars=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*6,w:false}));let wishes=0,shoot=null,vis=true,t=0;
-const size=()=>{W=cv.width=cv.clientWidth||600;cv.height=H;};size();addEventListener('resize',size);
-const draw=()=>{g.clearRect(0,0,W,H);for(const s of stars){const a=s.w?1:.35+Math.sin(t*.03+s.p)*.3;g.beginPath();g.fillStyle=s.w?'rgba(255,213,140,'+a+')':'rgba(255,240,210,'+a+')';g.arc(s.x*W,s.y*H,s.r,0,6.283);g.fill();if(s.w){g.strokeStyle='rgba(255,213,140,.4)';g.beginPath();g.arc(s.x*W,s.y*H,s.r+4+Math.sin(t*.05)*1.5,0,6.283);g.stroke();}}
-if(shoot){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.moveTo(shoot.x,shoot.y);g.lineTo(shoot.x-40,shoot.y-14);g.stroke();shoot.x+=9;shoot.y+=3;if(shoot.x>W+50)shoot=null;}else if(!reduce&&Math.random()<.004)shoot={x:Math.random()*W*.5,y:Math.random()*H*.4};};
-const loop=()=>{if(!vis)return;t++;draw();if(!reduce)requestAnimationFrame(loop);};
-new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)loop();}).observe(cv);
-cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();stars.push({x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height,r:3.2,p:0,w:true});wishes++;count.textContent=fa(wishes)+' ستاره در این بازدید روشن کردی ✦';if(reduce)draw();});
-loop();}
+function sky(){
+const body=panel('xp-sky','یک آرزو','آسمان آرزوها','روی آسمان بزن و یک ستارهٔ درخشان روشن کن؛ تعداد و نام‌ها پایین‌تر دیده می‌شوند.');
+const cv=h('canvas',{class:'xp-sky',height:'280','aria-label':'آسمان پرستاره؛ برای روشن کردن ستاره کلیک کن'});
+const count=h('p',{class:'xp-note xp-sky-count',text:'برای روشن کردن ستاره، روی آسمان بزن.'});
+body.append(cv,count);
+const g=cv.getContext('2d');
+const H=280;let W=600,dpr=1,t=0,shoot=null,visible=false,raf=0,wishes=0;
+const stars=Array.from({length:112},()=>({x:Math.random(),y:Math.random(),r:Math.random()<.14?2.1:Math.random()*1.25+.75,p:Math.random()*6,a:.68+Math.random()*.28,warm:Math.random()<.32,custom:false}));
+const size=()=>{
+ const rect=cv.getBoundingClientRect();W=Math.max(280,rect.width||600);dpr=Math.min(window.devicePixelRatio||1,2.5);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);draw();
+};
+const draw=()=>{
+ g.clearRect(0,0,W,H);
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#07142b');bg.addColorStop(.5,'#18254b');bg.addColorStop(1,'#35213e');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const haze=g.createRadialGradient(W*.5,H*.55,8,W*.5,H*.55,W*.72);haze.addColorStop(0,'rgba(125,82,123,.2)');haze.addColorStop(1,'rgba(12,22,47,0)');
+ g.fillStyle=haze;g.fillRect(0,0,W,H);
+ // Connect a few bright points into subtle constellations.
+ const groups=[[3,15,37,44],[22,31,68,80],[51,59,90,104]];
+ groups.forEach(group=>{
+  g.beginPath();group.forEach((index,i)=>{const s=stars[index];if(i===0)g.moveTo(s.x*W,s.y*H);else g.lineTo(s.x*W,s.y*H);});
+  g.strokeStyle='rgba(238,207,151,.14)';g.lineWidth=.8;g.stroke();
+ });
+ stars.forEach(s=>{
+  const alpha=s.custom?1:s.a+Math.sin(t*.035+s.p)*.12;
+  const x=s.x*W,y=s.y*H;
+  g.beginPath();g.shadowColor=s.custom?'#ffe2a0':s.warm?'#ffcf83':'#cfe6ff';
+  g.shadowBlur=s.custom?18:s.r>1.7?12:5;
+  g.fillStyle=s.custom?'rgba(255,224,160,1)':s.warm?'rgba(255,221,166,'+alpha+')':'rgba(224,239,255,'+alpha+')';
+  g.arc(x,y,s.r,0,Math.PI*2);g.fill();g.shadowBlur=0;
+  if(s.r>1.8||s.custom){
+   g.strokeStyle='rgba(255,226,169,'+(s.custom?.48:.24)+')';g.lineWidth=1;
+   g.beginPath();g.moveTo(x-s.r*2.7,y);g.lineTo(x+s.r*2.7,y);g.moveTo(x,y-s.r*2.7);g.lineTo(x,y+s.r*2.7);g.stroke();
+  }
+  if(s.custom){
+   g.beginPath();g.strokeStyle='rgba(255,224,160,.45)';g.lineWidth=1.4;
+   g.arc(x,y,s.r+7+Math.sin(t*.05+s.p)*2,0,Math.PI*2);g.stroke();
+  }
+ });
+ if(shoot){
+  const trail=g.createLinearGradient(shoot.x-48,shoot.y-19,shoot.x,shoot.y);
+  trail.addColorStop(0,'rgba(255,255,255,0)');trail.addColorStop(1,'rgba(255,239,194,.9)');
+  g.strokeStyle=trail;g.lineWidth=2;g.beginPath();g.moveTo(shoot.x-48,shoot.y-19);g.lineTo(shoot.x,shoot.y);g.stroke();
+  shoot.x+=7;shoot.y+=2.6;if(shoot.x>W+60)shoot=null;
+ }else if(!reduce&&Math.random()<.006)shoot={x:Math.random()*W*.55,y:Math.random()*H*.4};
+};
+const animate=()=>{
+ if(!visible||document.hidden){raf=0;return;}
+ t++;draw();
+ if(!reduce)raf=requestAnimationFrame(animate);
+ else raf=0;
+};
+const start=()=>{
+ if(raf)return;
+ draw();
+ if(!reduce)raf=requestAnimationFrame(animate);
+};
+const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
+ const next=entries[0]?.isIntersecting||false;
+ visible=next;
+ if(visible)start();else if(raf){cancelAnimationFrame(raf);raf=0;}
+}):null;
+if(observer)observer.observe(cv);else visible=true;
+addEventListener('resize',size,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible)start();else if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}});
+cv.addEventListener('click',e=>{
+ const rect=cv.getBoundingClientRect();
+ const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+ stars.push({x,y,r:4.2,p:Math.random()*6,a:1,warm:true,custom:true});
+ wishes++;count.textContent=fa(wishes)+' ستاره در این بازدید روشن کردی ✦';
+ if(!raf)draw();
+});
+size();visible=true;start();
+}
 
 [sofre,chelle,quiz,reader,memories,plan,midnight,sky].forEach(f=>{try{f();}catch(e){console.warn('yalda-extras:',f.name,e);}});
+function quickBurst(target,glyph){
+ if(!target)return;
+ const rect=target.getBoundingClientRect(),host=document.createElement('span');
+ host.className='yalda-quick-burst';host.style.left=(rect.left+rect.width/2)+'px';host.style.top=(rect.top+rect.height/2)+'px';
+ for(let i=0;i<10;i++){
+  const bit=document.createElement('i');bit.textContent=glyph;
+  bit.style.setProperty('--dx',Math.cos(Math.PI*2*i/10)* (38+Math.random()*45)+'px');
+  bit.style.setProperty('--dy',Math.sin(Math.PI*2*i/10)* (30+Math.random()*48)+'px');
+  bit.style.setProperty('--delay',Math.random()*.12+'s');host.append(bit);
+ }
+ document.body.append(host);setTimeout(()=>host.remove(),1200);
+}
+function quickToast(message){
+ const toast=document.createElement('div');toast.className='yalda-quick-toast';toast.textContent=message;
+ document.body.append(toast);setTimeout(()=>toast.classList.add('is-visible'),10);setTimeout(()=>{toast.classList.remove('is-visible');setTimeout(()=>toast.remove(),250);},1900);
+}
+function setupQuickbar(){
+ document.querySelectorAll('[data-yalda-quick]').forEach(button=>button.addEventListener('click',()=>{
+  const action=button.dataset.yaldaQuick;
+  if(action==='watermelon'){
+   const target=$('.yalda-watermelon-art');target?.classList.remove('is-surprise');void target?.offsetWidth;target?.classList.add('is-surprise');quickBurst(target,'✦');
+   quickToast('یک قاچ سرخ برای شروع شب 🍉');
+  }
+  if(action==='candle'){
+   $('#candle-toggle')?.click();const target=$('.yalda-candle-art');target?.classList.remove('is-surprise');void target?.offsetWidth;target?.classList.add('is-surprise');quickBurst(target,'✦');
+   quickToast(document.body.classList.contains('candle-mode')?'نور شمع روشن شد 🕯️':'نور شمع آرام گرفت');
+  }
+  if(action==='sofre'){
+   const section=$('#xp-sofre');section?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+   requestAnimationFrame(()=>{const target=$('.xp-table',section||document);target?.classList.remove('is-surprise');void target?.offsetWidth;target?.classList.add('is-surprise');quickBurst(target,'✦');});
+   quickToast('وقت چیدن سفره است ✨');
+  }
+ }));
+}
+setupQuickbar();

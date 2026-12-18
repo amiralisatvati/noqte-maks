@@ -89,3 +89,15 @@
 .wish-card{min-height:82px;align-content:center;justify-items:center;text-align:center;padding:15px 20px}
 .wish-card-name{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
 .wish-card-more{color:#d8c6ad;font-size:12px;text-align:center}
+
+/* Make the public star markers visible against every wish-card tint. */
+.wish-card{padding-inline-start:50px}
+.wish-card-star{
+ top:50%;left:17px;transform:translateY(-50%);
+ display:grid;place-items:center;width:25px;height:25px;
+ color:#ffe19b;font-size:25px;line-height:1;
+ text-shadow:0 0 7px rgba(255,213,140,.9),0 0 18px rgba(255,193,105,.55);
+ animation:wish-marker-glow 2.8s ease-in-out infinite
+}
+@keyframes wish-marker-glow{0%,100%{opacity:.82;scale:.94}50%{opacity:1;scale:1.12}}
+@media(prefers-reduced-motion:reduce){.wish-card-star{animation:none}}

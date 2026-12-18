@@ -63,3 +63,56 @@ canvas.xp-sky{width:100%;height:260px;border-radius:14px;background:linear-gradi
  .xp-reader-dialog{padding:18px 14px}
  .xp-reader-poem{line-height:2;font-size:calc(var(--reader-font-size)*.9)}
 }
+
+/* High-contrast star field and a two-column free-emoji area for the Sofreh. */
+canvas.xp-sky{
+ display:block;width:100%;height:280px;min-height:280px;
+ border:1px solid rgba(236,199,139,.55);border-radius:16px;
+ background:radial-gradient(ellipse at 50% 50%,#1d315d,#07142b 75%);
+ box-shadow:inset 0 0 35px rgba(5,13,31,.6),0 10px 28px rgba(0,0,0,.16);
+ cursor:crosshair;touch-action:manipulation
+}
+.xp-sky:focus-visible{outline:2px solid #f3cf8d;outline-offset:3px}
+.xp-sky-count{color:#f5d79f;font-size:13px;text-shadow:0 0 14px rgba(235,190,115,.3)}
+.xp-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.xp-chip{justify-content:flex-start;min-height:54px;padding:6px 10px;border-radius:14px}
+.xp-chip-art{width:46px;height:40px;flex:0 0 46px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.16))}
+.xp-chip-art svg{width:100%;height:100%;overflow:visible}
+.xp-chip-label{font-size:12px;text-align:right;line-height:1.55}
+.xp-table-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.85fr);gap:16px;align-items:center;width:min(100%,650px);margin:0 auto}
+.xp-table{width:min(100%,380px);min-width:0;justify-self:center;box-shadow:inset 0 0 28px rgba(255,213,160,.07),0 12px 26px rgba(0,0,0,.13)}
+.xp-plate{width:70px;height:70px;background:rgba(18,29,48,.65);box-shadow:0 8px 18px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
+.xp-plate .xp-chip-art{width:54px;height:50px;flex-basis:54px}
+.xp-plate .xp-chip-emoji{font-size:34px}
+.xp-emoji-tray{
+ display:grid;align-content:center;justify-items:stretch;gap:10px;min-width:0;
+ padding:15px;border:1px solid rgba(226,189,120,.28);border-radius:18px;
+ background:linear-gradient(145deg,rgba(40,38,61,.8),rgba(17,30,51,.88));
+ box-shadow:0 12px 28px rgba(0,0,0,.12)
+}
+.xp-emoji-tray strong{color:#ffdfa8;font-size:14px}
+.xp-emoji-tray p{margin:0;color:#cfc1ad;font-size:11px;line-height:1.8}
+.xp-emoji-input{max-width:none;min-width:0;text-align:center;font-size:18px}
+.xp-emoji-add{width:100%;min-height:40px;font-size:12px}
+.xp-emoji-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.xp-emoji-preset{
+ min-height:40px;border:1px solid rgba(226,189,120,.2);border-radius:11px;
+ background:rgba(255,255,255,.045);font-size:21px;cursor:pointer;transition:.18s
+}
+.xp-emoji-preset:hover,.xp-emoji-preset:focus-visible{background:rgba(226,189,120,.13);border-color:#e2bd78;outline:none}
+.xp-canvas{max-width:460px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.xp-note{line-height:1.9}
+@media(max-width:600px){
+ .xp-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .xp-chip{min-height:49px;padding:5px 8px}
+ .xp-chip-art{width:40px;height:36px;flex-basis:40px}
+ .xp-chip-label{font-size:11px}
+ .xp-table-layout{grid-template-columns:1fr;gap:12px}
+ .xp-emoji-tray{grid-template-columns:1fr}
+ .xp-emoji-presets{grid-template-columns:repeat(6,1fr)}
+ .xp-emoji-preset{min-height:36px}
+ canvas.xp-sky{height:250px;min-height:250px}
+}
+@media(prefers-reduced-motion:reduce){
+ .xp-emoji-preset{transition:none}
+}
