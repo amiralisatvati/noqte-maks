@@ -28,6 +28,11 @@ for (const file of required) {
   assert.ok(existsSync(file), `Missing imported Yalda file: ${file}`);
 }
 
+const yaldaHtml = readFileSync("yalda-app/yalda.html", "utf8");
+assert.match(yaldaHtml, /rel="icon" href="\/noqte-maks\/assets\/favicon\.svg"/);
+assert.match(yaldaHtml, /rel="shortcut icon" href="\/noqte-maks\/assets\/favicon\.svg"/);
+assert.ok(existsSync("assets/favicon.svg"), "The linked favicon asset must exist in the Pages site.");
+
 const config = readFileSync("yalda-app/vite.config.ts", "utf8");
 assert.match(config, /base:\s*["']\.\/["']/);
 assert.match(config, /yalda\.html/);
