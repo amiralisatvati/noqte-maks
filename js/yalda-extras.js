@@ -492,7 +492,7 @@ function runYaldaAction(action,button){
   case 'hafez':clickSofrehItem('دیوان حافظ',button);break;
   case 'shuffle':if(tableAction('shuffle')){scrollToFeature('#xp-sofre',button);quickToast('چیدمان سفره عوض شد.');playYaldaSound('shuffle');}break;
   case 'export':if(tableAction('png')){scrollToFeature('#xp-sofre',button);quickToast('تصویر سفره در حال آماده‌سازی است.');}break;
-  case 'faal':scrollToFeature('#pomegranate-section',button);$('#open-pomegranate')?.click();break;
+  case 'faal':scrollToFeature('#pomegranate-section',button);if(!$('#pomegranate')?.classList.contains('is-open'))$('#open-pomegranate')?.click();break;
   case 'group':scrollToFeature('#group-faal',button);$('#group-names')?.focus({preventScroll:true});break;
   case 'shahnameh':scrollToFeature('#shahnameh',button);$('#next-shahnameh')?.click();break;
   case 'readaloud':toggleYaldaSpeech(button);break;
