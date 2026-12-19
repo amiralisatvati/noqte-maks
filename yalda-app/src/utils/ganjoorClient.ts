@@ -33,9 +33,11 @@ export interface SyncPoint {
 }
 
 export interface LiveShahnameh {
+  id?: number;
   title: string;
   url: string;
   verses: Array<[string, string]>;
+  recitations: GanjoorRecitation[];
   isLive: boolean;
 }
 
@@ -248,31 +250,75 @@ export async function fetchRecitationSyncMap(
   }
 }
 
-export async function fetchGanjoorShahnameh(): Promise<LiveShahnameh> {
+const SHAHNAMEH_AUDIO_PATHS = [
+  '/ferdousi/shahname/aghaz/sh1',
+  '/ferdousi/shahname/aghaz/sh2',
+  '/ferdousi/shahname/aghaz/sh3',
+  '/ferdousi/shahname/zahak/sh1',
+  '/ferdousi/shahname/fereydoon/sh1',
+  '/ferdousi/shahname/tahmoores/sh1',
+  '/ferdousi/shahname/jamshid/sh1',
+  '/ferdousi/shahname/sohrab/sh1',
+  '/ferdousi/shahname/sohrab/sh2',
+];
+
+function extractRecitations(rawRecs: RawGanjoorRecitation[] | undefined, fallbackTitle: string): GanjoorRecitation[] {
+  const list: GanjoorRecitation[] = (rawRecs || [])
+    .filter((r): r is RawGanjoorRecitation & { mp3Url: string; id: number } =>
+      Boolean(r.mp3Url && r.mp3Url.startsWith('https://') && typeof r.id === 'number')
+    )
+    .slice(0, 8)
+    .map((r) => ({
+      id: r.id,
+      audioArtist: (r.audioArtist || 'راوی شاهنامه').trim(),
+      audioTitle: (r.audioTitle || fallbackTitle).trim(),
+      mp3Url: r.mp3Url,
+      xmlUrl: r.xmlText || r.xmlUrl,
+      inSyncWithText: r.inSyncWithText,
+    }));
+
+  list.sort((a, b) => Number(Boolean(b.inSyncWithText)) - Number(Boolean(a.inSyncWithText)));
+  return list;
+}
+
+export async function fetchGanjoorShahnameh(excludeUrl?: string): Promise<LiveShahnameh> {
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 6000);
+  const timeout = window.setTimeout(() => controller.abort(), 6500);
+
+  const candidates = SHAHNAMEH_AUDIO_PATHS.filter(
+    (p) => !excludeUrl || !excludeUrl.endsWith(p)
+  );
+  const chosenPath =
+    candidates[Math.floor(Math.random() * candidates.length)] || SHAHNAMEH_AUDIO_PATHS[0];
 
   try {
-    const res = await fetch('https://api.ganjoor.net/api/ganjoor/poem/random?poetId=4', {
-      signal: controller.signal,
-      headers: { Accept: 'application/json' },
-    });
+    const res = await fetch(
+      `https://api.ganjoor.net/api/ganjoor/poem?url=${encodeURIComponent(chosenPath)}`,
+      {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      }
+    );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as RawGanjoorResponse;
     const couplets = groupVersesToCouplets(data.verses);
     if (couplets.length < 3) throw new Error('Too few couplets');
 
-    const start = couplets.length > 6 ? Math.floor(Math.random() * (couplets.length - 4)) : 0;
-    const slice = couplets.slice(start, start + 4).map<[string, string]>((c) => [c.first, c.second]);
+    // Start from couplet 0 so human recitation & XML sync match from the very first line
+    const slice = couplets.slice(0, 6).map<[string, string]>((c) => [c.first, c.second]);
 
     const shortTitle = (data.fullTitle || data.title || 'شاهنامه')
       .replace(/^فردوسی\s*»\s*شاهنامه\s*»\s*/, '')
       .trim();
 
+    const recitations = extractRecitations(data.recitations, shortTitle);
+
     return {
+      id: data.id,
       title: shortTitle,
-      url: data.fullUrl ? `https://ganjoor.net${data.fullUrl}` : 'https://ganjoor.net/ferdousi/shahname',
+      url: data.fullUrl ? `https://ganjoor.net${data.fullUrl}` : `https://ganjoor.net${chosenPath}`,
       verses: slice,
+      recitations,
       isLive: true,
     };
   } catch {
@@ -280,7 +326,8 @@ export async function fetchGanjoorShahnameh(): Promise<LiveShahnameh> {
     return {
       title: fallback.title,
       url: fallback.url,
-      verses: fallback.verses.slice(0, 4),
+      verses: fallback.verses.slice(0, 6),
+      recitations: [],
       isLive: false,
     };
   } finally {

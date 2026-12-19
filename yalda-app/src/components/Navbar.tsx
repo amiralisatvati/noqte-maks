@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '#sofreh', label: 'سفرهٔ یلدا' },
   { href: '#shahnameh', label: 'شاهنامه' },
   { href: '#night-stories', label: 'قصه‌ها' },
-  { href: '#wish-for-someone', label: 'آرزو برای عزیزان' },
+  { href: '#wish-for-others', label: 'آرزو برای دیگران' },
   { href: '#yalda-card', label: 'کارت تبریک' },
 ];
 
@@ -43,7 +43,7 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
           نقطه‌مکث
         </a>
 
-        {/* Zone 2: simple single-line navigation links */}
+        {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="ناوبری اصلی"
           className="hidden md:flex items-center gap-7 text-sm font-normal text-[#B7B0A3]"

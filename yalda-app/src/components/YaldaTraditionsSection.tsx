@@ -4,6 +4,7 @@ import { playYaldaSound } from '../utils/yaldaHelpers';
 
 interface YaldaTraditionsSectionProps {
   soundEnabled: boolean;
+  onAfterShare?: (label: string) => void;
 }
 
 const TRADITIONS = [
@@ -57,7 +58,10 @@ const GOLDEN_COUPLETS = [
   },
 ];
 
-export function YaldaTraditionsSection({ soundEnabled }: YaldaTraditionsSectionProps) {
+export function YaldaTraditionsSection({
+  soundEnabled,
+  onAfterShare,
+}: YaldaTraditionsSectionProps) {
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -72,6 +76,7 @@ export function YaldaTraditionsSection({ soundEnabled }: YaldaTraditionsSectionP
       setCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setCopied(false), 2000);
+      onAfterShare?.('بیت برگزیده برای ارسال کپی شد');
     } catch {
       // ignore clipboard refusal
     }
@@ -141,6 +146,7 @@ export function YaldaTraditionsSection({ soundEnabled }: YaldaTraditionsSectionP
               href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(fullQuote)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => onAfterShare?.('ممنون که بیت یلدا را در تلگرام فرستادی')}
               className="px-4 py-2.5 rounded-lg bg-[#1E3348] hover:bg-[#26425E] border border-[#7DA4B8]/35 text-xs sm:text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors"
             >
               <Send className="w-4 h-4 text-[#9FD0E8]" aria-hidden="true" />

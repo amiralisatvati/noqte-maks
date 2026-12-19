@@ -3,6 +3,7 @@ import pomegranateMacroImg from '../assets/images/yalda_pomegranate_macro_179767
 import divanCandleImg from '../assets/images/yalda_divan_candle_1797675787706.jpg';
 import watermelonSofrehImg from '../assets/images/yalda_watermelon_sofreh_1797675787992.jpg';
 import nightSkyArchiveImg from '../assets/images/yalda_night_sky_archive_1797675787881.jpg';
+import termehTabletopImg from '../assets/images/sofreh_termeh_tabletop_1797680308279.jpg';
 
 export const YALDA_IMAGES = {
   heroTable: heroTableImg,
@@ -10,6 +11,7 @@ export const YALDA_IMAGES = {
   divanCandle: divanCandleImg,
   watermelonSofreh: watermelonSofrehImg,
   nightSkyArchive: nightSkyArchiveImg,
+  termehTabletop: termehTabletopImg,
 } as const;
 
 export interface HafezPoem {

@@ -16,7 +16,8 @@ const CHAPTER_LINKS = [
   { href: '#shahnameh', index: '۰۴', label: 'شاهنامه و قصه' },
   { href: '#games', index: '۰۵', label: 'بازی و خاطره‌گویی' },
   { href: '#wish-sky', index: '۰۶', label: 'آسمان آرزوها' },
-  { href: '#yalda-card', index: '۰۷', label: 'کارت تبریک' },
+  { href: '#wish-for-others', index: '۰۷', label: 'آرزو برای دیگری' },
+  { href: '#yalda-card', index: '۰۸', label: 'کارت تبریک' },
 ];
 
 export function HeroSection() {

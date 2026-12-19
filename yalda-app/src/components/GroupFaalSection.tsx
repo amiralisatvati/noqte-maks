@@ -32,6 +32,11 @@ import {
 } from '../utils/ganjoorClient';
 import { persianAmbientAudio } from '../utils/persianAmbientAudio';
 import {
+  registerRecitationStopper,
+  stopOtherRecitations,
+} from '../utils/recitationCoordinator';
+import { useBodyScrollLock } from '../utils/useBodyScrollLock';
+import {
   downloadTextFile,
   loadStorage,
   playYaldaSound,
@@ -58,6 +63,7 @@ interface FaalHistoryEntry {
 interface GroupFaalSectionProps {
   soundEnabled: boolean;
   onSendToCard: (payload: FaalToCardPayload) => void;
+  onAfterShare?: (label: string) => void;
 }
 
 const DEFAULT_GUESTS = ['مهمان اول', 'مهمان دوم', 'مهمان سوم'];
@@ -70,7 +76,11 @@ function formatClock(sec: number): string {
   return `${toFa(String(m).padStart(2, '0'))}:${toFa(String(s).padStart(2, '0'))}`;
 }
 
-export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectionProps) {
+export function GroupFaalSection({
+  soundEnabled,
+  onSendToCard,
+  onAfterShare,
+}: GroupFaalSectionProps) {
   const [guests, setGuests] = useState<string[]>(DEFAULT_GUESTS);
   const [guestInput, setGuestInput] = useState('');
   const [intention, setIntention] = useState('');
@@ -107,6 +117,8 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
     currentPoem.recitations[selectedRecIdx] || null;
   const currentGuest = guests[turnIndex % Math.max(1, guests.length)] || 'مهمان شب';
 
+  useBodyScrollLock(readingMode || showHistory || saadiModalOpen);
+
   const stopAudio = useCallback(() => {
     stopPersianSpeech();
     if (audioRef.current) {
@@ -119,6 +131,8 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
     setSpeechNotice(null);
     persianAmbientAudio.setDucked(false);
   }, []);
+
+  useEffect(() => registerRecitationStopper('group-faal', stopAudio), [stopAudio]);
 
   // Load initial live Ganjoor Faal on mount so user gets a real Ganjoor ghazal + audio right away
   useEffect(() => {
@@ -216,7 +230,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
       setCurrentPoem(fallback);
       setSelectedRecIdx(0);
       recordHistory(guestForThisDraw, fallback, intention);
-      setSpeechNotice('ارتباط با دیوان موقتاً برقرار نشد؛ یک غزل از گنجینهٔ آفلاین نمایش داده شد.');
+      setSpeechNotice('اتصال زنده موقتاً برقرار نشد؛ یک غزل از گنجینهٔ آفلاین نمایش داده شد.');
       playYaldaSound('shuffle', soundEnabled);
     } finally {
       setLoadingFaal(false);
@@ -225,7 +239,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
 
   const handleAudioToggle = async () => {
     if (!activeRecitation) {
-      // Fall back to browser speech synthesis if poem has no Ganjoor MP3
+      // Fall back to browser speech synthesis if poem has no audio recording
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
         setSpeechNotice('برای این غزل فایل صوتی ثبت نشده است.');
         return;
@@ -242,6 +256,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
         setSpeechNotice('فایل صوتی برای این غزل موجود نیست و صدای فارسی نیز روی مرورگر نصب نشده است.');
         return;
       }
+      stopOtherRecitations('group-faal');
       const text = currentPoem.couplets.map((c) => `${c.first}. ${c.second}`).join('. ');
       const utter = new SpeechSynthesisUtterance(text);
       utter.voice = faVoice;
@@ -266,6 +281,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
     }
 
     try {
+      stopOtherRecitations('group-faal');
       setSpeechNotice(null);
       setAudioStatus('loading');
       persianAmbientAudio.setDucked(true);
@@ -301,6 +317,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
     setActiveCouplet(idx);
     if (audioStatus !== 'playing') {
       try {
+        stopOtherRecitations('group-faal');
         persianAmbientAudio.setDucked(true);
         await audioRef.current.play();
         setAudioStatus('playing');
@@ -343,8 +360,10 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
       setCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setCopied(false), 2000);
+      onAfterShare?.('متن فال حافظ برای ارسال کپی شد');
     } catch {
       downloadTextFile('group-faal-hafez.txt', formatFaalText());
+      onAfterShare?.('فایل متن فال حافظ ذخیره شد');
     }
   };
 
@@ -397,7 +416,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-xs text-[#D6AE68] mb-3">
-              ۰۲ · دیوان حافظ {currentPoem.isLive ? '· غزل تازه' : ''}
+              ۰۲ · دیوان حافظ
             </p>
             <h2
               id="group-faal-title"
@@ -539,9 +558,12 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                 <span className="text-[#D6AE68] font-medium">حافظ · {currentPoem.title}</span>
                 <span aria-hidden="true">·</span>
                 <span>برای {currentGuest}</span>
-                {currentPoem.isLive && <span className="text-[#8E887C]">· فال تازه</span>}
               </div>
-
+              {activeRecitation && (
+                <span className="text-xs text-[#8E887C]">
+                  با صدای {activeRecitation.audioArtist}
+                </span>
+              )}
             </div>
 
             {/* Integrated Ganjoor Human Audio Recitation Deck */}
@@ -789,7 +811,10 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
 
               <button
                 type="button"
-                onClick={() => downloadTextFile('faal-hafez-yalda.txt', formatFaalText())}
+                onClick={() => {
+                  downloadTextFile('faal-hafez-yalda.txt', formatFaalText());
+                  onAfterShare?.('فایل متن فال حافظ ذخیره شد');
+                }}
                 className="px-3.5 py-2.5 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6AE68]/70 text-sm text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
@@ -824,7 +849,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                   }`}
                 >
                   {audioStatus === 'playing' ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{audioStatus === 'playing' ? 'مکث' : 'دکلمهٔ صوتی'}</span>
+                  <span>{audioStatus === 'playing' ? 'مکث' : 'پخش دکلمه'}</span>
                 </button>
               )}
               <button
@@ -1013,8 +1038,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                 </div>
               ))}
             </div>
-            <div className="mt-8 pt-5 border-t border-[#F4EFE6]/10 flex items-center justify-between gap-4">
-
+            <div className="mt-8 pt-5 border-t border-[#F4EFE6]/10 flex items-center justify-end gap-4">
               <button
                 type="button"
                 onClick={() => setSaadiModalOpen(false)}
@@ -1033,6 +1057,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
         poem={currentPoem}
         defaultName={currentGuest}
         soundEnabled={soundEnabled}
+        onAfterShare={onAfterShare}
       />
     </section>
   );

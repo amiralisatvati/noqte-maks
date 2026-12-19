@@ -3,6 +3,7 @@ import { Check, Copy, Download, Send, Share2, X } from 'lucide-react';
 import { GREETING_THEMES, type CardTheme } from '../data/yaldaData';
 import type { LiveFaalPoem } from '../utils/ganjoorClient';
 import { playYaldaSound } from '../utils/yaldaHelpers';
+import { useBodyScrollLock } from '../utils/useBodyScrollLock';
 
 interface ShareFaalModalProps {
   open: boolean;
@@ -10,6 +11,7 @@ interface ShareFaalModalProps {
   poem: LiveFaalPoem;
   defaultName?: string;
   soundEnabled: boolean;
+  onAfterShare?: (label: string) => void;
 }
 
 type ShareFormat = 'story' | 'square';
@@ -251,7 +253,9 @@ export function ShareFaalModal({
   poem,
   defaultName = '',
   soundEnabled,
+  onAfterShare,
 }: ShareFaalModalProps) {
+  useBodyScrollLock(open);
   const [name, setName] = useState(defaultName);
   const [format, setFormat] = useState<ShareFormat>('story');
   const [themeId, setThemeId] = useState(GREETING_THEMES[0].id);
@@ -328,6 +332,11 @@ export function ShareFaalModal({
         : 'تصویر مربعی (۱:۱) ذخیره شد؛ آمادهٔ ارسال در تلگرام!'
     );
     window.setTimeout(() => setFeedback(''), 3200);
+    onAfterShare?.(
+      format === 'story'
+        ? 'تصویر استوری اینستاگرام ذخیره شد'
+        : 'تصویر پست تلگرام ذخیره شد'
+    );
   };
 
   const handleCopyCaption = async () => {
@@ -340,6 +349,7 @@ export function ShareFaalModal({
         setCopied(false);
         setFeedback('');
       }, 2600);
+      onAfterShare?.('کپشن فال برای اشتراک‌گذاری کپی شد');
     } catch {
       setFeedback('کپی خودکار ممکن نشد؛ از دانلود تصویر یا تلگرام استفاده کنید.');
     }
@@ -359,11 +369,13 @@ export function ShareFaalModal({
             text: captionText,
             files: [file],
           });
+          onAfterShare?.('ممنون که فالت را به اشتراک گذاشتی');
           return;
         }
       }
       if (navigator.share) {
         await navigator.share({ title: 'فال حافظ شب یلدا', text: captionText, url: shareUrl });
+        onAfterShare?.('ممنون که فالت را به اشتراک گذاشتی');
         return;
       }
       handleDownload();
@@ -498,6 +510,7 @@ export function ShareFaalModal({
                 href={telegramHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => onAfterShare?.('ممنون که فالت را در تلگرام فرستادی')}
                 className="w-full h-11 rounded-xl bg-[#1E3348] hover:bg-[#26425E] border border-[#7DA4B8]/35 text-sm font-medium text-[#F4EFE6] inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <Send className="w-4 h-4 text-[#9FD0E8]" aria-hidden="true" />
