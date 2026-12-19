@@ -120,6 +120,9 @@ table.append(core);
 const chips=h('div',{class:'xp-row xp-items','aria-label':'خوراکی‌ها و نشانه‌های سفره'});
 const name=h('input',{class:'xp-input',placeholder:'نام (اختیاری)',maxlength:'24','aria-label':'نام برای تصویر سفره'});
 const allItems=()=>[...ITEMS,...customItems];
+const validItemNames=new Set(allItems().map(it=>it.n));
+for(const savedName of [...chosen])if(!validItemNames.has(savedName))chosen.delete(savedName);
+store.set('sofre:selected',[...chosen]);
 const syncChips=()=>chips.querySelectorAll('.xp-chip').forEach(button=>button.setAttribute('aria-pressed',String(chosen.has(button.dataset.item))));
 const toggleItem=it=>{
  if(chosen.has(it.n)){chosen.delete(it.n);positions.delete(it.n);}
@@ -136,7 +139,7 @@ const renderChip=it=>{
 };
 ITEMS.forEach(renderChip);customItems.forEach(renderChip);
 const ringPositions=list=>{
- const phase=store.get('sofre:phase',-Math.PI/2),out=[],outer=Math.min(list.length,list.length>8?10:8);
+ const savedPhase=store.get('sofre:phase',-Math.PI/2),phase=Number.isFinite(savedPhase)?savedPhase:-Math.PI/2,out=[],outer=Math.min(list.length,list.length>8?10:8);
  list.forEach((it,i)=>{
   const innerIndex=i<outer?i:i-outer,ring=i<outer?0:1,ringCount=ring===0?outer:list.length-outer;
   const radius=ring===0?36:25;
