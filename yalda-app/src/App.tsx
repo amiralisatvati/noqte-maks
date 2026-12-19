@@ -8,6 +8,7 @@ import { SofrehSection } from './components/SofrehSection';
 import { LiteratureSection } from './components/LiteratureSection';
 import { GamesSection } from './components/GamesSection';
 import { WishSkySection } from './components/WishSkySection';
+import { WishForSomeoneSection } from './components/WishForSomeoneSection';
 import { NightPlanSection } from './components/NightPlanSection';
 import { GreetingCardSection } from './components/GreetingCardSection';
 import { Footer } from './components/Footer';
@@ -119,6 +120,7 @@ export default function App() {
         <YaldaTraditionsSection soundEnabled={soundEnabled} />
         <GamesSection soundEnabled={soundEnabled} />
         <WishSkySection soundEnabled={soundEnabled} />
+        <WishForSomeoneSection />
         <GreetingCardSection
           soundEnabled={soundEnabled}
           externalCard={cardFromFaal}

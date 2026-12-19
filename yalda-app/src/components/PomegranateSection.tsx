@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Copy, Check, Download, ExternalLink, Loader2, RotateCcw, Share2 } from 'lucide-react';
+import { Copy, Check, Download, Loader2, RotateCcw, Share2 } from 'lucide-react';
 import { HAFEZ_GHAZALS, POMEGRANATE_OPEN_COUPLET, YALDA_IMAGES } from '../data/yaldaData';
 import { ShareFaalModal } from './ShareFaalModal';
 import {
@@ -61,7 +61,6 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
       `حافظ · ${selectedPoem.title}`,
       text,
       `برداشت ادبی:\n${selectedPoem.interpretation}`,
-      `منبع: ${selectedPoem.sourceUrl}`,
     ].join('\n\n');
   };
 
@@ -92,7 +91,7 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
               onClick={handleOpen}
               aria-expanded={isOpen}
               aria-label={isOpen ? 'بستن انار' : 'باز کردن انار و دیدن بیت شب'}
-              className="group relative flex-1 min-h-[320px] sm:min-h-[400px] w-full overflow-hidden rounded-xl border border-[#F4EFE6]/12 bg-[#0F1523] text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
+              className={`group relative flex-1 min-h-[320px] sm:min-h-[400px] w-full overflow-hidden rounded-xl border border-[#F4EFE6]/12 bg-[#0F1523] text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${isOpen ? "pomegranate-trigger-open" : ""}`}
             >
               <img
                 src={YALDA_IMAGES.pomegranateMacro}
@@ -102,6 +101,20 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
                   isOpen ? 'scale-105 brightness-90' : 'group-hover:scale-105'
                 }`}
               />
+              {isOpen && (
+                <div className="pomegranate-laugh-overlay" aria-hidden="true">
+                  <div className="pomegranate-laugh-face">
+                    <svg viewBox="0 0 120 88" role="presentation">
+                      <circle className="pomegranate-laugh-cheek" cx="27" cy="51" r="8" />
+                      <circle className="pomegranate-laugh-cheek" cx="93" cy="51" r="8" />
+                      <ellipse className="pomegranate-laugh-eye" cx="43" cy="34" rx="4" ry="5" />
+                      <ellipse className="pomegranate-laugh-eye" cx="77" cy="34" rx="4" ry="5" />
+                      <path className="pomegranate-laugh-mouth" d="M36 49 Q60 78 84 49" />
+                    </svg>
+                    <span>هاها! نیت کن</span>
+                  </div>
+                </div>
+              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#090D16]/90 via-[#090D16]/20 to-transparent"
@@ -132,7 +145,7 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
               انار را باز کن
             </h2>
             <p className="text-base text-[#B7B0A3] leading-[1.9] max-w-xl mb-8">
-              برای شروع، روی انار بزن. دانه‌ها که پیدا شوند، غزلی زنده از دیوان حافظ در گنجور همراهت می‌آید.
+              روی انار بزن؛ با خندهٔ دانه‌های سرخش، یک غزل تازه برای نیتت باز می‌شود.
             </p>
 
             {!isOpen ? (
@@ -142,20 +155,12 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
                   <br />
                   {POMEGRANATE_OPEN_COUPLET.line2}
                 </p>
-                <a
-                  href={POMEGRANATE_OPEN_COUPLET.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#B7B0A3] hover:text-[#D6AE68] transition-colors"
-                >
-                  <span>{POMEGRANATE_OPEN_COUPLET.label} در گنجور</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+
               </div>
             ) : loading ? (
               <div className="border-t border-b border-[#D6AE68]/30 py-14 mb-8 flex items-center gap-3 text-[#B7B0A3]">
                 <Loader2 className="w-5 h-5 animate-spin text-[#D6AE68]" aria-hidden="true" />
-                <span className="text-sm">دانه‌ها که پیدا شدند، حافظ از گنجور می‌آید…</span>
+                <span className="text-sm">دانه‌ها که پیدا شدند، حافظ از راه می‌رسد…</span>
               </div>
             ) : (
               <div
@@ -164,17 +169,9 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#B7B0A3]">
                   <span className="text-[#D6AE68]">
-                    حافظ · {selectedPoem.title} {selectedPoem.isLive ? '· گنجور' : ''}
+                    حافظ · {selectedPoem.title}
                   </span>
-                  <a
-                    href={selectedPoem.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#F4EFE6] transition-colors"
-                  >
-                    <span>متن کامل در گنجور</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+
                 </div>
 
                 <div className="font-poetry text-xl sm:text-2xl leading-[2.1] text-[#F4EFE6] space-y-3">
@@ -224,7 +221,7 @@ export function PomegranateSection({ soundEnabled }: PomegranateSectionProps) {
                     className="px-4 py-2.5 rounded-lg bg-[#1E3348] hover:bg-[#26425E] border border-[#7DA4B8]/40 text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Share2 className="w-4 h-4 text-[#9FD0E8]" aria-hidden="true" />
-                    <span>اینستا و تلگرام</span>
+                    <span>اشتراک فال</span>
                   </button>
                   <button
                     type="button"

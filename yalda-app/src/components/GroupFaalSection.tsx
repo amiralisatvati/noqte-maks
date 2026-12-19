@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Download,
-  ExternalLink,
   History,
   ImagePlus,
   Loader2,
@@ -217,7 +216,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
       setCurrentPoem(fallback);
       setSelectedRecIdx(0);
       recordHistory(guestForThisDraw, fallback, intention);
-      setSpeechNotice('اتصال به گنجور موقتاً برقرار نشد؛ یک غزل از گنجینهٔ آفلاین نمایش داده شد.');
+      setSpeechNotice('ارتباط با دیوان موقتاً برقرار نشد؛ یک غزل از گنجینهٔ آفلاین نمایش داده شد.');
       playYaldaSound('shuffle', soundEnabled);
     } finally {
       setLoadingFaal(false);
@@ -228,7 +227,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
     if (!activeRecitation) {
       // Fall back to browser speech synthesis if poem has no Ganjoor MP3
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        setSpeechNotice('برای این غزل فایل صوتی در گنجور ثبت نشده است.');
+        setSpeechNotice('برای این غزل فایل صوتی ثبت نشده است.');
         return;
       }
       if (window.speechSynthesis.speaking) {
@@ -240,7 +239,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
         voices.find((v) => /^fa(-|$)/i.test(v.lang)) ||
         voices.find((v) => /persian|farsi/i.test(v.name));
       if (!faVoice) {
-        setSpeechNotice('فایل صوتی گنجور برای این غزل موجود نیست و صدای فارسی نیز روی مرورگر نصب نشده است.');
+        setSpeechNotice('فایل صوتی برای این غزل موجود نیست و صدای فارسی نیز روی مرورگر نصب نشده است.');
         return;
       }
       const text = currentPoem.couplets.map((c) => `${c.first}. ${c.second}`).join('. ');
@@ -335,7 +334,6 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
       currentPoem.title,
       verses,
       `برداشت ادبی:\n${currentPoem.interpretation}`,
-      `منبع: ${currentPoem.sourceUrl}`,
     ].join('\n\n');
   };
 
@@ -399,7 +397,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-xs text-[#D6AE68] mb-3">
-              ۰۲ · دیوان حافظ {currentPoem.isLive ? '· متصل به گنجور' : ''}
+              ۰۲ · دیوان حافظ {currentPoem.isLive ? '· غزل تازه' : ''}
             </p>
             <h2
               id="group-faal-title"
@@ -408,7 +406,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
               فال گروهی حافظ
             </h2>
             <p className="text-base text-[#B7B0A3] leading-[1.85]">
-              مستقیم از دیوان کامل حافظ در گنجور؛ نیت کنید، با صدای راویان فارسی بشنوید و هر فال را در دفترچهٔ شب یا به‌شکل کارت تبریک نگه دارید.
+              نیت کنید، غزل را با صدای راویان فارسی بشنوید و هر فال را در دفترچهٔ شب یا به‌شکل کارت تبریک نگه دارید.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -541,22 +539,9 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                 <span className="text-[#D6AE68] font-medium">حافظ · {currentPoem.title}</span>
                 <span aria-hidden="true">·</span>
                 <span>برای {currentGuest}</span>
-                {currentPoem.isLive && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#8E887C]">دیوان زندهٔ گنجور</span>
-                  </>
-                )}
+                {currentPoem.isLive && <span className="text-[#8E887C]">· فال تازه</span>}
               </div>
-              <a
-                href={currentPoem.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#B7B0A3] hover:text-[#D6AE68] inline-flex items-center gap-1.5 transition-colors"
-              >
-                <span>مشاهده در گنجور</span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+
             </div>
 
             {/* Integrated Ganjoor Human Audio Recitation Deck */}
@@ -664,7 +649,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                     ? syncMap.length > 0
                       ? 'همگام‌سازی بیت‌به‌بیت فعال است · برای پرش، روی هر بیت بزنید'
                       : `خوانش صوتی با صدای ${activeRecitation.audioArtist}`
-                    : 'دکلمهٔ صوتی گنجور برای این غزل در دسترس نیست'}
+                    : 'دکلمهٔ صوتی برای این غزل در دسترس نیست'}
                 </span>
                 {hasCoupletMeanings && (
                   <button
@@ -691,7 +676,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
             {loadingFaal ? (
               <div className="py-16 flex flex-col items-center justify-center gap-3 text-[#B7B0A3]">
                 <Loader2 className="w-6 h-6 animate-spin text-[#D6AE68]" aria-hidden="true" />
-                <p className="text-sm">در حال گشودن دیوان حافظ از گنجور…</p>
+                <p className="text-sm">در حال گشودن دیوان حافظ…</p>
               </div>
             ) : (
               <div
@@ -839,7 +824,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                   }`}
                 >
                   {audioStatus === 'playing' ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{audioStatus === 'playing' ? 'مکث' : 'دکلمهٔ گنجور'}</span>
+                  <span>{audioStatus === 'playing' ? 'مکث' : 'دکلمهٔ صوتی'}</span>
                 </button>
               )}
               <button
@@ -1029,15 +1014,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
               ))}
             </div>
             <div className="mt-8 pt-5 border-t border-[#F4EFE6]/10 flex items-center justify-between gap-4">
-              <a
-                href={SAADI_COMPLETE_GHAZAL.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#D6AE68] hover:underline inline-flex items-center gap-1.5"
-              >
-                <span>متن و مشخصات غزل در گنجور</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+
               <button
                 type="button"
                 onClick={() => setSaadiModalOpen(false)}
