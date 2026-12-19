@@ -34,7 +34,7 @@
   const title = document.createElement('h3');
   title.className = 'wish-wall-title';
   title.textContent = 'ستاره‌های این آسمان';
-  const skyCount = section.querySelector('.xp-sky-count');
+  const skyCount = section.querySelector('.xp-wish-total');
   const summary = document.createElement('p');
   summary.className = 'xp-note wish-wall-note';
   summary.setAttribute('aria-live', 'polite');
@@ -111,8 +111,9 @@
     retry.hidden = true;
     wall.setAttribute('aria-busy', 'true');
     summary.textContent = 'در حال دریافت نام ستاره‌های آسمان…';
+    if (skyCount && !skyCount.textContent.includes('آرزو')) skyCount.textContent = 'در حال دریافت تعداد آرزوها…';
     try {
-      const response = await fetch(api + '?select=id,display_name,created_at&order=created_at.asc&limit=500', {
+      const response = await fetch(api + '?select=id,display_name,created_at&order=created_at.desc&limit=500', {
         headers: { apikey: key, Prefer: 'count=exact' }, cache: 'no-store'
       });
       if (!response.ok) {
@@ -228,6 +229,7 @@
 
   updateForm();
   if (!configured) {
+    if (skyCount) skyCount.textContent = 'تعداد آرزوهای ثبت‌شده پس از اتصال نمایش داده می‌شود.';
     summary.textContent = 'اتصال پایگاه دادهٔ مشترک تنظیم نشده است؛ فهرست نام‌ها پس از اتصال نمایش داده می‌شود.';
     const empty = document.createElement('li');
     empty.className = 'wish-empty';
