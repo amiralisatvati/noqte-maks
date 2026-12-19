@@ -51,7 +51,7 @@ assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("star
 assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
 assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
 assert.ok(resources.includes("ich.unesco.org/en/RL/yald-chella-01877")&&resources.includes("iranicaonline.org/articles/cella"),"resources must include official and scholarly Yalda/Čella references");
-assert.ok(sw.includes("noqte-maks-v20"),"service-worker cache must refresh after the Yalda visual changes");
+assert.ok(sw.includes("noqte-maks-v21"),"service-worker cache must refresh after the Yalda visual changes");
 
 assert.ok(extraJs.includes("store.get('sofre:emoji'")&&extraJs.includes("const emojiNames=[")&&extraJs.includes("slice(0,20)"),"Sofreh must remember custom emojis and offer an expanded emoji collection");
 assert.ok(extraJs.includes("pointerdown")&&extraJs.includes("pointermove")&&extraJs.includes("چیدمان تصادفی"),"Sofreh items must be draggable and randomly rearrangeable");
@@ -67,3 +67,11 @@ assert.ok(sw.includes("./assets/fonts/IranNastaliq.ttf"),"service worker must ca
 
 assert.ok(html.includes('yalda-ideas-drawer')&& (html.match(/data-yalda-action=/g)||[]).length>=40,"the 20 selected ideas must be visible in a compact drawer as well as the ribbon");
 assert.ok(js.includes("اشتراک‌گذاری فال")&&js.includes("دریافت متن فال")&&js.includes("pomegranate-result-actions"),"single pomegranate fortune must support sharing and text export");
+
+assert.ok(extraJs.includes("case 'pomegranate':scrollToFeature('#pomegranate-section'")&&!extraJs.includes("case 'pomegranate':clickSofrehItem('انار'"),"the ribbon pomegranate action must open the interactive fruit, not only add a Sofreh item");
+assert.ok(extraJs.includes("const registeredCount=h('p',{class:'xp-note xp-wish-total'")&&extraJs.includes("role:'button',tabindex:'0'")&&extraJs.includes("event.key!=='Enter'&&event.key!==' '"),"star field must separate local interactions from registered wishes and support keyboard use");
+assert.ok(extraJs.includes("timeZone:'Asia/Tehran'")&&extraJs.includes("clock.hour===0")&&extraJs.includes("bar.querySelector('i')"),"Persian calendar events must use Tehran time and progress updates must target their own bar");
+assert.ok(js.includes("fruitRequestId")&&js.includes("await fallbackReady")&&js.includes("groupRequestId")&&js.includes("requestId!==groupRequestId"),"async pomegranate and group Faal requests must ignore stale responses");
+assert.ok(js.includes("tehranHour")&&js.includes("timeZone:'Asia/Tehran'"),"hourly Yalda messages must use Tehran local time");
+assert.ok(extraJs.includes("Array.isArray(savedChosen)")&&extraJs.includes("Array.isArray(savedCustomItems)")&&extraJs.includes("Array.isArray(savedPlan)"),"local storage state must be type-checked before restoring Sofreh and plan data");
+assert.ok(extraJs.includes("if(!control){quickToast('ابزار سفره هنوز آماده نشده است.')"),"missing Sofreh export/shuffle controls must report an error rather than silently pretending to work");
