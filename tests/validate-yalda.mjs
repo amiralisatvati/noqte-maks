@@ -51,7 +51,7 @@ assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("star
 assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
 assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
 assert.ok(resources.includes("ich.unesco.org/en/RL/yald-chella-01877")&&resources.includes("iranicaonline.org/articles/cella"),"resources must include official and scholarly Yalda/Čella references");
-assert.ok(sw.includes("noqte-maks-v23"),"service-worker cache must refresh after the Yalda visual changes");
+assert.ok(sw.includes("noqte-maks-v24"),"service-worker cache must refresh after the Yalda visual changes");
 
 assert.ok(extraJs.includes("store.get('sofre:emoji'")&&extraJs.includes("const emojiNames=[")&&extraJs.includes("slice(0,20)"),"Sofreh must remember custom emojis and offer an expanded emoji collection");
 assert.ok(extraJs.includes("pointerdown")&&extraJs.includes("pointermove")&&extraJs.includes("چیدمان تصادفی"),"Sofreh items must be draggable and randomly rearrangeable");

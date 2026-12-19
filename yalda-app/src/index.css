@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-serif: "Amiri", "Vazirmatn", Georgia, serif;
+  --color-night-canvas: #090D16;
+  --color-night-surface: #0F1523;
+  --color-night-elevated: #141C2E;
+  --color-night-hairline: rgba(244, 239, 230, 0.09);
+  --color-ivory: #F4EFE6;
+  --color-parchment: #B7B0A3;
+  --color-muted-ink: #8E887C;
+  --color-pomegranate: #B82E46;
+  --color-pomegranate-bright: #D6415C;
+  --color-brass: #D6AE68;
+  --color-brass-soft: rgba(214, 174, 104, 0.16);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #090D16;
+  color: #F4EFE6;
+}
+
+body {
+  background-color: #090D16;
+  color: #F4EFE6;
+  overflow-x: hidden;
+  font-feature-settings: "ss01";
+}
+
+.font-poetry {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle candlelight atmosphere mode */
+.candle-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    radial-gradient(60rem 40rem at 82% 16%, rgba(214, 146, 68, 0.18), transparent 62%),
+    radial-gradient(48rem 34rem at 18% 72%, rgba(184, 46, 70, 0.12), transparent 65%),
+    radial-gradient(80rem 50rem at 50% 40%, rgba(242, 189, 108, 0.06), transparent 72%);
+  mix-blend-mode: screen;
+}
+
+body.candle-mode .candle-ambient {
+  opacity: 1;
+}
+
+@keyframes yaldaSeedFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.25);
+  }
+}
+
+.seed-particle {
+  position: fixed;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ff8599, #b82e46 65%, #5c0f1d);
+  box-shadow: 0 0 10px rgba(214, 65, 92, 0.45);
+  pointer-events: none;
+  z-index: 60;
+  animation: yaldaSeedFloat var(--dur, 900ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg);
+    opacity: 0.15;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  pointer-events: none;
+  z-index: 70;
+  animation: confettiFall var(--dur, 3800ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse var(--eq-dur, 900ms) ease-in-out infinite;
+}
+
+@keyframes modalRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-rise {
+  animation: modalRise 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle interactive sheen for primary CTA buttons */
+button:active,
+a:active {
+  transform: scale(0.985);
+}
+
+/* Gentle scrollbars for RTL panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 230, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 174, 104, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .candle-ambient,
+  .seed-particle,
+  .confetti-piece,
+  .eq-bar,
+  .animate-modal-rise,
+  .animate-gentle-float {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
