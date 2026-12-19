@@ -34,6 +34,7 @@
   const title = document.createElement('h3');
   title.className = 'wish-wall-title';
   title.textContent = 'ستاره‌های این آسمان';
+  const skyCount = section.querySelector('.xp-sky-count');
   const summary = document.createElement('p');
   summary.className = 'xp-note wish-wall-note';
   summary.setAttribute('aria-live', 'polite');
@@ -126,6 +127,7 @@
       const rawTotal = range.includes('/') ? range.split('/').pop() : '';
       const total = /^\d+$/.test(rawTotal) ? Number(rawTotal) : rows.length;
       wall.replaceChildren();
+      if (skyCount) skyCount.textContent = fa(total) + ' آرزو در این آسمان ثبت شده است ✦';
       wall.dataset.state = rows.length ? 'loaded' : 'empty';
       wall.setAttribute('aria-label', total ? fa(total) + ' آرزو ثبت شده؛ نام‌ها' : 'هنوز نامی ثبت نشده است');
       if (!total || !rows.length) {
@@ -168,12 +170,13 @@
       }
     } catch (error) {
       wall.replaceChildren();
+      if (skyCount) skyCount.textContent = 'دریافت تعداد آرزوها موقتاً ممکن نشد.';
       wall.dataset.state = 'error';
       const code = error.status || 0;
       if (code === 401 || code === 403 || code === 400) {
-        summary.textContent = 'دسترسی نمایش نام‌ها از Supabase رد شد (' + code + '). فایل supabase/yalda-wishes.sql را دوباره در SQL Editor اجرا کن تا مجوز خواندن ستون نام فعال شود.';
+        summary.textContent = 'دسترسی نمایش نام‌ها از Supabase رد شد (' + code + '). فایل supabase/yalda-wishes-public-names.sql را در SQL Editor اجرا کن تا مجوز خواندن نام‌ها فعال شود.';
       } else if (code === 404) {
-        summary.textContent = 'جدول آرزوها در Data API پیدا نشد (404). در تنظیمات Supabase، جدول yalda_wishes را برای Data API در معرض API قرار بده.';
+        summary.textContent = 'جدول آرزوها در Data API پیدا نشد (404). در تنظیمات Supabase، جدول yalda_wishes را برای Data API در معرض API قرار بده؛ سپس دوباره تلاش کن.';
       } else {
         summary.textContent = 'اتصال به آسمان آرزوها برقرار نشد. اینترنت، آدرس پروژه و تنظیمات Data API را بررسی کن.';
       }
