@@ -336,7 +336,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
 
             {activeRecitation && (
               <div className="flex items-center gap-3">
-                <span className="text-[11px] text-[#8E887C] tabular-nums w-10 text-left">
+                <span className="text-xs text-[#8E887C] tabular-nums w-11 text-left">
                   {formatClock(audioTime)}
                 </span>
                 <div
@@ -357,13 +357,13 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-[#8E887C] tabular-nums w-10">
+                <span className="text-xs text-[#8E887C] tabular-nums w-10">
                   {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                 </span>
               </div>
             )}
 
-            <p className="text-[11px] text-[#8E887C] leading-relaxed">
+            <p className="text-xs text-[#8E887C] leading-relaxed">
               {activeRecitation
                 ? syncMap.length > 0
                   ? `با صدای ${activeRecitation.audioArtist} · برای پرش به هر بیت، روی آن بزنید`
