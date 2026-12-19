@@ -1,4 +1,4 @@
-import { ArrowUp, ExternalLink, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUp, Coffee, ExternalLink, Volume2, VolumeX } from 'lucide-react';
 
 interface FooterProps {
   soundEnabled: boolean;
@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
   return (
-    <footer className="relative z-10 pt-14 pb-28 sm:pb-24 bg-[#070A12]">
+    <footer className="relative z-10 pt-12 sm:pt-14 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:pb-24 bg-[#070A12] border-t border-[#F4EFE6]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-[#F4EFE6]/10">
           <div className="max-w-md">
@@ -19,7 +19,7 @@ export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#B7B0A3]">
+          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#B7B0A3]">
             <button
               type="button"
               onClick={onToggleSound}
@@ -38,9 +38,10 @@ export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
               href="https://www.coffeebede.com/amiralisatvati"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6AE68]/70 text-[#B7B0A3] hover:text-[#D6AE68] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 rounded-lg border border-[#D6AE68]/40 bg-[#D6AE68]/10 hover:bg-[#D6AE68]/20 text-[#D6AE68] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <span>حمایت از نقطه‌مکث</span>
+              <Coffee className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>حمایت در کافه‌بده</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
@@ -54,52 +55,51 @@ export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
           </div>
         </div>
 
-        <section
-          id="yalda-sources"
-          aria-labelledby="yalda-sources-title"
-          className="mt-8 pt-8 border-t border-[#F4EFE6]/10"
+        {/* Consolidated Sources & Licenses (ONLY here at the bottom of the page) */}
+        <div
+          id="sources"
+          aria-labelledby="footer-sources-title"
+          className="py-8 border-b border-[#F4EFE6]/8"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-            <div>
-              <p className="text-xs tracking-wide text-[#D6AE68] mb-1">ارجاع‌ها در پایان صفحه</p>
-              <h2 id="yalda-sources-title" className="font-poetry text-2xl font-bold text-[#F4EFE6]">
-                منابع و مراجع
-              </h2>
-            </div>
-            <a
-              href="./resources.html"
-              className="text-xs text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4"
-            >
-              توضیحات کامل منابع و حقوق استفاده
-            </a>
+          <p id="footer-sources-title" className="text-xs text-[#D6AE68] mb-3">
+            منابع و مجوزها
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#8E887C] leading-[1.9]">
+            <p>
+              متن اشعار حافظ، شاهنامهٔ فردوسی، گلستان سعدی، مثنوی مولانا و خوانش‌های صوتی راویان فارسی برگرفته از{' '}
+              <a
+                href="https://ganjoor.net"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4 transition-colors"
+              >
+                پایگاه ادبی گنجور
+              </a>{' '}
+              است.
+            </p>
+            <p>
+              گزیدهٔ ضرب‌المثل‌های فارسی برگرفته از صفحهٔ{' '}
+              <a
+                href="https://fa.wikiquote.org/wiki/%D8%B6%D8%B1%D8%A8%E2%80%8C%D8%A7%D9%84%D9%85%D8%AB%D9%84%E2%80%8C%D9%87%D8%A7%DB%8C_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4 transition-colors"
+              >
+                ضرب‌المثل‌های فارسی در ویکی‌گفتاورد
+              </a>{' '}
+              تحت مجوز{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4 transition-colors"
+              >
+                CC BY-SA 4.0
+              </a>
+              .
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            <a href="https://ganjoor.net" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              گنجور · دیوان حافظ، سعدی و شاهنامه
-            </a>
-            <a href="https://api.ganjoor.net/index.html" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              مستندات API گنجور
-            </a>
-            <a href="https://fa.wikiquote.org/wiki/ضرب‌المثل‌های_فارسی" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              ویکی‌گفتاورد · ضرب‌المثل‌های فارسی
-            </a>
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              مجوز CC BY-SA 4.0
-            </a>
-            <a href="https://ich.unesco.org/en/RL/yald-chella-01877" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              یونسکو · پروندهٔ یلدا/چله
-            </a>
-            <a href="https://www.iranicaonline.org/articles/cella-term-referring-to-any-forty-day-period/" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              دانشنامهٔ ایرانیکا · مدخل چله
-            </a>
-            <a href="https://fa.wikisource.org/wiki/ویکی‌نبشته:حق_تکثیر" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              ویکی‌نبشتهٔ فارسی · سیاست حق تکثیر
-            </a>
-            <a href="https://commons.wikimedia.org/wiki/Commons:Reuse" target="_blank" rel="noopener noreferrer" className="yalda-source-link">
-              ویکی‌انبار · راهنمای بازاستفاده از تصاویر
-            </a>
-          </div>
-        </section>
+        </div>
 
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#8E887C]">
           <p>ویژه‌نامهٔ دیجیتال شب یلدا · دفتر ادبی نقطه‌مکث</p>
@@ -107,9 +107,10 @@ export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
             href="https://amiralisatvati.github.io/noqte-maks/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#D6AE68] transition-colors"
+            className="hover:text-[#D6AE68] transition-colors inline-flex items-center gap-1"
           >
-            سایت اصلی نقطه‌مکث
+            <span>سایت اصلی نقطه‌مکث</span>
+            <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
         </div>
       </div>

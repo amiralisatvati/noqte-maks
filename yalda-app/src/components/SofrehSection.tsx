@@ -8,13 +8,19 @@ import {
   Send,
   Share2,
   Shuffle,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
 import { SOFREH_ITEMS, YALDA_IMAGES, type SofrehItemId } from '../data/yaldaData';
 import { SofrehArtwork } from './SofrehArt';
+import {
+  SofrehPomegranateCanvas,
+  type PomegranateCanvasHandle,
+} from './SofrehPomegranateCanvas';
 import { getSofrehSvgDataUri, SOFREH_SVG_META } from '../utils/sofrehArtSvg';
 import { playYaldaSound, toFa } from '../utils/yaldaHelpers';
+import { triggerSmartShare } from '../utils/shareHelper';
 
 interface PlacedItem {
   id: SofrehItemId;
@@ -132,6 +138,8 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
   const [exporting, setExporting] = useState(false);
   const [statusNote, setStatusNote] = useState('');
   const tableRef = useRef<HTMLDivElement | null>(null);
+  const pomegranateCanvasRef = useRef<PomegranateCanvasHandle | null>(null);
+  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null);
 
   const focusedId = hoveredId || selectedId || placed[0]?.id || null;
   const focusedItem = useMemo(
@@ -144,6 +152,15 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
     window.setTimeout(() => setStatusNote(''), 2800);
   };
 
+  const triggerPomegranateSeeds = (xPct?: number, yPct?: number) => {
+    const pom = placed.find((p) => p.id === 'pomegranate');
+    const tx = xPct ?? pom?.x ?? 50;
+    const ty = yPct ?? pom?.y ?? 48;
+    pomegranateCanvasRef.current?.burstAt(tx, ty, 32);
+    playYaldaSound('pomegranate', soundEnabled);
+    flashNote('دانه‌های یاقوتی انار روی ترمه پراکنده شد!');
+  };
+
   const toggleItem = (id: SofrehItemId) => {
     const def = SOFREH_ITEMS.find((x) => x.id === id);
     const exists = placed.some((p) => p.id === id);
@@ -151,14 +168,20 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
       setPlaced((prev) => prev.filter((p) => p.id !== id));
       if (selectedId === id) setSelectedId(null);
       if (def) flashNote(`${def.name} از روی ترمه برداشته شد.`);
+      playYaldaSound('tap', soundEnabled);
     } else {
       const slotX = 24 + ((placed.length * 19) % 54);
       const slotY = 26 + ((placed.length * 21) % 48);
       setPlaced((prev) => [...prev, { id, x: slotX, y: slotY, scale: 1 }]);
       setSelectedId(id);
       if (def) flashNote(`${def.name} روی سفره گذاشته شد.`);
+      if (id === 'pomegranate') {
+        pomegranateCanvasRef.current?.burstAt(slotX, slotY, 28);
+        playYaldaSound('pomegranate', soundEnabled);
+      } else {
+        playYaldaSound('tap', soundEnabled);
+      }
     }
-    playYaldaSound('tap', soundEnabled);
   };
 
   const bringToFront = (id: SofrehItemId) => {
@@ -420,35 +443,17 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
     }
   };
 
-  const handleNativeShare = async () => {
-    if (exporting) return;
-    setExporting(true);
-    try {
-      const canvas = await renderSofrehCanvas();
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, 'image/png')
-      );
-      const caption = hostName.trim()
-        ? `سفرهٔ یلدای ${hostName.trim()} · چیده‌شده در نقطه‌مکث`
-        : 'سفرهٔ شب یلدای من · چیده‌شده در نقطه‌مکث';
-      if (blob) {
-        const file = new File([blob], 'sofreh-yalda.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: caption,
-            text: `${caption}\n#شب_یلدا #نقطه_مکث`,
-            files: [file],
-          });
-          onAfterShare?.('ممنون که سفره‌ات را به اشتراک گذاشتی');
-          return;
-        }
-      }
-      downloadCanvasPng(canvas);
-    } catch {
-      // cancelled
-    } finally {
-      setExporting(false);
-    }
+  const handleNativeShare = () => {
+    const caption = hostName.trim()
+      ? `سفرهٔ یلدای ${hostName.trim()} · چیده‌شده در نقطه‌مکث`
+      : 'سفرهٔ شب یلدای من · چیده‌شده در نقطه‌مکث';
+    void triggerSmartShare({
+      title: caption,
+      text: `${telegramText}\n#شب_یلدا #نقطه_مکث`,
+      url: shareUrl,
+      onDownloadImage: handleExportPng,
+      onAfterShare,
+    });
   };
 
   const shareUrl =
@@ -471,7 +476,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Heading & Preset Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
           <div className="max-w-2xl">
             <p className="text-xs text-[#D6AE68] mb-3">۰۳ · چیدمان و فلسفهٔ نشانه‌ها</p>
             <h2
@@ -485,7 +490,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
             {PRESETS.map((preset) => (
               <button
                 key={preset.id}
@@ -496,7 +501,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                   flashNote(`چیدمان «${preset.label}» روی ترمه قرار گرفت.`);
                   playYaldaSound('shuffle', soundEnabled);
                 }}
-                className="px-3.5 py-2 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6AE68]/70 bg-[#0F1523] text-xs text-[#F4EFE6] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2.5 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6AE68]/70 bg-[#0F1523] text-xs text-[#F4EFE6] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {preset.label}
               </button>
@@ -577,9 +582,22 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                       onPointerDown={(e) => {
                         e.stopPropagation();
                         e.currentTarget.setPointerCapture(e.pointerId);
+                        pointerDownPosRef.current = { x: e.clientX, y: e.clientY };
                         bringToFront(item.id);
                         setSelectedId(item.id);
                         setDraggingId(item.id);
+                      }}
+                      onPointerUp={(e) => {
+                        if (item.id === 'pomegranate' && pointerDownPosRef.current) {
+                          const dist = Math.hypot(
+                            e.clientX - pointerDownPosRef.current.x,
+                            e.clientY - pointerDownPosRef.current.y
+                          );
+                          if (dist < 7) {
+                            triggerPomegranateSeeds(item.x, item.y);
+                          }
+                        }
+                        pointerDownPosRef.current = null;
                       }}
                       style={{
                         left: `${item.x}%`,
@@ -591,37 +609,51 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                         isDragging ? 'z-30' : isSelected ? 'z-20' : 'z-10'
                       }`}
                     >
-                      {/* Selected delicate floating control pill */}
+                      {/* Desktop-only floating pill (mobile uses thumb-friendly bar beneath the table) */}
                       {isSelected && !isDragging && (
                         <div
                           onPointerDown={(e) => e.stopPropagation()}
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-lg bg-[#090D16]/90 backdrop-blur-md border border-[#D6AE68]/45 shadow-xl whitespace-nowrap"
+                          className="hidden sm:flex absolute -top-12 left-1/2 -translate-x-1/2 items-center gap-0.5 px-1.5 py-1 rounded-xl bg-[#090D16]/92 backdrop-blur-md border border-[#D6AE68]/45 shadow-xl whitespace-nowrap"
                         >
+                          {item.id === 'pomegranate' && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => triggerPomegranateSeeds(item.x, item.y)}
+                                aria-label="دانه‌پاشی انار"
+                                title="پخش دانه‌های انار"
+                                className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#FF8CA0] hover:text-[#FFD0D8] hover:bg-[#2A1118] transition-colors cursor-pointer"
+                              >
+                                <Sparkles className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="h-4 w-px bg-[#F4EFE6]/15" aria-hidden="true" />
+                            </>
+                          )}
                           <button
                             type="button"
                             onClick={() => adjustScale(item.id, -0.1)}
                             aria-label="کوچک‌تر کردن"
-                            className="p-1 text-[#B7B0A3] hover:text-[#F4EFE6] cursor-pointer"
+                            className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#B7B0A3] hover:text-[#F4EFE6] hover:bg-[#F4EFE6]/10 transition-colors cursor-pointer"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus className="w-3.5 h-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => adjustScale(item.id, 0.1)}
                             aria-label="بزرگ‌تر کردن"
-                            className="p-1 text-[#B7B0A3] hover:text-[#F4EFE6] cursor-pointer"
+                            className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#B7B0A3] hover:text-[#F4EFE6] hover:bg-[#F4EFE6]/10 transition-colors cursor-pointer"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="h-3 w-px bg-[#F4EFE6]/15" aria-hidden="true" />
+                          <span className="h-4 w-px bg-[#F4EFE6]/15" aria-hidden="true" />
                           <button
                             type="button"
                             onClick={() => toggleItem(item.id)}
                             aria-label={`حذف ${def.name}`}
-                            className="p-1 text-[#E68A96] hover:text-[#FF9AA6] cursor-pointer"
+                            className="w-9 h-9 rounded-lg inline-flex items-center justify-center text-[#E68A96] hover:text-[#FF9AA6] hover:bg-[#2A1118] transition-colors cursor-pointer"
                           >
-                            <X className="w-3 h-3" />
+                            <X className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       )}
@@ -642,11 +674,71 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                   );
                 })
               )}
+
+              {/* Smooth 60fps interactive pomegranate ruby arils canvas */}
+              <SofrehPomegranateCanvas
+                ref={pomegranateCanvasRef}
+                soundEnabled={soundEnabled}
+              />
             </div>
+
+            {/* Mobile-friendly selected item control bar (never clips off the edge) */}
+            {selectedId && placed.some((p) => p.id === selectedId) && (
+              <div className="sm:hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#0F1523] border border-[#D6AE68]/35">
+                <span className="text-xs font-medium text-[#D6AE68] truncate">
+                  {SOFREH_ITEMS.find((x) => x.id === selectedId)?.name}
+                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {selectedId === 'pomegranate' && (
+                    <button
+                      type="button"
+                      onClick={() => triggerPomegranateSeeds()}
+                      aria-label="دانه‌پاشی انار"
+                      className="h-11 px-3 rounded-lg border border-[#B82E46]/55 bg-[#2A1118] text-[#FF9AA6] text-xs inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>دانه‌پاشی</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => adjustScale(selectedId, -0.1)}
+                    aria-label="کوچک‌تر کردن"
+                    className="w-11 h-11 rounded-lg border border-[#F4EFE6]/15 bg-[#090D16] text-[#F4EFE6] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => adjustScale(selectedId, 0.1)}
+                    aria-label="بزرگ‌تر کردن"
+                    className="w-11 h-11 rounded-lg border border-[#F4EFE6]/15 bg-[#090D16] text-[#F4EFE6] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(selectedId)}
+                    aria-label="حذف نشانه"
+                    className="w-11 h-11 rounded-lg border border-[#B82E46]/45 bg-[#2A1118] text-[#FF9AA6] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Quiet Table Controls & Status */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => triggerPomegranateSeeds()}
+                  className="px-3.5 py-2 rounded-lg border border-[#B82E46]/55 bg-[#240E15] hover:bg-[#36141F] hover:border-[#D6415C] text-xs sm:text-sm text-[#FAD4DB] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#FF8CA0]" aria-hidden="true" />
+                  <span>دانه‌پاشی انار</span>
+                </button>
                 <button
                   type="button"
                   onClick={shuffleLayout}

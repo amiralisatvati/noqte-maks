@@ -4,6 +4,7 @@ import { GREETING_THEMES, type CardTheme } from '../data/yaldaData';
 import type { LiveFaalPoem } from '../utils/ganjoorClient';
 import { playYaldaSound } from '../utils/yaldaHelpers';
 import { useBodyScrollLock } from '../utils/useBodyScrollLock';
+import { copyTextSafely, triggerSmartShare } from '../utils/shareHelper';
 
 interface ShareFaalModalProps {
   open: boolean;
@@ -340,8 +341,8 @@ export function ShareFaalModal({
   };
 
   const handleCopyCaption = async () => {
-    try {
-      await navigator.clipboard.writeText(`${captionText}\n\n${shareUrl}`);
+    const ok = await copyTextSafely(`${captionText}\n\n${shareUrl}`);
+    if (ok) {
       setCopied(true);
       setFeedback('متن کپشن و هشتگ‌ها کپی شد.');
       playYaldaSound('success', soundEnabled);
@@ -350,38 +351,19 @@ export function ShareFaalModal({
         setFeedback('');
       }, 2600);
       onAfterShare?.('کپشن فال برای اشتراک‌گذاری کپی شد');
-    } catch {
+    } else {
       setFeedback('کپی خودکار ممکن نشد؛ از دانلود تصویر یا تلگرام استفاده کنید.');
     }
   };
 
-  const handleNativeShare = async () => {
-    if (!canvasRef.current) return;
-    try {
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvasRef.current?.toBlob(resolve, 'image/png')
-      );
-      if (blob) {
-        const file = new File([blob], 'yalda-faal.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: cleanName ? `فال یلدای ${cleanName}` : 'فال حافظ شب یلدا',
-            text: captionText,
-            files: [file],
-          });
-          onAfterShare?.('ممنون که فالت را به اشتراک گذاشتی');
-          return;
-        }
-      }
-      if (navigator.share) {
-        await navigator.share({ title: 'فال حافظ شب یلدا', text: captionText, url: shareUrl });
-        onAfterShare?.('ممنون که فالت را به اشتراک گذاشتی');
-        return;
-      }
-      handleDownload();
-    } catch {
-      // user cancelled
-    }
+  const handleNativeShare = () => {
+    void triggerSmartShare({
+      title: cleanName ? `فال یلدای ${cleanName}` : 'فال حافظ شب یلدا',
+      text: captionText,
+      url: shareUrl,
+      onDownloadImage: handleDownload,
+      onAfterShare,
+    });
   };
 
   return (
@@ -389,11 +371,11 @@ export function ShareFaalModal({
       role="dialog"
       aria-modal="true"
       aria-label="اشتراک‌گذاری فال در اینستاگرام و تلگرام"
-      className="fixed inset-0 z-50 bg-[#090D16]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#090D16]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="animate-modal-rise w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#0F1523] border border-[#F4EFE6]/15 p-5 sm:p-8"
+        className="animate-modal-rise w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-2xl bg-[#0F1523] border border-[#F4EFE6]/15 p-4 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#F4EFE6]/10">
@@ -545,10 +527,10 @@ export function ShareFaalModal({
           </div>
 
           {/* Live Preview */}
-          <div className="md:col-span-6 flex justify-center">
+          <div className="md:col-span-6 flex justify-center order-first md:order-none">
             <div
               className={`rounded-2xl overflow-hidden border border-[#D6AE68]/30 shadow-2xl bg-[#090D16] ${
-                format === 'story' ? 'w-full max-w-[270px]' : 'w-full max-w-[340px]'
+                format === 'story' ? 'w-full max-w-[190px] sm:max-w-[270px]' : 'w-full max-w-[260px] sm:max-w-[340px]'
               }`}
             >
               <canvas

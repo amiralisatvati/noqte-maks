@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PomegranateSection } from './components/PomegranateSection';
 import { GroupFaalSection, type FaalToCardPayload } from './components/GroupFaalSection';
+import { FaalHistorySection } from './components/FaalHistorySection';
 import { SofrehSection } from './components/SofrehSection';
 import { LiteratureSection } from './components/LiteratureSection';
 import { GamesSection } from './components/GamesSection';
@@ -15,6 +16,7 @@ import { Footer } from './components/Footer';
 import { AmbientAudioPlayer } from './components/AmbientAudioPlayer';
 import { YaldaTraditionsSection } from './components/YaldaTraditionsSection';
 import { DonatePrompt } from './components/DonatePrompt';
+import { MobileShareSheet } from './components/MobileShareSheet';
 import { loadStorage, playYaldaSound, saveStorage } from './utils/yaldaHelpers';
 
 export default function App() {
@@ -31,6 +33,13 @@ export default function App() {
   const [donateContextLabel, setDonateContextLabel] = useState('');
   const lastDonateShownAtRef = useRef(0);
   const donateTimerRef = useRef<number | null>(null);
+  const donateDismissedRef = useRef<boolean>((() => {
+    try {
+      return typeof window !== 'undefined' && window.sessionStorage.getItem('noqte-maks:donate-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  })());
 
   useEffect(() => {
     return () => {
@@ -107,19 +116,35 @@ export default function App() {
     }
   }, []);
 
-  // Show tasteful CoffeeBede suggestion ONLY after share/download, with a brief cooldown so it never nags
+  // Show tasteful CoffeeBede suggestion ONLY after share/download, and never again in this session once dismissed
   const handleAfterShare = useCallback((label: string) => {
+    if (donateDismissedRef.current) return;
     const now = Date.now();
-    if (now - lastDonateShownAtRef.current < 25000) return;
+    if (now - lastDonateShownAtRef.current < 180000) return;
     setDonateContextLabel(label);
     lastDonateShownAtRef.current = now;
     if (donateTimerRef.current !== null) {
       window.clearTimeout(donateTimerRef.current);
     }
     donateTimerRef.current = window.setTimeout(() => {
+      if (donateDismissedRef.current) return;
       setDonatePromptOpen(true);
       donateTimerRef.current = null;
     }, 550);
+  }, []);
+
+  const handleCloseDonatePrompt = useCallback(() => {
+    donateDismissedRef.current = true;
+    try {
+      window.sessionStorage.setItem('noqte-maks:donate-dismissed', '1');
+    } catch {
+      // ignore storage refusal
+    }
+    if (donateTimerRef.current !== null) {
+      window.clearTimeout(donateTimerRef.current);
+      donateTimerRef.current = null;
+    }
+    setDonatePromptOpen(false);
   }, []);
 
   return (
@@ -143,6 +168,11 @@ export default function App() {
           onAfterShare={handleAfterShare}
         />
         <GroupFaalSection
+          soundEnabled={soundEnabled}
+          onSendToCard={handleSendFaalToCard}
+          onAfterShare={handleAfterShare}
+        />
+        <FaalHistorySection
           soundEnabled={soundEnabled}
           onSendToCard={handleSendFaalToCard}
           onAfterShare={handleAfterShare}
@@ -183,10 +213,12 @@ export default function App() {
 
       <AmbientAudioPlayer />
 
+      <MobileShareSheet />
+
       <DonatePrompt
         open={donatePromptOpen}
         contextLabel={donateContextLabel}
-        onClose={() => setDonatePromptOpen(false)}
+        onClose={handleCloseDonatePrompt}
       />
 
       {celebrationBanner && (

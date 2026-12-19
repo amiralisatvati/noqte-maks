@@ -122,9 +122,10 @@ export function GamesSection({ soundEnabled }: GamesSectionProps) {
                   <button
                     key={opt}
                     type="button"
+                    aria-pressed={isChosen}
                     disabled={selected !== null}
                     onClick={() => handleAnswer(opt)}
-                    className={`w-full px-4 py-3.5 rounded-xl border text-right font-poetry text-lg sm:text-xl transition-colors flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${style}`}
+                    className={`w-full min-h-[48px] px-4 py-3.5 rounded-xl border text-right font-poetry text-lg sm:text-xl transition-colors flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${style}`}
                   >
                     <span>{opt}</span>
                     {selected !== null && isCorrect && (

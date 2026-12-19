@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { HAFEZ_GHAZALS, SAADI_COMPLETE_GHAZAL, YALDA_IMAGES } from '../data/yaldaData';
 import { ShareFaalModal } from './ShareFaalModal';
+import { copyTextSafely } from '../utils/shareHelper';
 import {
   fetchGanjoorFaal,
   fetchRecitationSyncMap,
@@ -37,10 +38,14 @@ import {
 } from '../utils/recitationCoordinator';
 import { useBodyScrollLock } from '../utils/useBodyScrollLock';
 import {
+  addFaalHistoryEntry,
+  clearFaalHistory,
+  subscribeFaalHistory,
+  type FaalHistoryEntry,
+} from '../utils/faalHistoryStore';
+import {
   downloadTextFile,
-  loadStorage,
   playYaldaSound,
-  saveStorage,
   stopPersianSpeech,
   toFa,
 } from '../utils/yaldaHelpers';
@@ -52,14 +57,6 @@ export interface FaalToCardPayload {
   poet: string;
 }
 
-interface FaalHistoryEntry {
-  id: string;
-  guest: string;
-  intention?: string;
-  time: string;
-  poem: LiveFaalPoem;
-}
-
 interface GroupFaalSectionProps {
   soundEnabled: boolean;
   onSendToCard: (payload: FaalToCardPayload) => void;
@@ -67,7 +64,6 @@ interface GroupFaalSectionProps {
 }
 
 const DEFAULT_GUESTS = ['مهمان اول', 'مهمان دوم', 'مهمان سوم'];
-const HISTORY_STORAGE_KEY = 'noqte-maks:yalda-faal-history-v1';
 
 function formatClock(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '۰۰:۰۰';
@@ -92,9 +88,11 @@ export function GroupFaalSection({
   const [loadingFaal, setLoadingFaal] = useState(false);
   const [showMeanings, setShowMeanings] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
-  const [history, setHistory] = useState<FaalHistoryEntry[]>(() =>
-    loadStorage<FaalHistoryEntry[]>(HISTORY_STORAGE_KEY, [])
-  );
+  const [history, setHistory] = useState<FaalHistoryEntry[]>([]);
+
+  useEffect(() => {
+    return subscribeFaalHistory(setHistory);
+  }, []);
 
   // Audio recitation state (Ganjoor MP3 + XML sync)
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -187,22 +185,11 @@ export function GroupFaalSection({
   }, []);
 
   const recordHistory = (guestName: string, poem: LiveFaalPoem, intentText: string) => {
-    const now = new Date();
-    const timeStr = new Intl.DateTimeFormat('fa-IR', {
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(now);
-    const entry: FaalHistoryEntry = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    addFaalHistoryEntry({
       guest: guestName,
-      intention: intentText.trim() || undefined,
-      time: timeStr,
       poem,
-    };
-    setHistory((prev) => {
-      const next = [entry, ...prev].slice(0, 20);
-      saveStorage(HISTORY_STORAGE_KEY, next);
-      return next;
+      intention: intentText,
+      source: 'group',
     });
   };
 
@@ -355,13 +342,13 @@ export function GroupFaalSection({
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(formatFaalText());
+    const ok = await copyTextSafely(formatFaalText());
+    if (ok) {
       setCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setCopied(false), 2000);
       onAfterShare?.('متن فال حافظ برای ارسال کپی شد');
-    } catch {
+    } else {
       downloadTextFile('group-faal-hafez.txt', formatFaalText());
       onAfterShare?.('فایل متن فال حافظ ذخیره شد');
     }
@@ -516,32 +503,33 @@ export function GroupFaalSection({
                   return (
                     <div
                       key={`${guest}-${idx}`}
-                      className="py-2.5 flex items-center justify-between gap-3"
+                      className="flex items-center justify-between gap-2"
                     >
                       <button
                         type="button"
+                        aria-pressed={active}
                         onClick={() => {
                           setTurnIndex(idx);
                           playYaldaSound('tap', soundEnabled);
                         }}
-                        className={`text-sm flex items-center gap-2.5 text-right transition-colors cursor-pointer ${
+                        className={`flex-1 min-h-[44px] py-2 text-sm flex items-center gap-2.5 text-right transition-colors cursor-pointer ${
                           active ? 'text-[#D6AE68] font-medium' : 'text-[#B7B0A3] hover:text-[#F4EFE6]'
                         }`}
                       >
                         <span className="tabular-nums text-xs text-[#8E887C]">
                           {toFa(String(idx + 1).padStart(2, '0'))}.
                         </span>
-                        <span>{guest}</span>
-                        {active && <span className="text-xs text-[#D6AE68]/80">· نوبت</span>}
+                        <span className="truncate">{guest}</span>
+                        {active && <span className="text-xs text-[#D6AE68]/80 shrink-0">· نوبت</span>}
                       </button>
                       {guests.length > 1 && (
                         <button
                           type="button"
                           onClick={() => handleRemoveGuest(idx)}
                           aria-label={`حذف ${guest}`}
-                          className="p-1 text-[#8E887C] hover:text-[#F4EFE6] transition-colors cursor-pointer"
+                          className="w-11 h-11 rounded-lg text-[#8E887C] hover:text-[#F4EFE6] hover:bg-[#141C2E] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
                         >
-                          <X className="w-3.5 h-3.5" />
+                          <X className="w-4 h-4" />
                         </button>
                       )}
                     </div>
@@ -552,7 +540,7 @@ export function GroupFaalSection({
           </div>
 
           {/* Left Main Stage: Active Ganjoor Ghazal + Live Human Recitation */}
-          <div className="lg:col-span-8 bg-[#0F1523] border border-[#F4EFE6]/10 rounded-2xl p-6 sm:p-10">
+          <div className="lg:col-span-8 bg-[#0F1523] border border-[#F4EFE6]/10 rounded-2xl p-4 sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-[#F4EFE6]/10">
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#B7B0A3]">
                 <span className="text-[#D6AE68] font-medium">حافظ · {currentPoem.title}</span>
@@ -601,7 +589,7 @@ export function GroupFaalSection({
                       type="button"
                       onClick={stopAudio}
                       aria-label="توقف کامل پخش"
-                      className="w-9 h-9 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C] text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C] text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Square className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -623,7 +611,7 @@ export function GroupFaalSection({
                         setSelectedRecIdx(Number(e.target.value));
                         setAudioDuration(0);
                       }}
-                      className="h-9 px-3 rounded-lg bg-[#0F1523] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-xs text-[#F4EFE6] max-w-[180px]"
+                      className="h-11 px-3 rounded-lg bg-[#0F1523] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-xs text-[#F4EFE6] max-w-[190px]"
                     >
                       {currentPoem.recitations.map((r, i) => (
                         <option key={r.id} value={i}>
@@ -659,7 +647,7 @@ export function GroupFaalSection({
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
-                  <span className="text-xs text-[#8E887C] tabular-nums w-10">
+                  <span className="text-xs text-[#8E887C] tabular-nums w-11">
                     {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                   </span>
                 </div>
@@ -676,12 +664,13 @@ export function GroupFaalSection({
                 {hasCoupletMeanings && (
                   <button
                     type="button"
+                    aria-pressed={showMeanings}
                     onClick={() => setShowMeanings((prev) => !prev)}
-                    className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      showMeanings ? 'text-[#D6AE68]' : 'hover:text-[#F4EFE6]'
+                    className={`min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      showMeanings ? 'text-[#D6AE68] bg-[#141C2E]' : 'hover:text-[#F4EFE6]'
                     }`}
                   >
-                    <MessageSquareText className="w-3.5 h-3.5" aria-hidden="true" />
+                    <MessageSquareText className="w-4 h-4" aria-hidden="true" />
                     <span>{showMeanings ? 'پنهان کردن معنی ابیات' : 'نمایش معنی ابیات'}</span>
                   </button>
                 )}
@@ -694,57 +683,59 @@ export function GroupFaalSection({
               )}
             </div>
 
-            {/* Verse Lines with Synced Highlight & Optional Couplet Meanings */}
+            {/* Verse Lines + Literary Interpretation (both hidden while fetching next ghazal so nothing stale shows) */}
             {loadingFaal ? (
-              <div className="py-16 flex flex-col items-center justify-center gap-3 text-[#B7B0A3]">
+              <div className="py-20 min-h-[300px] flex flex-col items-center justify-center gap-3 text-[#B7B0A3]">
                 <Loader2 className="w-6 h-6 animate-spin text-[#D6AE68]" aria-hidden="true" />
                 <p className="text-sm">در حال گشودن دیوان حافظ…</p>
               </div>
             ) : (
-              <div
-                aria-live="polite"
-                className="font-poetry text-xl sm:text-2xl leading-[2.2] text-[#F4EFE6] space-y-2 mb-9"
-              >
-                {currentPoem.couplets.map((couplet, idx) => {
-                  const isActive = activeCouplet === idx;
-                  const canSeek = syncMap.some((s) => s.coupletIndex === idx);
-                  return (
-                    <div
-                      key={idx}
-                      onClick={() => canSeek && handleCoupletClick(idx)}
-                      className={`px-3 py-2.5 rounded-lg border transition-colors ${
-                        canSeek ? 'cursor-pointer' : ''
-                      } ${
-                        isActive
-                          ? 'bg-[#1A243A] border-[#D6AE68]/45 text-[#F8E7C0]'
-                          : canSeek
-                          ? 'border-transparent hover:bg-[#141C2E]/70 text-[#F4EFE6]'
-                          : 'border-transparent text-[#F4EFE6]'
-                      }`}
-                    >
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-0.5">
-                        <p>{couplet.first}</p>
-                        <p className={`sm:text-left ${isActive ? 'text-[#F8E7C0]' : 'text-[#E8DFCE]'}`}>
-                          {couplet.second}
-                        </p>
+              <>
+                <div
+                  aria-live="polite"
+                  className="font-poetry text-[18px] sm:text-xl lg:text-[22px] leading-[2.25] text-[#F4EFE6] space-y-2 mb-9"
+                >
+                  {currentPoem.couplets.map((couplet, idx) => {
+                    const isActive = activeCouplet === idx;
+                    const canSeek = syncMap.some((s) => s.coupletIndex === idx);
+                    return (
+                      <div
+                        key={idx}
+                        onClick={() => canSeek && handleCoupletClick(idx)}
+                        className={`px-3 py-2.5 rounded-lg border transition-colors ${
+                          canSeek ? 'cursor-pointer' : ''
+                        } ${
+                          isActive
+                            ? 'bg-[#1A243A] border-[#D6AE68]/45 text-[#F8E7C0]'
+                            : canSeek
+                            ? 'border-transparent hover:bg-[#141C2E]/70 text-[#F4EFE6]'
+                            : 'border-transparent text-[#F4EFE6]'
+                        }`}
+                      >
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-0.5">
+                          <p className="text-pretty">{couplet.first}</p>
+                          <p className={`sm:text-left text-pretty ${isActive ? 'text-[#F8E7C0]' : 'text-[#E8DFCE]'}`}>
+                            {couplet.second}
+                          </p>
+                        </div>
+                        {showMeanings && couplet.summary && (
+                          <p className="mt-2 pt-2 border-t border-[#F4EFE6]/8 font-sans text-xs sm:text-[13px] leading-[1.8] text-[#B7B0A3]">
+                            {couplet.summary}
+                          </p>
+                        )}
                       </div>
-                      {showMeanings && couplet.summary && (
-                        <p className="mt-2 pt-2 border-t border-[#F4EFE6]/8 font-sans text-xs sm:text-[13px] leading-[1.8] text-[#B7B0A3]">
-                          {couplet.summary}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
 
-            <div className="p-5 rounded-xl border border-[#F4EFE6]/10 mb-8">
-              <p className="text-xs text-[#D6AE68] mb-2">برداشت ادبی و چکیدهٔ غزل</p>
-              <p className="text-sm sm:text-[15px] leading-[1.95] text-[#D5CFC3] max-w-3xl">
-                {currentPoem.interpretation}
-              </p>
-            </div>
+                <div className="p-5 rounded-xl border border-[#F4EFE6]/10 mb-8">
+                  <p className="text-xs text-[#D6AE68] mb-2">برداشت ادبی و چکیدهٔ غزل</p>
+                  <p className="text-sm sm:text-[15px] leading-[1.95] text-[#D5CFC3] max-w-3xl">
+                    {currentPoem.interpretation}
+                  </p>
+                </div>
+              </>
+            )}
 
             {/* Action Toolbar */}
             <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#F4EFE6]/10">
@@ -818,7 +809,7 @@ export function GroupFaalSection({
                 className="px-3.5 py-2.5 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6AE68]/70 text-sm text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
-                <span>ذخیره</span>
+                <span>دانلود متن (.txt)</span>
               </button>
             </div>
           </div>
@@ -928,7 +919,7 @@ export function GroupFaalSection({
           onClick={() => setShowHistory(false)}
         >
           <div
-            className="w-full max-w-md h-full bg-[#0F1523] border-l border-[#F4EFE6]/12 p-6 sm:p-8 flex flex-col overflow-y-auto"
+            className="w-full max-w-md h-[100dvh] bg-[#0F1523] border-l border-[#F4EFE6]/12 p-5 sm:p-8 flex flex-col overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-[#F4EFE6]/10">
@@ -984,17 +975,24 @@ export function GroupFaalSection({
                     </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHistory([]);
-                    saveStorage(HISTORY_STORAGE_KEY, []);
-                  }}
-                  className="mt-6 w-full py-2.5 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C]/70 text-xs text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>پاک کردن تاریخچهٔ امشب</span>
-                </button>
+                <div className="mt-6 space-y-2.5">
+                  <a
+                    href="#faal-history"
+                    onClick={() => setShowHistory(false)}
+                    className="w-full py-2.5 rounded-lg bg-[#192338] border border-[#D6AE68]/40 hover:border-[#D6AE68] text-xs text-[#D6AE68] inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>مشاهده و مدیریت در دفترچهٔ کامل</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => clearFaalHistory()}
+                    className="w-full py-2.5 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C]/70 text-xs text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>پاک کردن تاریخچهٔ امشب</span>
+                  </button>
+                </div>
               </>
             )}
           </div>

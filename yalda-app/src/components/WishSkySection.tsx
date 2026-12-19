@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, RefreshCw, Send, Share2, Star } from 'lucide-react';
 import { YALDA_IMAGES } from '../data/yaldaData';
 import { loadStorage, playYaldaSound, saveStorage, toFa } from '../utils/yaldaHelpers';
+import { copyTextSafely, triggerSmartShare } from '../utils/shareHelper';
 
 interface WishSkySectionProps {
   soundEnabled: boolean;
@@ -154,13 +155,14 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 800;
-    const height = 340;
+    let height = 340;
     let t = 0;
     let raf = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(280, rect.width || 800);
+      width = Math.max(260, rect.width || 800);
+      height = Math.max(220, rect.height || 340);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -350,32 +352,24 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
   )}&text=${encodeURIComponent(skyShareText)}`;
 
   const handleCopySkyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(`${skyShareText}\n${skyShareUrl}`);
+    const ok = await copyTextSafely(`${skyShareText}\n${skyShareUrl}`);
+    if (ok) {
       setLinkCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setLinkCopied(false), 2400);
       onAfterShare?.('دعوت‌نامهٔ آسمان آرزوها کپی شد');
-    } catch {
+    } else {
       setStatusMsg('کپی خودکار انجام نشد؛ می‌توانید از لینک تلگرام استفاده کنید.');
     }
   };
 
-  const handleNativeShareSky = async () => {
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: 'آسمان آرزوهای شب یلدا',
-          text: skyShareText,
-          url: skyShareUrl,
-        });
-        onAfterShare?.('ممنون که آسمان آرزوها را به اشتراک گذاشتی');
-        return;
-      }
-      await handleCopySkyLink();
-    } catch {
-      // user cancelled share
-    }
+  const handleNativeShareSky = () => {
+    void triggerSmartShare({
+      title: 'آسمان آرزوهای شب یلدا',
+      text: skyShareText,
+      url: skyShareUrl,
+      onAfterShare,
+    });
   };
 
   return (
@@ -404,7 +398,7 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
             src={YALDA_IMAGES.nightSkyArchive}
             alt="آسمان پرستارهٔ شب یلدا بر فراز پشت‌بام‌های کهن"
             referrerPolicy="no-referrer"
-            className="w-full h-[340px] object-cover object-center opacity-70"
+            className="w-full h-[240px] sm:h-[340px] object-cover object-center opacity-70"
           />
           <div
             aria-hidden="true"
@@ -422,7 +416,7 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
                 addStarAt(0.2 + Math.random() * 0.6, 0.18 + Math.random() * 0.45);
               }
             }}
-            className="absolute inset-0 w-full h-[340px] cursor-crosshair focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
+            className="absolute inset-0 w-full h-[240px] sm:h-[340px] cursor-crosshair focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
           />
           <div className="absolute bottom-4 inset-x-6 flex flex-wrap items-center justify-between gap-2 pointer-events-none text-xs">
             <span className="text-[#F4EFE6]/85">
@@ -485,13 +479,13 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
               className="hidden"
             />
 
-            <label className="flex items-start gap-2.5 text-xs text-[#B7B0A3] leading-relaxed cursor-pointer">
+            <label className="flex items-start gap-3 min-h-[44px] py-2 text-xs text-[#B7B0A3] leading-relaxed cursor-pointer">
               <input
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
                 required
-                className="mt-1 accent-[#B82E46] w-4 h-4 shrink-0"
+                className="mt-0.5 accent-[#B82E46] w-5 h-5 shrink-0 cursor-pointer"
               />
               <span>
                 می‌پذیرم نام یا لقبم در فهرست عمومی ستاره‌ها نمایش داده شود؛ متن آرزویم منتشر نمی‌شود.

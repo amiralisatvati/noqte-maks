@@ -63,6 +63,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
   const [activeCouplet, setActiveCouplet] = useState<number | null>(null);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   const activeRecitation: GanjoorRecitation | null =
     currentShahnameh.recitations[selectedRecIdx] || null;
@@ -231,6 +232,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
             ref={audioRef}
             key={activeRecitation.mp3Url}
             src={activeRecitation.mp3Url}
+            muted={isMuted}
             preload="none"
             onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration || 0)}
             onTimeUpdate={handleTimeUpdate}
@@ -301,9 +303,35 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                     type="button"
                     onClick={stopAll}
                     aria-label="توقف کامل پخش شاهنامه"
-                    className="w-9 h-9 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C] text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-lg border border-[#F4EFE6]/15 hover:border-[#D6415C] text-[#B7B0A3] hover:text-[#F4EFE6] inline-flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <Square className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
+
+                {activeRecitation && (
+                  <button
+                    type="button"
+                    aria-pressed={isMuted}
+                    aria-label={isMuted ? 'وصل کردن صدای شاهنامه' : 'بی‌صدا کردن شاهنامه'}
+                    onClick={() => {
+                      setIsMuted((prev) => {
+                        const next = !prev;
+                        if (audioRef.current) audioRef.current.muted = next;
+                        return next;
+                      });
+                    }}
+                    className={`w-11 h-11 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
+                      isMuted
+                        ? 'border-[#D6AE68]/70 bg-[#1B263B] text-[#D6AE68]'
+                        : 'border-[#F4EFE6]/15 text-[#B7B0A3] hover:text-[#F4EFE6] hover:border-[#D6AE68]/50'
+                    }`}
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" aria-hidden="true" />
+                    )}
                   </button>
                 )}
               </div>
@@ -322,7 +350,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                       setSelectedRecIdx(Number(e.target.value));
                       setAudioDuration(0);
                     }}
-                    className="h-9 px-3 rounded-lg bg-[#090D16] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-xs text-[#F4EFE6] max-w-[180px]"
+                    className="h-11 px-3 rounded-lg bg-[#090D16] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-xs text-[#F4EFE6] max-w-[190px]"
                   >
                     {currentShahnameh.recitations.map((r, i) => (
                       <option key={r.id} value={i}>
@@ -357,7 +385,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-                <span className="text-xs text-[#8E887C] tabular-nums w-10">
+                <span className="text-xs text-[#8E887C] tabular-nums w-11">
                   {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                 </span>
               </div>
@@ -367,7 +395,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
               {activeRecitation
                 ? syncMap.length > 0
                   ? `با صدای ${activeRecitation.audioArtist} · برای پرش به هر بیت، روی آن بزنید`
-                  : `خوانش صوتی با صدای ${activeRecitation.audioArtist}`
+                  : `با صدای ${activeRecitation.audioArtist} · برای این راوی همگام‌سازی بیت‌به‌بیت ثبت نشده است`
                 : 'برای خوانش صوتی می‌توانید از دکمهٔ بالا (صدای مرورگر) استفاده کنید.'}
             </p>
 
@@ -471,12 +499,16 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                 <p className="text-sm sm:text-[15px] text-[#D5CFC3] leading-[1.95] mb-5 flex-1">
                   {story.summary}
                 </p>
-                {story.verse && (
+                {story.verse ? (
                   <blockquote className="font-poetry text-lg text-[#E8DFCE] leading-[1.9] py-4 mt-2 border-t border-b border-[#F4EFE6]/8">
                     {story.verse[0]}
                     <br />
                     {story.verse[1]}
                   </blockquote>
+                ) : (
+                  <div className="py-4 mt-2 border-t border-b border-[#F4EFE6]/8 text-xs text-[#8E887C] leading-[1.9]">
+                    حکایت کوتاه منثور · مناسب برای بلندخوانی در جمع شب یلدا
+                  </div>
                 )}
               </article>
             ))}
