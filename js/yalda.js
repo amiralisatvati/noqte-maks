@@ -100,6 +100,8 @@ async function openFruit(){
   reveal.textContent="دانه‌ها که پیدا شدند، حافظ هم از راه می‌رسد…";
   reveal.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
   try{
+    await fallbackReady;
+    if(requestId!==fruitRequestId||!fruit.classList.contains("is-open"))return;
     const poem=await getRandomFaal(fallbacks);
     if(requestId!==fruitRequestId||!fruit.classList.contains("is-open"))return;
     const text=document.createElement("span");
