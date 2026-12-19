@@ -51,7 +51,7 @@ assert.ok(extraJs.includes("cv.width=Math.round(W*dpr)")&&extraJs.includes("star
 assert.ok(extraCss.includes(".xp-table-layout")&&extraCss.includes(".xp-emoji-tray")&&extraCss.includes("canvas.xp-sky"),"enhanced Sofreh and star field must have responsive styling");
 assert.ok(interpretations.length>=8,"the page must have multiple editorial Hafez interpretations available");
 assert.ok(resources.includes("ich.unesco.org/en/RL/yald-chella-01877")&&resources.includes("iranicaonline.org/articles/cella"),"resources must include official and scholarly Yalda/Čella references");
-assert.ok(sw.includes("noqte-maks-v22"),"service-worker cache must refresh after the Yalda visual changes");
+assert.ok(sw.includes("noqte-maks-v23"),"service-worker cache must refresh after the Yalda visual changes");
 
 assert.ok(extraJs.includes("store.get('sofre:emoji'")&&extraJs.includes("const emojiNames=[")&&extraJs.includes("slice(0,20)"),"Sofreh must remember custom emojis and offer an expanded emoji collection");
 assert.ok(extraJs.includes("pointerdown")&&extraJs.includes("pointermove")&&extraJs.includes("چیدمان تصادفی"),"Sofreh items must be draggable and randomly rearrangeable");
@@ -77,3 +77,5 @@ assert.ok(extraJs.includes("Array.isArray(savedChosen)")&&extraJs.includes("Arra
 assert.ok(extraJs.includes("if(!control){quickToast('ابزار سفره هنوز آماده نشده است.')"),"missing Sofreh export/shuffle controls must report an error rather than silently pretending to work");
 
 assert.ok(mood.includes("timeZone:'Asia/Tehran'")&&mood.includes("tehranLocalInstant")&&mood.includes("tehranParts(new Date()).hour"),"Yalda countdown, time theme and Persian calendar must use Tehran time rather than visitor local time");
+
+assert.ok(extraJs.includes("validItemNames=new Set(allItems().map(it=>it.n))")&&extraJs.includes("Number.isFinite(savedPhase)"),"restored Sofreh selections and positions must be sanitized against stale local state");
