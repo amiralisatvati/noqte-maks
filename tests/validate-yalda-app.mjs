@@ -59,7 +59,7 @@ assert.match(wishes, /id="wish-for-others"/);
 assert.match(wishes, /triggerSmartShare/);
 assert.match(wishes, /onAfterShare/);
 assert.match(wishes, /t\.me\/share\/url/);
-assert.match(footer, /id="yalda-sources"/);
+assert.match(footer, /id="sources"/);
 const shareHelper = readFileSync("yalda-app/src/utils/shareHelper.ts", "utf8");
 assert.match(shareHelper, /navigator\.share/);
 assert.match(shareHelper, /openShareSheet/);
