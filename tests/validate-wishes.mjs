@@ -4,9 +4,9 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=f=>readFile(path.join(root,f),"utf8");
-const [html,js,config,css,sql,sw]=await Promise.all([
+const [html,js,config,css,sql,sw,migration]=await Promise.all([
   read("yalda.html"),read("js/yalda-wishes.js"),read("js/yalda-wishes-config.js"),
-  read("css/yalda-wishes.css"),read("supabase/yalda-wishes.sql"),read("sw.js")
+  read("css/yalda-wishes.css"),read("supabase/yalda-wishes.sql"),read("sw.js"),read("supabase/yalda-wishes-public-names.sql")
 ]);
 assert.ok(html.includes('href="css/yalda-wishes.css"'),"wish wall stylesheet must be loaded");
 assert.ok(html.includes('src="js/yalda-wishes-config.js"'),"public Supabase config must load before wish module");
@@ -28,7 +28,7 @@ assert.ok(css.includes(".wish-reveal-box")&&css.includes("@keyframes wish-star-p
 assert.ok(sql.includes("enable row level security")&&sql.includes("for insert")&&sql.includes("for select"),"database must use RLS for insert and select");
 assert.ok(sql.includes("grant select (id, display_name, created_at)")&&sql.includes("revoke all on table public.yalda_wishes from public, anon, authenticated")&&sql.includes("using (true)"),"database must publicly expose only safe name columns and never the wish text");
 assert.ok(!/create policy.*for (update|delete)/is.test(sql),"public visitors must not receive update or delete policies");
-assert.ok(sw.includes("noqte-maks-v19")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
+assert.ok(sw.includes("noqte-maks-v20")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
 assert.ok(!/2026-12-21/.test(js+sql),"wish wall must not retain the old timed reveal");
 console.log("✓ Shared Yalda wish wall shows exact totals and names only; the database denies public reads of wish text.");
 
@@ -38,3 +38,7 @@ assert.ok(js.includes("تلاش دوباره برای دریافت نام‌ها
 assert.ok(css.includes(".wish-empty")&&css.includes(".wish-retry")&&css.includes(".wish-card-name"),"wish names, empty states and retry controls must be visible");
 
 assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم نشده است")&&js.includes("Content-Range")||js.includes("content-range"),"wish wall must explain setup issues and read totals");
+
+assert.ok(js.includes("skyCount")&&js.includes("آرزو در این آسمان ثبت شده است")&&js.includes("yalda-wishes-public-names.sql"),"live total must be reflected in the sky and SQL permission failures must show the exact migration");
+
+assert.ok(migration.includes('drop policy if exists "Wishes become public on Yalda"')&&migration.includes('grant select (id, display_name, created_at)')&&migration.includes('using (true)'),"migration must remove the old reveal gate and expose only public name columns");
