@@ -75,3 +75,5 @@ assert.ok(js.includes("fruitRequestId")&&js.includes("await fallbackReady")&&js.
 assert.ok(js.includes("tehranHour")&&js.includes("timeZone:'Asia/Tehran'"),"hourly Yalda messages must use Tehran local time");
 assert.ok(extraJs.includes("Array.isArray(savedChosen)")&&extraJs.includes("Array.isArray(savedCustomItems)")&&extraJs.includes("Array.isArray(savedPlan)"),"local storage state must be type-checked before restoring Sofreh and plan data");
 assert.ok(extraJs.includes("if(!control){quickToast('ابزار سفره هنوز آماده نشده است.')"),"missing Sofreh export/shuffle controls must report an error rather than silently pretending to work");
+
+assert.ok(mood.includes("timeZone:'Asia/Tehran'")&&mood.includes("tehranLocalInstant")&&mood.includes("tehranParts(new Date()).hour"),"Yalda countdown, time theme and Persian calendar must use Tehran time rather than visitor local time");
