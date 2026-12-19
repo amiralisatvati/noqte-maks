@@ -638,7 +638,7 @@ export function GroupFaalSection({
               {/* Audio Seek Bar */}
               {activeRecitation && (
                 <div className="flex items-center gap-3 pt-1">
-                  <span className="text-[11px] text-[#8E887C] tabular-nums w-10 text-left">
+                  <span className="text-xs text-[#8E887C] tabular-nums w-11 text-left">
                     {formatClock(audioTime)}
                   </span>
                   <div
@@ -659,13 +659,13 @@ export function GroupFaalSection({
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
-                  <span className="text-[11px] text-[#8E887C] tabular-nums w-10">
+                  <span className="text-xs text-[#8E887C] tabular-nums w-10">
                     {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                   </span>
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F4EFE6]/8 text-[11px] text-[#8E887C]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F4EFE6]/8 text-xs text-[#8E887C]">
                 <span>
                   {activeRecitation
                     ? syncMap.length > 0
@@ -977,7 +977,7 @@ export function GroupFaalSection({
                         {item.poem.couplets[0]?.first}
                       </p>
                       {item.intention && (
-                        <p className="text-[11px] text-[#8E887C] mt-1 truncate">
+                        <p className="text-xs text-[#8E887C] mt-1 truncate">
                           نیت: {item.intention}
                         </p>
                       )}
