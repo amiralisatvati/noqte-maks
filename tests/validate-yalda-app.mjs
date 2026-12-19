@@ -6,6 +6,11 @@ const required = [
   "yalda-app/src/main.tsx",
   "yalda-app/src/App.tsx",
   "yalda-app/src/components/GroupFaalSection.tsx",
+  "yalda-app/src/components/FaalHistorySection.tsx",
+  "yalda-app/src/components/MobileShareSheet.tsx",
+  "yalda-app/src/components/SofrehPomegranateCanvas.tsx",
+  "yalda-app/src/utils/faalHistoryStore.ts",
+  "yalda-app/src/utils/shareHelper.ts",
   "yalda-app/src/components/WishSkySection.tsx",
   "yalda-app/src/components/WishForOthersSection.tsx",
   "yalda-app/src/components/DonatePrompt.tsx",
@@ -32,6 +37,7 @@ const yaldaHtml = readFileSync("yalda-app/yalda.html", "utf8");
 assert.match(yaldaHtml, /rel="icon" href="\/noqte-maks\/assets\/favicon\.svg"/);
 assert.match(yaldaHtml, /rel="shortcut icon" href="\/noqte-maks\/assets\/favicon\.svg"/);
 assert.ok(existsSync("assets/favicon.svg"), "The linked favicon asset must exist in the Pages site.");
+assert.match(yaldaHtml, /viewport-fit=cover/);
 
 const config = readFileSync("yalda-app/vite.config.ts", "utf8");
 assert.match(config, /base:\s*["']\.\/["']/);
@@ -56,6 +62,8 @@ assert.match(wishes, /t\.me\/share\/url/);
 assert.match(footer, /id="yalda-sources"/);
 const app = readFileSync("yalda-app/src/App.tsx", "utf8");
 assert.match(app, /WishForOthersSection/);
+assert.match(app, /FaalHistorySection/);
+assert.match(app, /MobileShareSheet/);
 assert.match(app, /DonatePrompt/);
 assert.match(app, /onAfterShare/);
 assert.doesNotMatch(group, /مشاهده در گنجور|متن و مشخصات غزل در گنجور/);
@@ -71,6 +79,8 @@ const greetingCard = readFileSync("yalda-app/src/components/GreetingCardSection.
 const shareModal = readFileSync("yalda-app/src/components/ShareFaalModal.tsx", "utf8");
 const mobileReadableSources = [
   audioPlayer,
+  readFileSync("yalda-app/src/components/FaalHistorySection.tsx", "utf8"),
+  readFileSync("yalda-app/src/components/MobileShareSheet.tsx", "utf8"),
   readFileSync("yalda-app/src/components/Footer.tsx", "utf8"),
   group,
   literature,
