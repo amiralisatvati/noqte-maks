@@ -78,6 +78,9 @@ for (const source of mobileReadableSources) {
   assert.doesNotMatch(source, /text-\[(?:10|11)px\]/, "Active Yalda text must be at least 12px.");
 }
 assert.match(mobileNavbar, /<span className="hidden sm:inline">/);
+assert.ok(mobileNavbar.includes("hidden lg:flex"), "Tablet navigation must remain in the compact menu.");
+assert.ok(mobileNavbar.includes("lg:hidden"), "The menu button and drawer must remain available below desktop width.");
+assert.ok(literature.includes("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"), "Story cards must use two columns on tablets.");
 assert.match(mobileNavbar, /aria-label=\{candleOn \?/);
 assert.match(audioPlayer, /max-w-\[calc\(100vw-2rem\)\]/);
 assert.match(appCss, /main > section h2\.font-poetry \{\s*line-height: 1\.25;/);
