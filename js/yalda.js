@@ -88,6 +88,7 @@ async function openFruit(){
   const on=!fruit.classList.contains("is-open");
   fruit.classList.toggle("is-open",on);
   $("#open-pomegranate").setAttribute("aria-expanded",String(on));
+  $("#open-pomegranate").textContent=on?"بستن انار":"گشودن انار";
   fruit.setAttribute("aria-label",on?"بستن انار":"باز کردن انار");
   reveal.hidden=!on;
   if(!on)return;
@@ -109,11 +110,30 @@ async function openFruit(){
     source.target="_blank";
     source.rel="noopener noreferrer";
     source.textContent="حافظ · "+(poem.title||"غزل")+" ↗";
+    const actions=document.createElement("div");
+    actions.className="pomegranate-result-actions";
+    const share=document.createElement("button");
+    share.type="button";share.className="button button-outline";share.textContent="اشتراک‌گذاری فال";
+    const save=document.createElement("button");
+    save.type="button";save.className="button button-outline";save.textContent="دریافت متن فال";
+    const resultText=()=>["فال حافظ از نقطه‌مکث",poem.title||"غزل حافظ",poem.text, "برداشت ادبی: "+(interpretation.textContent||""), "منبع: "+(poem.sourceUrl||"https://ganjoor.net"), "https://amiralisatvati.github.io/noqte-maks/yalda.html"].join("\n\n");
+    share.addEventListener("click",async()=>{
+      const value=resultText();
+      if(navigator.share){try{await navigator.share({title:"فال حافظ یلدایی",text:value});}catch(error){if(error.name!=="AbortError")try{await navigator.clipboard.writeText(value);share.textContent="متن فال کپی شد ✓";}catch{share.textContent="اشتراک‌گذاری در این مرورگر در دسترس نیست";}}}
+      else{try{await navigator.clipboard.writeText(value);share.textContent="متن فال کپی شد ✓";}catch{share.textContent="از دریافت متن فال استفاده کن";}}
+    });
+    save.addEventListener("click",()=>{
+      const blob=new Blob([resultText()],{type:"text/plain;charset=utf-8"});
+      const url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="faal-hafez-noqte-maks.txt";a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    });
+    actions.append(share,save);
     const donate=document.createElement("a");
     donate.className="yalda-donate";
     donate.href=donationUrl;donate.target="_blank";donate.rel="noopener noreferrer";
     donate.textContent="حمایت از ادامهٔ نقطه‌مکث ☕";
-    reveal.replaceChildren(text,document.createElement("br"),interpretation,source,donate);
+    reveal.replaceChildren(text,document.createElement("br"),interpretation,source,actions,donate);
   }catch{reveal.textContent="این بار فال گشوده نشد؛ کمی بعد دوباره امتحان کن.";}
 }
 fruit?.addEventListener("click",openFruit);
