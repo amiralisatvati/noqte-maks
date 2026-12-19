@@ -649,7 +649,7 @@ export function GroupFaalSection({ soundEnabled, onSendToCard }: GroupFaalSectio
                     ? syncMap.length > 0
                       ? 'همگام‌سازی بیت‌به‌بیت فعال است · برای پرش، روی هر بیت بزنید'
                       : `خوانش صوتی با صدای ${activeRecitation.audioArtist}`
-                    : 'دکلمهٔ صوتی گنجور برای این غزل در دسترس نیست'}
+                    : 'دکلمهٔ صوتی برای این غزل در دسترس نیست'}
                 </span>
                 {hasCoupletMeanings && (
                   <button
