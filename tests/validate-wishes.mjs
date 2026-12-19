@@ -4,9 +4,9 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=f=>readFile(path.join(root,f),"utf8");
-const [html,js,config,css,sql,sw]=await Promise.all([
+const [html,js,config,css,sql,sw,migration]=await Promise.all([
   read("yalda.html"),read("js/yalda-wishes.js"),read("js/yalda-wishes-config.js"),
-  read("css/yalda-wishes.css"),read("supabase/yalda-wishes.sql"),read("sw.js")
+  read("css/yalda-wishes.css"),read("supabase/yalda-wishes.sql"),read("sw.js"),read("supabase/yalda-wishes-public-names.sql")
 ]);
 assert.ok(html.includes('href="css/yalda-wishes.css"'),"wish wall stylesheet must be loaded");
 assert.ok(html.includes('src="js/yalda-wishes-config.js"'),"public Supabase config must load before wish module");
@@ -40,3 +40,5 @@ assert.ok(css.includes(".wish-empty")&&css.includes(".wish-retry")&&css.includes
 assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم نشده است")&&js.includes("Content-Range")||js.includes("content-range"),"wish wall must explain setup issues and read totals");
 
 assert.ok(js.includes("skyCount")&&js.includes("آرزو در این آسمان ثبت شده است")&&js.includes("yalda-wishes-public-names.sql"),"live total must be reflected in the sky and SQL permission failures must show the exact migration");
+
+assert.ok(migration.includes('drop policy if exists "Wishes become public on Yalda"')&&migration.includes('grant select (id, display_name, created_at)')&&migration.includes('using (true)'),"migration must remove the old reveal gate and expose only public name columns");
