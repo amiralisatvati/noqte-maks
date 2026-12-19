@@ -179,3 +179,6 @@ canvas.xp-sky{
 .xp-emoji-tray .xp-emoji-preset{transition:transform .18s,border-color .18s,background .18s}
 .xp-emoji-tray .xp-emoji-preset:active{transform:scale(.91)}
 @media(max-width:680px){.xp-plate-name{font-size:10px}}
+
+.pomegranate-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+.pomegranate-result-actions .button{font-size:13px;min-height:40px}
