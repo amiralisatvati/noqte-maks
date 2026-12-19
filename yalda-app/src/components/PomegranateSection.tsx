@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { HAFEZ_GHAZALS, POMEGRANATE_OPEN_COUPLET, YALDA_IMAGES } from '../data/yaldaData';
 import { ShareFaalModal } from './ShareFaalModal';
+import { copyTextSafely } from '../utils/shareHelper';
+import { addFaalHistoryEntry } from '../utils/faalHistoryStore';
 import {
   fetchGanjoorFaal,
   fromFallbackPoem,
@@ -167,6 +169,11 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
     setSelectedPoem(nextPoem);
     setSelectedRecIdx(0);
     setLoading(false);
+    addFaalHistoryEntry({
+      guest: 'آیین انار',
+      poem: nextPoem,
+      source: 'pomegranate',
+    });
 
     if (autoPlay) {
       await startRecitationForPoem(nextPoem, 0);
@@ -245,13 +252,13 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(formatResult());
+    const ok = await copyTextSafely(formatResult());
+    if (ok) {
       setCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setCopied(false), 2000);
       onAfterShare?.('متن فال انار برای ارسال کپی شد');
-    } catch {
+    } else {
       downloadTextFile('faal-anar-noqte-maks.txt', formatResult());
       onAfterShare?.('فایل متن فال انار ذخیره شد');
     }
@@ -294,7 +301,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
               onClick={handleOpen}
               aria-expanded={isOpen}
               aria-label={isOpen ? 'بستن انار' : 'باز کردن انار و شنیدن بیت شب'}
-              className={`group relative flex-1 min-h-[320px] sm:min-h-[400px] w-full overflow-hidden rounded-xl border border-[#F4EFE6]/12 bg-[#0F1523] text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${isOpen ? "pomegranate-trigger-open" : ""}`}
+              className="group relative flex-1 min-h-[320px] sm:min-h-[400px] w-full overflow-hidden rounded-xl border border-[#F4EFE6]/12 bg-[#0F1523] text-right cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
             >
               <img
                 src={YALDA_IMAGES.pomegranateMacro}
@@ -304,20 +311,6 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                   isOpen ? 'scale-105 brightness-90' : 'group-hover:scale-105'
                 }`}
               />
-              {isOpen && (
-                <div className="pomegranate-laugh-overlay" aria-hidden="true">
-                  <div className="pomegranate-laugh-face">
-                    <svg viewBox="0 0 120 88" role="presentation">
-                      <circle className="pomegranate-laugh-cheek" cx="27" cy="51" r="8" />
-                      <circle className="pomegranate-laugh-cheek" cx="93" cy="51" r="8" />
-                      <ellipse className="pomegranate-laugh-eye" cx="43" cy="34" rx="4" ry="5" />
-                      <ellipse className="pomegranate-laugh-eye" cx="77" cy="34" rx="4" ry="5" />
-                      <path className="pomegranate-laugh-mouth" d="M36 49 Q60 78 84 49" />
-                    </svg>
-                    <span>هاها! نیت کن</span>
-                  </div>
-                </div>
-              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#090D16]/90 via-[#090D16]/20 to-transparent"
@@ -367,7 +360,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                 </p>
               </div>
             ) : loading ? (
-              <div className="border-t border-b border-[#D6AE68]/30 py-14 mb-8 flex items-center gap-3 text-[#B7B0A3]">
+              <div className="border-t border-b border-[#D6AE68]/30 py-14 min-h-[260px] mb-8 flex items-center gap-3 text-[#B7B0A3]">
                 <Loader2 className="w-5 h-5 animate-spin text-[#D6AE68]" aria-hidden="true" />
                 <span className="text-sm">دانه‌ها که پیدا شدند، غزل حافظ باز و خوانده می‌شود…</span>
               </div>
@@ -477,7 +470,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
-                      <span className="text-xs text-[#8E887C] tabular-nums w-9">
+                      <span className="text-xs text-[#8E887C] tabular-nums w-11">
                         {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                       </span>
                     </div>
@@ -556,7 +549,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                     className="px-4 py-2.5 rounded-lg border border-[#F4EFE6]/20 hover:border-[#D6AE68]/70 text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
-                    <span>ذخیرهٔ متن</span>
+                    <span>دانلود متن (.txt)</span>
                   </button>
                 </>
               )}
