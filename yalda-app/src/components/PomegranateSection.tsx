@@ -442,7 +442,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                             setSelectedRecIdx(nextIdx);
                             startRecitationForPoem(selectedPoem, nextIdx);
                           }}
-                          className="h-8 px-2.5 rounded-lg bg-[#090D16] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-[11px] text-[#F4EFE6] max-w-[165px]"
+                          className="h-8 px-2.5 rounded-lg bg-[#090D16] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-xs text-[#F4EFE6] max-w-[165px]"
                         >
                           {selectedPoem.recitations.map((r, i) => (
                             <option key={r.id} value={i}>
@@ -456,7 +456,7 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
 
                   {activeRecitation && (
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] text-[#8E887C] tabular-nums w-9 text-left">
+                      <span className="text-xs text-[#8E887C] tabular-nums w-11 text-left">
                         {formatClock(audioTime)}
                       </span>
                       <div
@@ -477,14 +477,14 @@ export function PomegranateSection({ soundEnabled, onAfterShare }: PomegranateSe
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
-                      <span className="text-[11px] text-[#8E887C] tabular-nums w-9">
+                      <span className="text-xs text-[#8E887C] tabular-nums w-9">
                         {audioDuration > 0 ? formatClock(audioDuration) : '--:--'}
                       </span>
                     </div>
                   )}
 
                   {audioNotice && (
-                    <p role="status" className="text-[11px] text-[#D6AE68] leading-relaxed">
+                    <p role="status" className="text-xs text-[#D6AE68] leading-relaxed">
                       {audioNotice}
                     </p>
                   )}
