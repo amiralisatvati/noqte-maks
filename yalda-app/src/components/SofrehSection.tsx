@@ -732,7 +732,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                   )}
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#D6AE68] mb-0.5">فلسفهٔ نشانه</p>
+                  <p className="text-xs text-[#D6AE68] mb-0.5">فلسفهٔ نشانه</p>
                   <h3 className="font-poetry text-2xl font-bold text-[#F4EFE6]">
                     {focusedItem ? focusedItem.name : 'سفرهٔ یلدا'}
                   </h3>
@@ -773,7 +773,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                 <button
                   type="button"
                   onClick={() => setExportFormat('landscape')}
-                  className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2 px-2 rounded-lg text-xs sm:text-xs transition-colors cursor-pointer whitespace-nowrap ${
                     exportFormat === 'landscape'
                       ? 'bg-[#1D2840] text-[#D6AE68] font-medium'
                       : 'text-[#B7B0A3] hover:text-[#F4EFE6]'
@@ -784,7 +784,7 @@ export function SofrehSection({ soundEnabled, onAfterShare }: SofrehSectionProps
                 <button
                   type="button"
                   onClick={() => setExportFormat('story')}
-                  className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2 px-2 rounded-lg text-xs sm:text-xs transition-colors cursor-pointer whitespace-nowrap ${
                     exportFormat === 'story'
                       ? 'bg-[#1D2840] text-[#D6AE68] font-medium'
                       : 'text-[#B7B0A3] hover:text-[#F4EFE6]'
