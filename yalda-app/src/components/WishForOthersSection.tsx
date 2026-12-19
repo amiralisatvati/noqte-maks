@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Heart, Send, Share2 } from 'lucide-react';
 import { GREETING_THEMES, type CardTheme } from '../data/yaldaData';
 import { playYaldaSound, toFa } from '../utils/yaldaHelpers';
+import { copyTextSafely, triggerSmartShare } from '../utils/shareHelper';
 
 interface WishForOthersSectionProps {
   soundEnabled: boolean;
@@ -235,8 +236,8 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(`${formattedShareText}\n\n${shareUrl}`);
+    const ok = await copyTextSafely(`${formattedShareText}\n\n${shareUrl}`);
+    if (ok) {
       setCopied(true);
       setFeedback('متن آرزو کپی شد.');
       playYaldaSound('success', soundEnabled);
@@ -245,42 +246,19 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
         setFeedback('');
       }, 2400);
       onAfterShare?.('متن آرزوی تو برای ارسال کپی شد');
-    } catch {
+    } else {
       setFeedback('کپی خودکار ممکن نشد؛ می‌توانید از ارسال به تلگرام یا دانلود تصویر استفاده کنید.');
     }
   };
 
-  const handleNativeShare = async () => {
-    if (!canvasRef.current) return;
-    try {
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvasRef.current?.toBlob(resolve, 'image/png')
-      );
-      if (blob) {
-        const file = new File([blob], 'yalda-wish.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: 'آرزوی شب یلدا',
-            text: formattedShareText,
-            files: [file],
-          });
-          onAfterShare?.('ممنون که آرزویت را به اشتراک گذاشتی');
-          return;
-        }
-      }
-      if (navigator.share) {
-        await navigator.share({
-          title: 'آرزوی شب یلدا',
-          text: formattedShareText,
-          url: shareUrl,
-        });
-        onAfterShare?.('ممنون که آرزویت را به اشتراک گذاشتی');
-        return;
-      }
-      handleDownload();
-    } catch {
-      // user cancelled share sheet
-    }
+  const handleNativeShare = () => {
+    void triggerSmartShare({
+      title: recipient.trim() ? `آرزوی یلدایی برای ${recipient.trim()}` : 'آرزوی شب یلدا',
+      text: formattedShareText,
+      url: shareUrl,
+      onDownloadImage: handleDownload,
+      onAfterShare,
+    });
   };
 
   return (
@@ -358,23 +336,27 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
                 className="w-full p-4 rounded-xl bg-[#0F1523] border border-[#F4EFE6]/15 focus:border-[#D6AE68] focus:outline-none text-sm text-[#F4EFE6] placeholder:text-[#8E887C] resize-none leading-relaxed"
               />
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {WISH_TEMPLATES.map((tpl, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => {
-                      setMessage(tpl);
-                      playYaldaSound('tap', soundEnabled);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
-                      message === tpl
-                        ? 'border-[#D6AE68] text-[#D6AE68] bg-[#141C2E]'
-                        : 'border-[#F4EFE6]/12 text-[#B7B0A3] hover:text-[#F4EFE6] hover:border-[#F4EFE6]/30'
-                    }`}
-                  >
-                    پیشنهاد {toFa(i + 1)}
-                  </button>
-                ))}
+                {WISH_TEMPLATES.map((tpl, i) => {
+                  const isActive = message === tpl;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => {
+                        setMessage(tpl);
+                        playYaldaSound('tap', soundEnabled);
+                      }}
+                      className={`min-h-[44px] px-4 py-2 rounded-lg border text-xs transition-colors cursor-pointer ${
+                        isActive
+                          ? 'border-[#D6AE68] text-[#D6AE68] bg-[#141C2E]'
+                          : 'border-[#F4EFE6]/12 text-[#B7B0A3] hover:text-[#F4EFE6] hover:border-[#F4EFE6]/30'
+                      }`}
+                    >
+                      پیشنهاد {toFa(i + 1)}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -387,11 +369,12 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
                     <button
                       key={t.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => {
                         setThemeId(t.id);
                         playYaldaSound('tap', soundEnabled);
                       }}
-                      className={`px-3 py-2 rounded-lg border text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[44px] px-3 py-2 rounded-lg border text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
                         active
                           ? 'bg-[#182236] border-[#D6AE68] text-[#F4EFE6]'
                           : 'bg-[#0F1523] border-[#F4EFE6]/12 text-[#B7B0A3] hover:text-[#F4EFE6]'
@@ -455,7 +438,7 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-[390px] rounded-2xl overflow-hidden border border-[#D6AE68]/25 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-[#0F1523]">
+            <div className="w-full max-w-[320px] sm:max-w-[390px] rounded-2xl overflow-hidden border border-[#D6AE68]/25 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-[#0F1523]">
               <canvas
                 ref={canvasRef}
                 role="img"
