@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden pt-24 md:pt-28"
+      className="relative min-h-[100svh] sm:min-h-[92vh] flex flex-col justify-between overflow-hidden pt-20 md:pt-28"
     >
       {/* Editorial Full-Bleed Backdrop */}
       <div className="absolute inset-0 z-0">
@@ -62,35 +62,35 @@ export function HeroSection() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 my-auto py-12 md:py-16">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 my-auto py-8 sm:py-12 md:py-16">
         <div className="max-w-2xl">
-          <p className="text-xs sm:text-sm text-[#D6AE68] tracking-wide mb-5 flex items-center gap-2.5">
+          <p className="text-xs sm:text-sm text-[#D6AE68] tracking-wide mb-4 sm:mb-5 flex flex-wrap items-center gap-2">
             <span>ویژه‌نامهٔ شب یلدا</span>
             <span aria-hidden="true" className="text-[#F4EFE6]/30">·</span>
             <span className="text-[#B7B0A3]">یک شب، هزار خاطره</span>
           </p>
 
-          <h1 className="font-poetry text-balance text-5xl sm:text-6xl lg:text-[74px] font-bold leading-[1.15] text-[#F4EFE6] mb-6">
+          <h1 className="font-poetry text-balance text-[44px] sm:text-6xl lg:text-[74px] font-bold leading-[1.15] text-[#F4EFE6] mb-5 sm:mb-6">
             به بلندای <span className="text-[#D6AE68]">یلدا</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#D5CFC3] leading-[1.9] max-w-xl mb-9">
+          <p className="text-[15px] sm:text-lg text-[#D5CFC3] leading-[1.85] sm:leading-[1.9] max-w-xl mb-8 sm:mb-9">
             برای شبی که قصه‌ها طولانی‌ترند، شعرها نزدیک‌تر و کنار هم بودن، گرم‌تر.
             اینجا یک شب‌نشینی آرام برای فال حافظ، شاهنامه‌خوانی، چیدن سفره و ساختن یادگاری است.
           </p>
 
           {/* Primary & Quiet Secondary CTAs */}
-          <div className="flex flex-wrap items-center gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-9 sm:mb-12">
             <a
               href="#group-faal"
-              className="px-6 py-3 rounded-lg bg-[#B82E46] hover:bg-[#D6415C] text-[#F4EFE6] text-sm font-medium inline-flex items-center gap-2.5 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
+              className="px-6 py-3 rounded-lg bg-[#B82E46] hover:bg-[#D6415C] text-[#F4EFE6] text-sm font-medium inline-flex items-center justify-center gap-2.5 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
             >
               <span>شروع شب‌نشینی</span>
               <ArrowDownLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
             <a
               href="#pomegranate-section"
-              className="px-6 py-3 rounded-lg border border-[#F4EFE6]/25 hover:border-[#D6AE68]/70 text-[#F4EFE6] hover:text-[#D6AE68] text-sm font-normal transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
+              className="px-6 py-3 rounded-lg border border-[#F4EFE6]/25 hover:border-[#D6AE68]/70 text-[#F4EFE6] hover:text-[#D6AE68] text-sm font-normal text-center transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68]"
             >
               گشودن انار و بیت شب
             </a>
@@ -130,17 +130,17 @@ export function HeroSection() {
       </div>
 
       {/* Clean Horizontal Chapter Navigation Ribbon */}
-      <div className="relative z-10 border-t border-[#F4EFE6]/10 bg-[#090D16]/75 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 overflow-x-auto">
+      <div className="relative z-10 border-t border-[#F4EFE6]/10 bg-[#090D16]/78 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 overflow-x-auto no-scrollbar snap-x">
           <nav
             aria-label="فهرست بخش‌های شب‌نشینی"
-            className="flex items-center justify-between gap-6 py-4 min-w-max"
+            className="flex items-center justify-between gap-5 sm:gap-6 py-3.5 sm:py-4 min-w-max"
           >
             {CHAPTER_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="group flex items-center gap-2 text-xs sm:text-sm text-[#B7B0A3] hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0"
+                className="group snap-start flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-[#B7B0A3] hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0"
               >
                 <span className="text-[#D6AE68]/80 group-hover:text-[#D6AE68] tabular-nums">
                   {item.index}.
