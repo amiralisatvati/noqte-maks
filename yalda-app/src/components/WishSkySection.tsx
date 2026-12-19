@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshCw, Send, Star } from 'lucide-react';
+import { Check, Copy, RefreshCw, Send, Share2, Star } from 'lucide-react';
 import { YALDA_IMAGES } from '../data/yaldaData';
 import { loadStorage, playYaldaSound, saveStorage, toFa } from '../utils/yaldaHelpers';
 
 interface WishSkySectionProps {
   soundEnabled: boolean;
+  onAfterShare?: (label: string) => void;
 }
 
 interface WishEntry {
@@ -36,7 +37,7 @@ const SUPABASE_KEY = String(
 const WISHES_API = `${SUPABASE_URL}/rest/v1/yalda_wishes`;
 const LOCAL_WISHES_KEY = 'noqte-maks:yalda-wishes-v2';
 
-export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
+export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const starsRef = useRef<SkyStar[]>([]);
   const [litCount, setLitCount] = useState(0);
@@ -53,6 +54,8 @@ export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
+  const [lastSubmittedName, setLastSubmittedName] = useState('');
+  const [linkCopied, setLinkCopied] = useState(false);
 
   // Merge shared database stars with local stars (deduping recent submissions)
   const displayedWishes: WishEntry[] = [
@@ -304,6 +307,7 @@ export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
         return next;
       });
       addStarAt(0.18 + Math.random() * 0.64, 0.14 + Math.random() * 0.45, cleanName);
+      setLastSubmittedName(cleanName);
       setNameInput('');
       setWishText('');
       setConsent(false);
@@ -317,6 +321,7 @@ export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
         return next;
       });
       addStarAt(0.18 + Math.random() * 0.64, 0.14 + Math.random() * 0.45, cleanName);
+      setLastSubmittedName(cleanName);
       setNameInput('');
       setWishText('');
       setConsent(false);
@@ -330,6 +335,48 @@ export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
     sharedTotal !== null
       ? `${toFa(Math.max(sharedTotal, displayedWishes.length))} ستاره ثبت شده`
       : `${toFa(displayedWishes.length)} ستاره`;
+
+  const skyShareUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.href.split('#')[0]}#wish-sky`
+      : 'https://amiralisatvati.github.io/noqte-maks/yalda.html#wish-sky';
+
+  const skyShareText = lastSubmittedName
+    ? `من ستارهٔ «${lastSubmittedName}» را در آسمان آرزوهای یلدای نقطه‌مکث روشن کردم! تو هم ستاره‌ات را روشن کن:`
+    : 'در آسمان آرزوهای شب یلدای نقطه‌مکث، یک ستاره با نام خودت روشن کن تا برای همه بدرخشد:';
+
+  const skyTelegramHref = `https://t.me/share/url?url=${encodeURIComponent(
+    skyShareUrl
+  )}&text=${encodeURIComponent(skyShareText)}`;
+
+  const handleCopySkyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${skyShareText}\n${skyShareUrl}`);
+      setLinkCopied(true);
+      playYaldaSound('success', soundEnabled);
+      window.setTimeout(() => setLinkCopied(false), 2400);
+      onAfterShare?.('دعوت‌نامهٔ آسمان آرزوها کپی شد');
+    } catch {
+      setStatusMsg('کپی خودکار انجام نشد؛ می‌توانید از لینک تلگرام استفاده کنید.');
+    }
+  };
+
+  const handleNativeShareSky = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'آسمان آرزوهای شب یلدا',
+          text: skyShareText,
+          url: skyShareUrl,
+        });
+        onAfterShare?.('ممنون که آسمان آرزوها را به اشتراک گذاشتی');
+        return;
+      }
+      await handleCopySkyLink();
+    } catch {
+      // user cancelled share
+    }
+  };
 
   return (
     <section
@@ -465,6 +512,43 @@ export function WishSkySection({ soundEnabled }: WishSkySectionProps) {
                 {statusMsg}
               </p>
             )}
+
+            {/* Dedicated invite/share area for Wish Sky */}
+            <div className="pt-5 mt-2 border-t border-[#F4EFE6]/10 space-y-3">
+              <p className="text-xs text-[#B7B0A3]">
+                {lastSubmittedName
+                  ? `ستارهٔ «${lastSubmittedName}» روشن شد — دوستانت را هم به این آسمان دعوت کن:`
+                  : 'این آسمان را با دیگران به اشتراک بگذار تا آن‌ها هم ستارهٔ خود را روشن کنند:'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={skyTelegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onAfterShare?.('دعوت‌نامهٔ آسمان آرزوها در تلگرام باز شد')}
+                  className="px-4 py-2 rounded-lg bg-[#1E3348] hover:bg-[#26425E] border border-[#7DA4B8]/35 text-xs sm:text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors"
+                >
+                  <Send className="w-3.5 h-3.5 text-[#9FD0E8]" aria-hidden="true" />
+                  <span>دعوت در تلگرام</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopySkyLink}
+                  className="px-4 py-2 rounded-lg border border-[#F4EFE6]/18 hover:border-[#D6AE68]/70 text-xs sm:text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  {linkCopied ? <Check className="w-3.5 h-3.5 text-[#D6AE68]" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{linkCopied ? 'لینک کپی شد' : 'کپی لینک دعوت'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNativeShareSky}
+                  className="px-4 py-2 rounded-lg border border-[#F4EFE6]/18 hover:border-[#D6AE68]/70 text-xs sm:text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>اشتراک سریع</span>
+                </button>
+              </div>
+            </div>
           </form>
 
           <div className="lg:col-span-6 pt-2 lg:pt-6 border-t lg:border-t-0 lg:border-r border-[#F4EFE6]/10 lg:pr-12">

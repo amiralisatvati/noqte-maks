@@ -7,7 +7,13 @@ const required = [
   "yalda-app/src/App.tsx",
   "yalda-app/src/components/GroupFaalSection.tsx",
   "yalda-app/src/components/WishSkySection.tsx",
-  "yalda-app/src/components/WishForSomeoneSection.tsx",
+  "yalda-app/src/components/WishForOthersSection.tsx",
+  "yalda-app/src/components/DonatePrompt.tsx",
+  "yalda-app/src/components/SofrehArt.tsx",
+  "yalda-app/src/utils/recitationCoordinator.ts",
+  "yalda-app/src/utils/useBodyScrollLock.ts",
+  "yalda-app/src/utils/sofrehArtSvg.ts",
+  "yalda-app/src/assets/images/sofreh_termeh_tabletop_1797680308279.jpg",
   "yalda-app/src/components/SofrehSection.tsx",
   "yalda-app/src/components/PomegranateSection.tsx",
   "yalda-app/src/components/GreetingCardSection.tsx",
@@ -29,19 +35,25 @@ const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
 assert.ok(scripts["build:site"]);
 assert.ok(scripts["build:yalda"]);
 const pomegranate = readFileSync("yalda-app/src/components/PomegranateSection.tsx", "utf8");
-const wishes = readFileSync("yalda-app/src/components/WishForSomeoneSection.tsx", "utf8");
+const wishes = readFileSync("yalda-app/src/components/WishForOthersSection.tsx", "utf8");
 const footer = readFileSync("yalda-app/src/components/Footer.tsx", "utf8");
 const group = readFileSync("yalda-app/src/components/GroupFaalSection.tsx", "utf8");
 const literature = readFileSync("yalda-app/src/components/LiteratureSection.tsx", "utf8");
 
 assert.match(pomegranate, /pomegranate-laugh-face/);
 assert.match(pomegranate, /setShareOpen\(true\)/);
+assert.match(pomegranate, /audioRef/);
 assert.doesNotMatch(pomegranate, /متن کامل در گنجور/);
-assert.match(wishes, /id="wish-for-someone"/);
+assert.match(wishes, /id="wish-for-others"/);
 assert.match(wishes, /navigator\.share/);
+assert.match(wishes, /onAfterShare/);
 assert.match(wishes, /t\.me\/share\/url/);
 assert.match(footer, /id="yalda-sources"/);
+const app = readFileSync("yalda-app/src/App.tsx", "utf8");
+assert.match(app, /WishForOthersSection/);
+assert.match(app, /DonatePrompt/);
+assert.match(app, /onAfterShare/);
 assert.doesNotMatch(group, /مشاهده در گنجور|متن و مشخصات غزل در گنجور/);
 assert.doesNotMatch(literature, /مشاهدهٔ منبع|منبع در گنجور/);
 
-console.log("Modern Yalda app, shared wishes, pomegranate reveal and end-of-page references validated.");
+console.log("Synced Yalda app, wish sharing, audio pomegranate reveal and end-of-page references validated.");

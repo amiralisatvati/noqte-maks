@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AmbientSky } from './components/AmbientSky';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -8,12 +8,13 @@ import { SofrehSection } from './components/SofrehSection';
 import { LiteratureSection } from './components/LiteratureSection';
 import { GamesSection } from './components/GamesSection';
 import { WishSkySection } from './components/WishSkySection';
-import { WishForSomeoneSection } from './components/WishForSomeoneSection';
+import { WishForOthersSection } from './components/WishForOthersSection';
 import { NightPlanSection } from './components/NightPlanSection';
 import { GreetingCardSection } from './components/GreetingCardSection';
 import { Footer } from './components/Footer';
 import { AmbientAudioPlayer } from './components/AmbientAudioPlayer';
 import { YaldaTraditionsSection } from './components/YaldaTraditionsSection';
+import { DonatePrompt } from './components/DonatePrompt';
 import { loadStorage, playYaldaSound, saveStorage } from './utils/yaldaHelpers';
 
 export default function App() {
@@ -26,6 +27,18 @@ export default function App() {
   const [celebrationBanner, setCelebrationBanner] = useState(false);
   const [cardFromFaal, setCardFromFaal] = useState<FaalToCardPayload | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [donatePromptOpen, setDonatePromptOpen] = useState(false);
+  const [donateContextLabel, setDonateContextLabel] = useState('');
+  const lastDonateShownAtRef = useRef(0);
+  const donateTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (donateTimerRef.current !== null) {
+        window.clearTimeout(donateTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('candle-mode', candleOn);
@@ -94,6 +107,21 @@ export default function App() {
     }
   }, []);
 
+  // Show tasteful CoffeeBede suggestion ONLY after share/download, with a brief cooldown so it never nags
+  const handleAfterShare = useCallback((label: string) => {
+    const now = Date.now();
+    if (now - lastDonateShownAtRef.current < 25000) return;
+    setDonateContextLabel(label);
+    lastDonateShownAtRef.current = now;
+    if (donateTimerRef.current !== null) {
+      window.clearTimeout(donateTimerRef.current);
+    }
+    donateTimerRef.current = window.setTimeout(() => {
+      setDonatePromptOpen(true);
+      donateTimerRef.current = null;
+    }, 550);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#090D16] text-[#F4EFE6] relative">
       {/* Subtle golden reading depth hairline */}
@@ -110,20 +138,37 @@ export default function App() {
 
       <main>
         <HeroSection />
-        <PomegranateSection soundEnabled={soundEnabled} />
+        <PomegranateSection
+          soundEnabled={soundEnabled}
+          onAfterShare={handleAfterShare}
+        />
         <GroupFaalSection
           soundEnabled={soundEnabled}
           onSendToCard={handleSendFaalToCard}
+          onAfterShare={handleAfterShare}
         />
-        <SofrehSection soundEnabled={soundEnabled} />
+        <SofrehSection
+          soundEnabled={soundEnabled}
+          onAfterShare={handleAfterShare}
+        />
         <LiteratureSection soundEnabled={soundEnabled} />
-        <YaldaTraditionsSection soundEnabled={soundEnabled} />
+        <YaldaTraditionsSection
+          soundEnabled={soundEnabled}
+          onAfterShare={handleAfterShare}
+        />
         <GamesSection soundEnabled={soundEnabled} />
-        <WishSkySection soundEnabled={soundEnabled} />
-        <WishForSomeoneSection />
+        <WishSkySection
+          soundEnabled={soundEnabled}
+          onAfterShare={handleAfterShare}
+        />
+        <WishForOthersSection
+          soundEnabled={soundEnabled}
+          onAfterShare={handleAfterShare}
+        />
         <GreetingCardSection
           soundEnabled={soundEnabled}
           externalCard={cardFromFaal}
+          onAfterShare={handleAfterShare}
         />
         <NightPlanSection
           soundEnabled={soundEnabled}
@@ -137,6 +182,12 @@ export default function App() {
       />
 
       <AmbientAudioPlayer />
+
+      <DonatePrompt
+        open={donatePromptOpen}
+        contextLabel={donateContextLabel}
+        onClose={() => setDonatePromptOpen(false)}
+      />
 
       {celebrationBanner && (
         <div

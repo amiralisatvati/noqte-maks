@@ -6,6 +6,7 @@ import { playYaldaSound } from '../utils/yaldaHelpers';
 interface GreetingCardSectionProps {
   soundEnabled: boolean;
   externalCard?: { recipient: string; line1: string; line2: string; poet: string } | null;
+  onAfterShare?: (label: string) => void;
 }
 
 function drawFittedText(
@@ -146,7 +147,11 @@ function drawGreetingCard(
   ctx.globalAlpha = 1;
 }
 
-export function GreetingCardSection({ soundEnabled, externalCard }: GreetingCardSectionProps) {
+export function GreetingCardSection({
+  soundEnabled,
+  externalCard,
+  onAfterShare,
+}: GreetingCardSectionProps) {
   const [recipient, setRecipient] = useState('');
   const [themeId, setThemeId] = useState(GREETING_THEMES[0].id);
   const [verseIdx, setVerseIdx] = useState(0);
@@ -201,6 +206,7 @@ export function GreetingCardSection({ soundEnabled, externalCard }: GreetingCard
     playYaldaSound('success', soundEnabled);
     setShareNote('تصویر کارت با کیفیت بالا ذخیره شد.');
     window.setTimeout(() => setShareNote(''), 2500);
+    onAfterShare?.('کارت تبریک یلدا با موفقیت ذخیره شد');
   };
 
   const shareCard = async () => {
@@ -214,10 +220,12 @@ export function GreetingCardSection({ soundEnabled, externalCard }: GreetingCard
           text: `${activeVerse.line1}\n${activeVerse.line2}`,
           files: [new File([blob], 'yalda-card.png', { type: 'image/png' })],
         });
+        onAfterShare?.('ممنون که کارت تبریک را به اشتراک گذاشتی');
         return;
       }
       await navigator.clipboard.writeText(`${activeVerse.line1}\n${activeVerse.line2}\n— ${activeVerse.poet}`);
       setShareNote('متن شعر کارت برای اشتراک‌گذاری کپی شد.');
+      onAfterShare?.('متن شعر کارت برای ارسال کپی شد');
     } catch {
       downloadCard();
     }
@@ -235,7 +243,7 @@ export function GreetingCardSection({ soundEnabled, externalCard }: GreetingCard
           {/* Controls */}
           <div className="lg:col-span-6 space-y-7">
             <div>
-              <p className="text-xs text-[#D6AE68] mb-3">۰۷ · یادگاری برای فرستادن</p>
+              <p className="text-xs text-[#D6AE68] mb-3">۰۸ · یادگاری برای فرستادن</p>
               <h2
                 id="greeting-title"
                 className="font-poetry text-balance text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4EFE6] mb-3"
