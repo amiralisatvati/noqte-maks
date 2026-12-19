@@ -56,4 +56,39 @@ assert.match(app, /onAfterShare/);
 assert.doesNotMatch(group, /مشاهده در گنجور|متن و مشخصات غزل در گنجور/);
 assert.doesNotMatch(literature, /مشاهدهٔ منبع|منبع در گنجور/);
 
+
+const appCss = readFileSync("yalda-app/src/index.css", "utf8");
+const mobileNavbar = readFileSync("yalda-app/src/components/Navbar.tsx", "utf8");
+const audioPlayer = readFileSync("yalda-app/src/components/AmbientAudioPlayer.tsx", "utf8");
+const wishSky = readFileSync("yalda-app/src/components/WishSkySection.tsx", "utf8");
+const wishForOthers = readFileSync("yalda-app/src/components/WishForOthersSection.tsx", "utf8");
+const greetingCard = readFileSync("yalda-app/src/components/GreetingCardSection.tsx", "utf8");
+const shareModal = readFileSync("yalda-app/src/components/ShareFaalModal.tsx", "utf8");
+const mobileReadableSources = [
+  audioPlayer,
+  readFileSync("yalda-app/src/components/Footer.tsx", "utf8"),
+  group,
+  literature,
+  pomegranate,
+  readFileSync("yalda-app/src/components/SofrehSection.tsx", "utf8"),
+  wishForOthers,
+  wishSky,
+];
+for (const source of mobileReadableSources) {
+  assert.doesNotMatch(source, /text-\[(?:10|11)px\]/, "Active Yalda text must be at least 12px.");
+}
+assert.match(mobileNavbar, /<span className="hidden sm:inline">/);
+assert.ok(mobileNavbar.includes("hidden lg:flex"), "Tablet navigation must remain in the compact menu.");
+assert.ok(mobileNavbar.includes("lg:hidden"), "The menu button and drawer must remain available below desktop width.");
+assert.ok(literature.includes("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"), "Story cards must use two columns on tablets.");
+assert.match(mobileNavbar, /aria-label=\{candleOn \?/);
+assert.match(audioPlayer, /max-w-\[calc\(100vw-2rem\)\]/);
+assert.match(appCss, /main > section h2\.font-poetry \{\s*line-height: 1\.25;/);
+assert.match(appCss, /:focus-visible \{/);
+assert.match(appCss, /@media \(prefers-reduced-motion: reduce\)/);
+assert.match(wishSky, /role="button"[\s\S]*aria-label=/);
+assert.match(wishForOthers, /role="img"[\s\S]*aria-label="پیش‌نمایش کارت آرزو برای دیگران"/);
+assert.match(greetingCard, /role="img"[\s\S]*aria-label="پیش‌نمایش کارت تبریک یلدا"/);
+assert.match(shareModal, /role="img"[\s\S]*aria-label="پیش‌نمایش تصویر اشتراک‌گذاری فال"/);
+
 console.log("Synced Yalda app, wish sharing, audio pomegranate reveal and end-of-page references validated.");

@@ -46,7 +46,7 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
         {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="ناوبری اصلی"
-          className="hidden md:flex items-center gap-7 text-sm font-normal text-[#B7B0A3]"
+          className="hidden lg:flex items-center gap-7 text-sm font-normal text-[#B7B0A3]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -65,14 +65,15 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
             type="button"
             onClick={onToggleCandle}
             aria-pressed={candleOn}
-            className={`px-4 py-2 text-xs md:text-sm font-medium rounded-lg border transition-all duration-200 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${
+            aria-label={candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}
+            className={`px-3 sm:px-4 py-2 text-xs md:text-sm font-medium rounded-lg border transition-all duration-200 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${
               candleOn
                 ? 'bg-[#D6AE68] text-[#090D16] border-[#D6AE68] hover:bg-[#E2BF7D]'
                 : 'bg-[#F4EFE6]/5 text-[#F4EFE6] border-[#F4EFE6]/20 hover:border-[#D6AE68]/70 hover:text-[#D6AE68]'
             }`}
           >
             <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}</span>
+            <span className="hidden sm:inline">{candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}</span>
           </button>
 
           <button
@@ -80,7 +81,7 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'بستن منو' : 'باز کردن منو'}
             aria-expanded={mobileOpen}
-            className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-[#F4EFE6]/15 text-[#F4EFE6] hover:border-[#D6AE68]/60 transition-colors shrink-0 cursor-pointer"
+            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-[#F4EFE6]/15 text-[#F4EFE6] hover:border-[#D6AE68]/60 transition-colors shrink-0 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -91,7 +92,7 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="منوی موبایل"
-          className="md:hidden bg-[#0F1523]/98 backdrop-blur-lg border-b border-[#F4EFE6]/10 px-5 py-4"
+          className="lg:hidden bg-[#0F1523]/98 backdrop-blur-lg border-b border-[#F4EFE6]/10 px-5 py-4"
         >
           <div className="flex flex-col divide-y divide-[#F4EFE6]/8">
             {NAV_LINKS.map((link) => (

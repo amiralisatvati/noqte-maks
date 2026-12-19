@@ -61,7 +61,7 @@ export function Footer({ soundEnabled, onToggleSound }: FooterProps) {
         >
           <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
             <div>
-              <p className="text-[11px] tracking-wide text-[#D6AE68] mb-1">ارجاع‌ها در پایان صفحه</p>
+              <p className="text-xs tracking-wide text-[#D6AE68] mb-1">ارجاع‌ها در پایان صفحه</p>
               <h2 id="yalda-sources-title" className="font-poetry text-2xl font-bold text-[#F4EFE6]">
                 منابع و مراجع
               </h2>

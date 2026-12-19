@@ -344,7 +344,7 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
                 <label htmlFor="wfo-message" className="text-xs text-[#B7B0A3]">
                   متن آرزوی تو
                 </label>
-                <span className="text-[11px] text-[#8E887C] tabular-nums">
+                <span className="text-xs text-[#8E887C] tabular-nums">
                   {toFa(message.length)} از ۲۰۰ نویسه
                 </span>
               </div>
@@ -366,7 +366,7 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
                       setMessage(tpl);
                       playYaldaSound('tap', soundEnabled);
                     }}
-                    className={`px-3 py-1.5 rounded-lg border text-[11px] transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
                       message === tpl
                         ? 'border-[#D6AE68] text-[#D6AE68] bg-[#141C2E]'
                         : 'border-[#F4EFE6]/12 text-[#B7B0A3] hover:text-[#F4EFE6] hover:border-[#F4EFE6]/30'
@@ -458,6 +458,7 @@ export function WishForOthersSection({ soundEnabled, onAfterShare }: WishForOthe
             <div className="w-full max-w-[390px] rounded-2xl overflow-hidden border border-[#D6AE68]/25 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-[#0F1523]">
               <canvas
                 ref={canvasRef}
+                role="img"
                 width={900}
                 height={1125}
                 aria-label="پیش‌نمایش کارت آرزو برای دیگران"

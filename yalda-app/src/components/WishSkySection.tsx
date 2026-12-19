@@ -458,7 +458,7 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
                 <label htmlFor="wish-text" className="text-xs text-[#B7B0A3]">
                   آرزوی یلدایی تو (کاملاً خصوصی)
                 </label>
-                <span className="text-[11px] text-[#8E887C] tabular-nums">
+                <span className="text-xs text-[#8E887C] tabular-nums">
                   {toFa(wishText.length)} از ۱۸۰ نویسه
                 </span>
               </div>
@@ -570,7 +570,7 @@ export function WishSkySection({ soundEnabled, onAfterShare }: WishSkySectionPro
             </div>
 
             {wallNotice && (
-              <p className="text-[11px] text-[#D6AE68]/90 leading-relaxed mb-4 pb-3 border-b border-[#F4EFE6]/8">
+              <p className="text-xs text-[#D6AE68]/90 leading-relaxed mb-4 pb-3 border-b border-[#F4EFE6]/8">
                 {wallNotice}
               </p>
             )}

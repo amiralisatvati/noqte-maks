@@ -344,6 +344,7 @@ export function GreetingCardSection({
             <div className="w-full max-w-[400px] rounded-2xl overflow-hidden border border-[#D6AE68]/25 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-[#0F1523]">
               <canvas
                 ref={canvasRef}
+                role="img"
                 width={900}
                 height={1125}
                 aria-label="پیش‌نمایش کارت تبریک یلدا"

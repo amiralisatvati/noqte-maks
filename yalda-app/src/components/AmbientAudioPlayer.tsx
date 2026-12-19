@@ -32,7 +32,7 @@ export function AmbientAudioPlayer() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs text-[#D6AE68]">موسیقی سنتی شب‌نشینی</p>
-              <p className="text-[11px] text-[#8E887C] mt-0.5">{currentMode.desc}</p>
+              <p className="text-xs text-[#8E887C] mt-0.5">{currentMode.desc}</p>
             </div>
             <button
               type="button"
@@ -57,7 +57,7 @@ export function AmbientAudioPlayer() {
                   key={m.id}
                   type="button"
                   onClick={() => persianAmbientAudio.setMode(m.id)}
-                  className={`py-2 px-1.5 rounded-lg text-[11px] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2 px-1.5 rounded-lg text-xs transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#1B263B] text-[#D6AE68] font-medium border border-[#D6AE68]/35'
                       : 'text-[#B7B0A3] hover:text-[#F4EFE6] border border-transparent'
@@ -71,7 +71,7 @@ export function AmbientAudioPlayer() {
 
           {/* Volume Slider */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-[#B7B0A3]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#B7B0A3]">
               <span className="inline-flex items-center gap-1.5">
                 {audio.volume <= 0.01 ? (
                   <VolumeX className="w-3.5 h-3.5 text-[#8E887C]" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function AmbientAudioPlayer() {
               )}
               <span>{currentMode.label}</span>
             </span>
-            <span className="text-[10px] text-[#8E887C]">
+            <span className="text-xs text-[#8E887C]">
               {audio.isPlaying ? 'در حال نواختن · همایون' : 'موسیقی شب یلدا'}
             </span>
           </span>
