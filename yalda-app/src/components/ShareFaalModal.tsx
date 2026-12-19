@@ -553,6 +553,7 @@ export function ShareFaalModal({
             >
               <canvas
                 ref={canvasRef}
+                role="img"
                 aria-label="پیش‌نمایش تصویر اشتراک‌گذاری فال"
                 className="w-full h-auto block"
               />
