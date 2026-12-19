@@ -28,7 +28,7 @@ assert.ok(css.includes(".wish-reveal-box")&&css.includes("@keyframes wish-star-p
 assert.ok(sql.includes("enable row level security")&&sql.includes("for insert")&&sql.includes("for select"),"database must use RLS for insert and select");
 assert.ok(sql.includes("grant select (id, display_name, created_at)")&&sql.includes("revoke all on table public.yalda_wishes from public, anon, authenticated")&&sql.includes("using (true)"),"database must publicly expose only safe name columns and never the wish text");
 assert.ok(!/create policy.*for (update|delete)/is.test(sql),"public visitors must not receive update or delete policies");
-assert.ok(sw.includes("noqte-maks-v20")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
+assert.ok(sw.includes("noqte-maks-v23")&&sw.includes("./js/yalda-wishes.js")&&sw.includes("./css/yalda-wishes.css"),"service worker must cache wish wall assets under new version");
 assert.ok(!/2026-12-21/.test(js+sql),"wish wall must not retain the old timed reveal");
 console.log("✓ Shared Yalda wish wall shows exact totals and names only; the database denies public reads of wish text.");
 
@@ -42,3 +42,10 @@ assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم 
 assert.ok(js.includes("skyCount")&&js.includes("آرزو در این آسمان ثبت شده است")&&js.includes("yalda-wishes-public-names.sql"),"live total must be reflected in the sky and SQL permission failures must show the exact migration");
 
 assert.ok(migration.includes('drop policy if exists "Wishes become public on Yalda"')&&migration.includes('grant select (id, display_name, created_at)')&&migration.includes('using (true)'),"migration must remove the old reveal gate and expose only public name columns");
+
+assert.ok(js.includes("section.querySelector('.xp-wish-total')")&&!js.includes("section.querySelector('.xp-sky-count')"),"database total must use a separate counter from locally lit stars");
+assert.ok(js.includes("order=created_at.desc"),"newest wish names must remain visible when the public list reaches its row limit");
+assert.ok(css.includes(".xp-wish-total")&&css.includes(".xp-sky-count"),"global registered total and local star counter must be styled separately");
+
+assert.ok(js.includes("section.querySelector('.xp-wish-total')")&&!js.includes("section.querySelector('.xp-sky-count')"),"server registered wish total must not be overwritten by locally lit star count");
+assert.ok(js.includes("order=created_at.desc"),"newest public wish names should remain visible at the top when the list is capped");

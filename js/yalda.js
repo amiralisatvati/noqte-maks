@@ -1,7 +1,8 @@
 import {getRandomFaal} from "./hafez.js";
 const $=s=>document.querySelector(s),reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
 const hourly=[{a:0,b:5,t:"نیمه‌شب است؛ آرام‌تر بخوان، آرام‌تر بمان."},{a:5,b:9,t:"سپیده نزدیک می‌شود؛ هیچ شبی تا ابد نمی‌ماند."},{a:9,b:12,t:"صبح رسیده؛ قصهٔ دیشب را با خودت نگه دار."},{a:12,b:17,t:"روز روشن است؛ برای یک نفر، قصه‌ای از دیشب تعریف کن."},{a:17,b:20,t:"غروب است؛ چراغ‌ها را روشن کن و انار را قسمت کن."},{a:20,b:24,t:"شب تازه شروع شده؛ حافظ را نزدیک‌تر بیاور."}];
-function updateHour(){const h=new Date().getHours(),item=hourly.find(x=>h>=x.a&&h<x.b);if($("#hourly-message")&&item)$("#hourly-message").textContent=item.t;}updateHour();setInterval(updateHour,60000);
+function tehranHour(date=new Date()){try{return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'numeric',hourCycle:'h23'}).format(date));}catch{return date.getHours();}}
+function updateHour(){const hour=tehranHour(),item=hourly.find(x=>hour>=x.a&&hour<x.b);if($("#hourly-message")&&item)$("#hourly-message").textContent=item.t;}updateHour();setInterval(updateHour,60000);
 $("#candle-toggle")?.addEventListener("click",()=>{const on=!document.body.classList.contains("candle-mode");document.body.classList.toggle("candle-mode",on);$("#candle-toggle").setAttribute("aria-pressed",String(on));$("#candle-toggle").textContent=on?"خاموش کردن شمع":"روشن کردن شمع";});
 window.addEventListener("pointermove",e=>{if(document.body.classList.contains("candle-mode")){document.body.style.setProperty("--light-x",e.clientX+"px");document.body.style.setProperty("--light-y",e.clientY+"px");}},{passive:true});
 const SHAHNAMEH_SECTIONS=[
@@ -84,11 +85,14 @@ function playPomegranateSound(){
 
 let fallbacks=[];
 const fruit=$("#pomegranate"),reveal=$("#pomegranate-reveal");
+let fruitRequestId=0;
 async function openFruit(){
-  const on=!fruit.classList.contains("is-open");
+  if(!fruit||!reveal)return;
+  const on=!fruit.classList.contains("is-open"),requestId=++fruitRequestId;
   fruit.classList.toggle("is-open",on);
-  $("#open-pomegranate").setAttribute("aria-expanded",String(on));
-  $("#open-pomegranate").textContent=on?"بستن انار":"گشودن انار";
+  const trigger=$("#open-pomegranate");
+  trigger?.setAttribute("aria-expanded",String(on));
+  if(trigger)trigger.textContent=on?"بستن انار":"گشودن انار";
   fruit.setAttribute("aria-label",on?"بستن انار":"باز کردن انار");
   reveal.hidden=!on;
   if(!on)return;
@@ -96,7 +100,10 @@ async function openFruit(){
   reveal.textContent="دانه‌ها که پیدا شدند، حافظ هم از راه می‌رسد…";
   reveal.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
   try{
+    await fallbackReady;
+    if(requestId!==fruitRequestId||!fruit.classList.contains("is-open"))return;
     const poem=await getRandomFaal(fallbacks);
+    if(requestId!==fruitRequestId||!fruit.classList.contains("is-open"))return;
     const text=document.createElement("span");
     text.className="pomegranate-poem-text";
     text.style.whiteSpace="pre-line";
@@ -104,6 +111,7 @@ async function openFruit(){
     const interpretation=document.createElement("aside");
     interpretation.className="poem-interpretation";
     await fillInterpretation(interpretation,poem);
+    if(requestId!==fruitRequestId||!fruit.classList.contains("is-open"))return;
     const source=document.createElement("a");
     source.className="source-link";
     source.href=poem.sourceUrl||"https://ganjoor.net";
@@ -134,11 +142,11 @@ async function openFruit(){
     donate.href=donationUrl;donate.target="_blank";donate.rel="noopener noreferrer";
     donate.textContent="حمایت از ادامهٔ نقطه‌مکث ☕";
     reveal.replaceChildren(text,document.createElement("br"),interpretation,source,actions,donate);
-  }catch{reveal.textContent="این بار فال گشوده نشد؛ کمی بعد دوباره امتحان کن.";}
+  }catch{if(requestId===fruitRequestId&&fruit.classList.contains("is-open"))reveal.textContent="این بار فال گشوده نشد؛ کمی بعد دوباره امتحان کن.";}
 }
 fruit?.addEventListener("click",openFruit);
 $("#open-pomegranate")?.addEventListener("click",openFruit);
-let people=[],turn=0,results=[];
+let people=[],turn=0,results=[],groupRequestId=0;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fallbackReady=fetch("./data/hafez-fallbacks.json").then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d))fallbacks=d;}).catch(()=>{});
 function localFaal(){if(!fallbacks.length)return null;const f=fallbacks[Math.floor(Math.random()*fallbacks.length)];return {...f,offlineFallback:true};}
@@ -146,6 +154,7 @@ function localFaal(){if(!fallbacks.length)return null;const f=fallbacks[Math.flo
 function status(t){$("#group-status").textContent=t;}
 function renderTurn(){$("#group-current-name").textContent=people[turn]||"—";$("#group-turn-count").textContent="نفر "+(turn+1).toLocaleString("fa-IR")+" از "+people.length.toLocaleString("fa-IR");}
 async function drawFaal(){
+ const requestId=++groupRequestId;
  const btn=$("#next-person");btn.disabled=true;renderTurn();$("#group-book").classList.remove("is-open");
  $("#group-poem-title").textContent="لحظه‌ای برای نیت";$("#group-poem-text").textContent="چند لحظه مکث کن…";
  const interpretation=$("#group-poem-interpretation"),donate=$("#group-donate");
@@ -154,21 +163,24 @@ async function drawFaal(){
  status("در حال گشودن فال حافظ");
  try{
   await Promise.race([fallbackReady,wait(1500)]);
-  const p=(await Promise.race([getRandomFaal(fallbacks),wait(7000).then(()=>localFaal())]))||await getRandomFaal(fallbacks);
+  const p=await Promise.race([getRandomFaal(fallbacks),wait(7000).then(()=>localFaal())]);
+  if(requestId!==groupRequestId)return;
+  if(!p)throw new Error('غزل پشتیبان در دسترس نیست.');
   results[turn]={name:people[turn],title:p.title,text:p.text,sourceUrl:p.sourceUrl};
   $("#group-poem-title").textContent="فالِ "+people[turn]+" · "+p.title;
   $("#group-poem-text").textContent=p.text;
   $("#group-poem-source").href=p.sourceUrl||"https://ganjoor.net";
   await fillInterpretation(interpretation,p);
+  if(requestId!==groupRequestId)return;
   addDonation(donate);
   $("#group-book").classList.add("is-open");
   status(p.offlineFallback?"اتصال برقرار نشد؛ از غزل پشتیبان استفاده شد.":"فال از گنجور دریافت شد.");
- }catch{status("فال دریافت نشد؛ اتصال را بررسی کن و دوباره تلاش کن.");}
- finally{btn.disabled=false;}
+ }catch{if(requestId===groupRequestId)status("فال دریافت نشد؛ اتصال را بررسی کن و دوباره تلاش کن.");}
+ finally{if(requestId===groupRequestId)btn.disabled=false;}
 }
-$("#start-group")?.addEventListener("click",()=>{const names=[...new Set($("#group-names").value.split(/[،,؛;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,20);if(!names.length){$("#group-names").focus();status("حداقل نام یک نفر را وارد کن.");return;}people=names;turn=0;results=[];$("#group-setup").hidden=true;$("#group-session").hidden=false;drawFaal();});
+$("#start-group")?.addEventListener("click",()=>{groupRequestId++;const names=[...new Set($("#group-names").value.split(/[،,؛;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,20);if(!names.length){$("#group-names").focus();status("حداقل نام یک نفر را وارد کن.");return;}people=names;turn=0;results=[];$("#group-setup").hidden=true;$("#group-session").hidden=false;drawFaal();});
 $("#next-person")?.addEventListener("click",()=>{if(!people.length)return;turn=(turn+1)%people.length;drawFaal();});
-$("#reset-group")?.addEventListener("click",()=>{people=[];results=[];turn=0;$("#group-session").hidden=true;$("#group-setup").hidden=false;$("#group-names").focus();status("");});
+$("#reset-group")?.addEventListener("click",()=>{groupRequestId++;people=[];results=[];turn=0;$("#group-session").hidden=true;$("#group-setup").hidden=false;$("#group-names").focus();status("");});
 $("#share-group")?.addEventListener("click",async()=>{const summary=results.filter(Boolean).map(x=>"فالِ "+x.name+"\n"+x.title+"\n"+x.text+"\n"+x.sourceUrl).join("\n\n");if(!summary){status("هنوز فالی برای اشتراک‌گذاری ندارید.");return;}const value="شب‌نشینی یلدای ما در نقطه‌مکث\n\n"+summary+"\n\nhttps://amiralisatvati.github.io/noqte-maks/yalda.html";try{await navigator.clipboard.writeText(value);status("فال‌های این جمع کپی شدند.");addDonation($("#group-donate"));}catch{status("کپی خودکار ممکن نشد؛ متن فال‌ها را می‌توانی انتخاب کنی.");}});
 const canvas=$("#yalda-canvas"),ctx=canvas?.getContext("2d"),recipient=$("#recipient-name");
 const CARD_POEMS=[

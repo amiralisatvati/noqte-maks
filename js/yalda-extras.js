@@ -7,7 +7,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
 const store={get(k,d){try{const v=localStorage.getItem('noqte-maks:'+k);return v==null?d:JSON.parse(v);}catch{return d;}},set(k,v){try{localStorage.setItem('noqte-maks:'+k,JSON.stringify(v));}catch{}}};
 
-let soundEnabled=store.get('sound-enabled',true),soundContext=null,lastSoundAt=0;
+const savedSoundSetting=store.get('sound-enabled',true);
+let soundEnabled=typeof savedSoundSetting==='boolean'?savedSoundSetting:true,soundContext=null,lastSoundAt=0;
 window.__yaldaSoundEnabled=soundEnabled;
 function playYaldaSound(kind='tap'){
  if(!soundEnabled)return;
@@ -61,7 +62,8 @@ document.addEventListener('click',event=>{
  playYaldaSound('tap');
 });window.playYaldaUiSound=playYaldaSound;
 
-function persianParts(date=new Date()){const p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);return Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));}
+function persianParts(date=new Date()){const p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);return Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));}
+function tehranClock(date=new Date()){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(date);return Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));}
 const main=$('.yalda-main')||document.body;
 const mount=el=>{const f=$('.yalda-footer',main);f?f.before(el):main.append(el);};
 function panel(id,eyebrow,title,desc){const body=h('div',{class:'xp-body'});const s=h('section',{class:'night-panel xp-panel',id,'aria-labelledby':id+'-t'},h('div',{class:'section-heading'},h('p',{class:'eyebrow',text:eyebrow}),h('h2',{id:id+'-t',text:title}),h('p',{text:desc})),body);mount(s);return body;}
@@ -103,9 +105,12 @@ return wrap;
 }
 function sofre(){
 const body=panel('xp-sofre','یک سفره، یک شب','سفره‌ی یلدایت را بچین','خوراکی‌ها را انتخاب کن، ایموجی اضافه کن و جای هر نشانه را روی سفره تغییر بده.');
-const chosen=new Set(store.get('sofre:selected',[]));
-const customItems=store.get('sofre:emoji',[]).filter(x=>x&&typeof x.e==='string'&&typeof x.n==='string').slice(0,20);
-const savedPositions=store.get('sofre:positions',{});
+const savedChosen=store.get('sofre:selected',[]);
+const chosen=new Set(Array.isArray(savedChosen)?savedChosen.filter(x=>typeof x==='string'):[]);
+const savedCustomItems=store.get('sofre:emoji',[]);
+const customItems=(Array.isArray(savedCustomItems)?savedCustomItems:[]).filter(x=>x&&typeof x.e==='string'&&typeof x.n==='string').slice(0,20);
+const rawPositions=store.get('sofre:positions',{});
+const savedPositions=rawPositions&&typeof rawPositions==='object'&&!Array.isArray(rawPositions)?rawPositions:{};
 const positions=new Map(Object.entries(savedPositions).filter(([,v])=>v&&Number.isFinite(Number(v.x))&&Number.isFinite(Number(v.y))).map(([k,v])=>[k,{x:Number(v.x),y:Number(v.y)}]));
 const note=h('p',{class:'xp-note',text:'نشانه‌ها را بکش و جابه‌جا کن؛ جای هرکدام برای دفعهٔ بعد هم حفظ می‌شود.'});
 const count=h('p',{class:'xp-items-count',text:'۰ مورد انتخاب شده'});
@@ -115,6 +120,9 @@ table.append(core);
 const chips=h('div',{class:'xp-row xp-items','aria-label':'خوراکی‌ها و نشانه‌های سفره'});
 const name=h('input',{class:'xp-input',placeholder:'نام (اختیاری)',maxlength:'24','aria-label':'نام برای تصویر سفره'});
 const allItems=()=>[...ITEMS,...customItems];
+const validItemNames=new Set(allItems().map(it=>it.n));
+for(const savedName of [...chosen])if(!validItemNames.has(savedName))chosen.delete(savedName);
+store.set('sofre:selected',[...chosen]);
 const syncChips=()=>chips.querySelectorAll('.xp-chip').forEach(button=>button.setAttribute('aria-pressed',String(chosen.has(button.dataset.item))));
 const toggleItem=it=>{
  if(chosen.has(it.n)){chosen.delete(it.n);positions.delete(it.n);}
@@ -131,7 +139,7 @@ const renderChip=it=>{
 };
 ITEMS.forEach(renderChip);customItems.forEach(renderChip);
 const ringPositions=list=>{
- const phase=store.get('sofre:phase',-Math.PI/2),out=[],outer=Math.min(list.length,list.length>8?10:8);
+ const savedPhase=store.get('sofre:phase',-Math.PI/2),phase=Number.isFinite(savedPhase)?savedPhase:-Math.PI/2,out=[],outer=Math.min(list.length,list.length>8?10:8);
  list.forEach((it,i)=>{
   const innerIndex=i<outer?i:i-outer,ring=i<outer?0:1,ringCount=ring===0?outer:list.length-outer;
   const radius=ring===0?36:25;
@@ -271,7 +279,7 @@ const DAY_LINES=['امروز یک کار کوچک و خوب بکن.','یک بی�
 function chelle(){const body=panel('xp-chelle','چله‌ی بزرگ','چله‌شمار','از اول دی تا دهم بهمن، چهل روز؛ هر روز یک قدم کوچک.');
 const big=h('p',{class:'xp-big'}),bar=h('div',{class:'xp-progress',role:'progressbar','aria-valuemin':'0','aria-valuemax':'40'},h('i')),line=h('p',{class:'xp-note'});body.append(big,bar,line);
 const update=()=>{const p=persianParts();let day=0;if(p.month===10)day=p.day;else if(p.month===11&&p.day<=10)day=30+p.day;
-bar.setAttribute('aria-valuenow',String(day));$('i',bar).style.width=(day/40*100)+'%';
+bar.setAttribute('aria-valuenow',String(day));bar.querySelector('i').style.width=(day/40*100)+'%';
 if(day>0){big.textContent='روز '+fa(day)+' از '+fa(40)+' روز چله‌ی بزرگ';line.textContent=DAY_LINES[(day-1)%DAY_LINES.length];}
 else if(p.month===9&&p.day===30){big.textContent='امشب شب یلداست ✦';line.textContent='فردا چله‌ی بزرگ آغاز می‌شود.';}
 else if(p.month===11&&p.day>10||p.month===12){big.textContent='چله‌ی بزرگ تمام شده است';line.textContent='تا یلدای بعدی، قصه و شعر می‌مانند.';}
@@ -321,7 +329,7 @@ body.append(card,h('div',{class:'xp-row'},next));nx();}
 
 /* ۶) برنامه‌ی شب (با ذخیره در مرورگر) */
 const PLAN=[['۱۸:۰۰','چیدن سفره و روشن کردن شمع'],['۱۹:۳۰','دور هم نشستن و خوردن انار و هندوانه'],['۲۱:۰۰','فال حافظ'],['۲۲:۰۰','شاهنامه‌خوانی یا قصه'],['۲۳:۰۰','مسابقه و خاطره‌گویی'],['۰۰:۰۰','جشن نیمه‌شب'],['بعد از نیمه‌شب','چای و گپ تا سپیده']];
-function plan(){const body=panel('xp-plan','یک برنامه‌ی ساده','برنامه‌ی شب','هر کدام را که انجام دادی تیک بزن؛ در همین مرورگر ذخیره می‌شود.');const done=new Set(store.get('plan',[]));
+function plan(){const body=panel('xp-plan','یک برنامه‌ی ساده','برنامه‌ی شب','هر کدام را که انجام دادی تیک بزن؛ در همین مرورگر ذخیره می‌شود.');const savedPlan=store.get('plan',[]),done=new Set(Array.isArray(savedPlan)?savedPlan.filter(Number.isInteger):[]);
 const ul=h('ul',{class:'xp-plan'},PLAN.map((p,idx)=>{const cb=h('input',{type:'checkbox'});cb.checked=done.has(idx);cb.addEventListener('change',()=>{cb.checked?done.add(idx):done.delete(idx);store.set('plan',[...done]);});return h('li',{},h('label',{},cb,h('span',{},h('b',{text:p[0]}),' '+p[1])));}));
 body.append(ul,h('div',{class:'xp-row'},h('button',{class:'button button-outline',type:'button',text:'پاک کردن تیک‌ها',onclick:()=>{done.clear();store.set('plan',[]);ul.querySelectorAll('input').forEach(c=>c.checked=false);}})));}
 
@@ -331,14 +339,15 @@ const loop=t=>{g.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=
 function celebrate(){const b=h('div',{class:'xp-banner',role:'status',text:'نیمه‌شب شد؛ یلدا مبارک ✦'});document.body.append(b);confetti();setTimeout(()=>b.remove(),6000);}
 function midnight(){const body=panel('xp-mid','نیمه‌شب','جشن نیمه‌شب','ساعت ۰۰:۰۰ شبِ یلدا، یک پیام و کمی کاغذرنگی برایت می‌آید. پیش‌نمایش را همین‌جا ببین.');const preview=h('button',{class:'button button-outline',type:'button',text:'پیش‌نمایش جشن',onclick:celebrate});preview.id='xp-midnight-preview';
 body.append(h('div',{class:'xp-row'},preview));
-setInterval(()=>{const n=new Date(),p=persianParts(n);const key=p.year+'-'+p.month+'-'+p.day;if(p.month===10&&p.day===1&&n.getHours()===0&&n.getMinutes()<5&&store.get('mid')!==key){store.set('mid',key);celebrate();}},20000);}
+setInterval(()=>{const n=new Date(),p=persianParts(n);const key=p.year+'-'+p.month+'-'+p.day;const clock=tehranClock(n);if(p.month===10&&p.day===1&&clock.hour===0&&clock.minute<5&&store.get('mid')!==key){store.set('mid',key);celebrate();}},20000);}
 
 /* ۸) آسمان آرزوها */
 function sky(){
 const body=panel('xp-sky','یک آرزو','آسمان آرزوها','روی آسمان بزن و یک ستارهٔ درخشان روشن کن؛ تعداد و نام‌ها پایین‌تر دیده می‌شوند.');
-const cv=h('canvas',{class:'xp-sky',height:'280','aria-label':'آسمان پرستاره؛ برای روشن کردن ستاره کلیک کن'});
+const cv=h('canvas',{class:'xp-sky',height:'280',role:'button',tabindex:'0','aria-label':'آسمان پرستاره؛ برای روشن کردن ستاره کلیک یا کلید Enter را فشار بده'});
 const count=h('p',{class:'xp-note xp-sky-count',text:'برای روشن کردن ستاره، روی آسمان بزن.'});
-body.append(cv,count);
+const registeredCount=h('p',{class:'xp-note xp-wish-total','aria-live':'polite',text:'در حال دریافت تعداد آرزوهای ثبت‌شده…'});
+body.append(cv,count,registeredCount);
 const g=cv.getContext('2d');
 const H=280;let W=600,dpr=1,t=0,shoot=null,visible=false,raf=0,wishes=0;
 const stars=Array.from({length:112},()=>({x:Math.random(),y:Math.random(),r:Math.random()<.14?2.1:Math.random()*1.25+.75,p:Math.random()*6,a:.68+Math.random()*.28,warm:Math.random()<.32,custom:false}));
@@ -411,6 +420,10 @@ cv.addEventListener('click',e=>{
  const rect=cv.getBoundingClientRect();
  addStar((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
 });
+cv.addEventListener('keydown',event=>{
+ if(event.key!=='Enter'&&event.key!==' ')return;
+ event.preventDefault();addStar(.5,.52);
+});
 size();visible=true;start();
 }
 
@@ -472,17 +485,17 @@ function clickSofrehItem(name,button){
 function runYaldaAction(action,button){
  const menu=button.closest('.yalda-gathering-menu');
  if(menu)menu.open=false;
- const tableAction=command=>$('#xp-sofre [data-sofre-command="'+command+'"]')?.click();
+ const tableAction=command=>{const control=$('#xp-sofre [data-sofre-command="'+command+'"]');if(!control){quickToast('ابزار سفره هنوز آماده نشده است.');return false;}control.click();return true;};
  switch(action){
   case 'watermelon':clickSofrehItem('هندوانه',button);playYaldaSound('fruit');break;
-  case 'pomegranate':clickSofrehItem('انار',button);playYaldaSound('pomegranate');break;
+  case 'pomegranate':scrollToFeature('#pomegranate-section',button);if(!$('#pomegranate')?.classList.contains('is-open'))$('#open-pomegranate')?.click();break;
   case 'candle':$('#candle-toggle')?.click();quickToast(document.body.classList.contains('candle-mode')?'نور شمع روشن شد.':'نور شمع خاموش شد.');break;
   case 'sofre':scrollToFeature('#xp-sofre',button);quickToast('سفره‌ات را بچین؛ نشانه‌ها را جابه‌جا کن.');break;
   case 'nuts':clickSofrehItem('آجیل و خشکبار',button);break;
   case 'hafez':clickSofrehItem('دیوان حافظ',button);break;
-  case 'shuffle':tableAction('shuffle');scrollToFeature('#xp-sofre',button);quickToast('چیدمان سفره عوض شد.');playYaldaSound('shuffle');break;
-  case 'export':tableAction('png');scrollToFeature('#xp-sofre',button);quickToast('تصویر سفره در حال آماده‌سازی است.');break;
-  case 'faal':scrollToFeature('#pomegranate-section',button);$('#open-pomegranate')?.click();break;
+  case 'shuffle':if(tableAction('shuffle')){scrollToFeature('#xp-sofre',button);quickToast('چیدمان سفره عوض شد.');playYaldaSound('shuffle');}break;
+  case 'export':if(tableAction('png')){scrollToFeature('#xp-sofre',button);quickToast('تصویر سفره در حال آماده‌سازی است.');}break;
+  case 'faal':scrollToFeature('#pomegranate-section',button);if(!$('#pomegranate')?.classList.contains('is-open'))$('#open-pomegranate')?.click();break;
   case 'group':scrollToFeature('#group-faal',button);$('#group-names')?.focus({preventScroll:true});break;
   case 'shahnameh':scrollToFeature('#shahnameh',button);$('#next-shahnameh')?.click();break;
   case 'readaloud':toggleYaldaSpeech(button);break;
