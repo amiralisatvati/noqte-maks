@@ -182,3 +182,7 @@ canvas.xp-sky{
 
 .pomegranate-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 .pomegranate-result-actions .button{font-size:13px;min-height:40px}
+
+/* Visible keyboard focus for the interactive star sky. */
+canvas.xp-sky[role="button"]:focus-visible{outline:2px solid #f3cf8d;outline-offset:4px;box-shadow:0 0 0 5px rgba(243,207,141,.13)}
+.xp-wish-total{font-weight:700}
