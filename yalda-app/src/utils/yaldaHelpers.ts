@@ -143,7 +143,7 @@ export function getYaldaCountdown(date: Date = new Date()): YaldaCountdownInfo {
 
 let sharedAudioCtx: AudioContext | null = null;
 
-export type SoundKind = 'tap' | 'pomegranate' | 'candle' | 'star' | 'shuffle' | 'success';
+export type SoundKind = 'tap' | 'pomegranate' | 'seedPop' | 'candle' | 'star' | 'shuffle' | 'success';
 
 export function playYaldaSound(kind: SoundKind, enabled: boolean): void {
   if (!enabled || typeof window === 'undefined') return;
@@ -155,13 +155,86 @@ export function playYaldaSound(kind: SoundKind, enabled: boolean): void {
     if (ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
     }
-    const presets: Record<SoundKind, Array<[number, number, number, number, OscillatorType]>> = {
+    const now = ctx.currentTime;
+
+    if (kind === 'pomegranate') {
+      // 1) Crisp organic shell crack (short filtered noise burst)
+      const len = Math.floor(ctx.sampleRate * 0.08);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      }
+      const crack = ctx.createBufferSource();
+      crack.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1450, now);
+      bp.Q.value = 1.6;
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.085, now);
+      cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      crack.connect(bp);
+      bp.connect(cg);
+      cg.connect(ctx.destination);
+      crack.start(now);
+
+      // 2) Warm resonant hollow body thump
+      const body = ctx.createOscillator();
+      const bg = ctx.createGain();
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(215, now);
+      body.frequency.exponentialRampToValueAtTime(84, now + 0.18);
+      bg.gain.setValueAtTime(0.075, now);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+      body.connect(bg);
+      bg.connect(ctx.destination);
+      body.start(now);
+      body.stop(now + 0.23);
+
+      // 3) Cascading jewel-like ruby aril waterdrop pops across a warm Persian scale
+      const arilFreqs = [659.25, 739.99, 880, 987.77, 1174.66, 1318.51];
+      arilFreqs.forEach((base, idx) => {
+        const start = now + 0.055 + idx * 0.048 + Math.random() * 0.025;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base * 0.88, start);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.18, start + 0.07);
+        osc.frequency.exponentialRampToValueAtTime(base, start + 0.24);
+        const vol = 0.028 * (1 - idx * 0.08);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(vol, start + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 0.26);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.28);
+      });
+      return;
+    }
+
+    if (kind === 'seedPop') {
+      const tones = [740, 880, 988, 1175, 1318, 1480];
+      const base = tones[Math.floor(Math.random() * tones.length)] * (0.94 + Math.random() * 0.12);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(base * 0.82, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.24, now + 0.045);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.96, now + 0.14);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.026, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+      return;
+    }
+
+    const presets: Record<Exclude<SoundKind, 'pomegranate' | 'seedPop'>, Array<[number, number, number, number, OscillatorType]>> = {
       tap: [[560, 440, 0.08, 0.015, 'sine']],
-      pomegranate: [
-        [185, 92, 0.24, 0.05, 'triangle'],
-        [920, 560, 0.36, 0.035, 'sine'],
-        [1260, 820, 0.42, 0.02, 'sine'],
-      ],
       candle: [
         [520, 760, 0.22, 0.022, 'sine'],
         [880, 1120, 0.2, 0.012, 'sine'],
@@ -180,7 +253,6 @@ export function playYaldaSound(kind: SoundKind, enabled: boolean): void {
         [1040, 1560, 0.22, 0.016, 'sine'],
       ],
     };
-    const now = ctx.currentTime;
     (presets[kind] || presets.tap).forEach(([from, to, duration, volume, type], i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
