@@ -88,6 +88,8 @@ const mobileReadableSources = [
   readFileSync("yalda-app/src/components/SofrehSection.tsx", "utf8"),
   wishForOthers,
   wishSky,
+  greetingCard,
+  shareModal,
 ];
 for (const source of mobileReadableSources) {
   assert.doesNotMatch(source, /text-\[(?:10|11)px\]/, "Active Yalda text must be at least 12px.");
