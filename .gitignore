@@ -1,0 +1,5 @@
+node_modules/
+site-build/
+dist/
+yalda-app/dist/
+yalda-app/node_modules/

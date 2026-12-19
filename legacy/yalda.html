@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17263f"><meta name="color-scheme" content="dark">
+<title>شب‌نشینی یلدا | نقطه‌مکث</title>
+<meta name="description" content="یک شب‌نشینی دیجیتال برای بلندترین شب سال؛ فال حافظ گروهی، شاهنامه‌خوانی، قصه، مثل‌های فارسی و کارت تبریک یلدا.">
+<link rel="canonical" href="https://amiralisatvati.github.io/noqte-maks/yalda.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="نقطه‌مکث">
+<meta property="og:title" content="شب‌نشینی یلدا | نقطه‌مکث"><meta property="og:description" content="حافظ، قصه، شاهنامه، مثل‌های فارسی و یک مکث برای بلندترین شب سال.">
+<meta property="og:url" content="https://amiralisatvati.github.io/noqte-maks/yalda.html"><meta property="og:image" content="https://amiralisatvati.github.io/noqte-maks/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/yalda.css"><link rel="stylesheet" href="css/yalda-extras.css"><link rel="stylesheet" href="css/yalda-plus.css"><link rel="stylesheet" href="css/yalda-wishes.css"><script type="module" src="js/site-mood.js"></script>
+</head><body class="yalda-page">
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a><canvas class="night-particles" id="night-particles" aria-hidden="true"></canvas><div class="candle-light" aria-hidden="true"></div>
+<header class="site-header yalda-header"><div class="header-inner">
+<a class="brand" href="./" aria-label="بازگشت به نقطه‌مکث"><img src="assets/logo/mark.svg" width="34" height="34" alt=""><span class="brand-word">نقطه‌مکث</span><span class="brand-en">NOQTE MAKS</span></a>
+<nav class="main-nav" aria-label="ناوبری اصلی"><a href="./" class="nav-link">خانه</a><a href="discover.html" class="nav-link">جست‌وجو</a><a href="#group-faal" class="nav-link">فال گروهی</a><a href="#night-stories" class="nav-link">قصهٔ شب</a><a href="#yalda-proverbs" class="nav-link">مثل‌های فارسی</a></nav>
+<div class="header-tools"><button class="button button-outline yalda-toggle" type="button" data-yalda-toggle aria-pressed="false">حالت یلدایی</button></div>
+</div></header>
+<main class="yalda-main" id="main">
+<section class="yalda-hero"><div class="yalda-hero-glow" aria-hidden="true"></div>
+<p class="eyebrow"><span class="eyebrow-line"></span> یک شب، هزار خاطره</p><h1>به بلندای <em>یلدا</em></h1>
+<p class="yalda-lead">برای شبی که قصه‌ها طولانی‌ترند، شعرها نزدیک‌تر و کنار هم بودن، گرم‌تر.</p>
+<div class="yalda-countdown" aria-live="polite"><span class="countdown-label">تا شب یلدا</span><strong id="yalda-countdown">در حال محاسبه…</strong><span id="yalda-date-label" class="muted">شب ۳۰ آذر</span></div>
+<p id="hourly-message" class="hourly-message">هر ساعتی از شب، قصه‌ای برای خودش دارد.</p>
+<div class="yalda-hero-actions">
+<a class="button button-yalda" href="#group-faal">شروع شب‌نشینی <span aria-hidden="true">↘</span></a>
+<button class="button button-outline" id="candle-toggle" type="button" aria-pressed="false">روشن کردن شمع</button>
+</div>
+<nav class="yalda-experience-ribbon" aria-label="۲۰ تجربهٔ شب‌نشینی یلدا">
+<details class="yalda-gathering-menu">
+<summary class="button button-outline"><span aria-hidden="true">✦</span><span>امکانات شب‌نشینی</span><span class="gathering-caret" aria-hidden="true">⌄</span></summary>
+<div class="yalda-gathering-panel">
+<p class="gathering-menu-title">یک شب، چند تجربه</p>
+<p class="gathering-menu-desc">برای هر بخش، یک میانبر کوچک گذاشته‌ایم؛ بقیهٔ تجربه را در همان قسمت ادامه بده.</p>
+<div class="gathering-menu-links">
+<a href="#group-faal">📖 فال گروهی</a><a href="#shahnameh">⚔️ شاهنامه</a><a href="#night-stories">📜 قصه‌ها</a>
+<a href="#yalda-proverbs">💬 مثل‌ها</a><a href="#xp-reader">🎼 حالت خواندن</a><a href="#xp-quiz">🎯 بازی یلدایی</a>
+<a href="#xp-mem">💭 خاطره‌ها</a><a href="#xp-sky">🌌 آسمان آرزوها</a><a href="#xp-plan">🕰️ برنامهٔ شب</a>
+<a href="#yalda-card">💌 کارت تبریک</a><a href="#xp-chelle">❄️ چله‌شمار</a><a href="#xp-mid">🎊 جشن نیمه‌شب</a>
+</div>
+<button class="gathering-sound-toggle" type="button" data-sound-toggle aria-pressed="true">🔊 صدا روشن است</button>
+</div>
+</details>
+<div class="yalda-ribbon-track" aria-label="میانبرهای تعاملی شب یلدا">
+<button class="yalda-ribbon-item" type="button" data-yalda-action="watermelon" aria-label="هندوانه"><span aria-hidden="true">🍉</span><b>هندوانه</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="pomegranate" aria-label="انار"><span aria-hidden="true">❤️</span><b>انار</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="candle" aria-label="شمع"><span aria-hidden="true">🕯️</span><b>شمع</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="sofre" aria-label="سفره"><span aria-hidden="true">🍽️</span><b>سفره</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="nuts" aria-label="آجیل"><span aria-hidden="true">🌰</span><b>آجیل</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="hafez" aria-label="دیوان حافظ"><span aria-hidden="true">📖</span><b>دیوان حافظ</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="shuffle" aria-label="چیدمان"><span aria-hidden="true">🎲</span><b>چیدمان</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="export" aria-label="ذخیره سفره"><span aria-hidden="true">🖼️</span><b>ذخیره سفره</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="faal" aria-label="فال حافظ"><span aria-hidden="true">🔮</span><b>فال حافظ</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="group" aria-label="فال گروهی"><span aria-hidden="true">👥</span><b>فال گروهی</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="shahnameh" aria-label="شاهنامه"><span aria-hidden="true">⚔️</span><b>شاهنامه</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="readaloud" aria-label="بلندخوانی"><span aria-hidden="true">🔊</span><b>بلندخوانی</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="reader" aria-label="غزل کامل"><span aria-hidden="true">📜</span><b>غزل کامل</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="story" aria-label="قصه"><span aria-hidden="true">🪶</span><b>قصه</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="proverbs" aria-label="مثل‌ها"><span aria-hidden="true">💬</span><b>مثل‌ها</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="quiz" aria-label="بازی"><span aria-hidden="true">🎯</span><b>بازی</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="memory" aria-label="خاطره"><span aria-hidden="true">💭</span><b>خاطره</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="star" aria-label="ستاره"><span aria-hidden="true">🌌</span><b>ستاره</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="plan" aria-label="برنامه شب"><span aria-hidden="true">🕰️</span><b>برنامه شب</b></button>
+<button class="yalda-ribbon-item" type="button" data-yalda-action="card" aria-label="کارت تبریک"><span aria-hidden="true">💌</span><b>کارت تبریک</b></button>
+</div>
+<details class="yalda-ideas-drawer"><summary>✦ ۲۰ ایدهٔ برگزیدهٔ شب‌نشینی</summary><ol class="yalda-ideas-list"><li><button type="button" data-yalda-action="watermelon"><strong>هندوانهٔ شب یلدا</strong><span>نشانهٔ اصلی سفره را به چیدمان اضافه کن.</span></button></li><li><button type="button" data-yalda-action="pomegranate"><strong>انار را باز کن</strong><span>دانه‌ها، شعر و برداشت ادبی را ببین.</span></button></li><li><button type="button" data-yalda-action="candle"><strong>روشن‌کردن شمع</strong><span>نور و حال‌وهوای شمع را روشن یا خاموش کن.</span></button></li><li><button type="button" data-yalda-action="sofre"><strong>چیدن سفره با HTML</strong><span>نشانه‌ها را جابه‌جا کن و سفرهٔ خودت را بساز.</span></button></li><li><button type="button" data-yalda-action="nuts"><strong>آجیل و خشکبار</strong><span>کاسهٔ آجیل را به سفره اضافه کن.</span></button></li><li><button type="button" data-yalda-action="hafez"><strong>دیوان حافظ</strong><span>کتاب حافظ را روی سفره بگذار.</span></button></li><li><button type="button" data-yalda-action="shuffle"><strong>چیدمان تصادفی سفره</strong><span>یک ترکیب تازه و مرتب بساز.</span></button></li><li><button type="button" data-yalda-action="export"><strong>خروجی باکیفیت سفره</strong><span>تصویر سفره را ذخیره کن.</span></button></li><li><button type="button" data-yalda-action="faal"><strong>فال حافظ</strong><span>یک فال تازه با تفسیر ادبی بگیر.</span></button></li><li><button type="button" data-yalda-action="group"><strong>فال گروهی</strong><span>نوبت فال را میان همراهان بچرخان.</span></button></li><li><button type="button" data-yalda-action="shahnameh"><strong>بیت تصادفی شاهنامه</strong><span>گزیده‌ای تازه از فردوسی بخوان.</span></button></li><li><button type="button" data-yalda-action="readaloud"><strong>بلندخوانی فارسی</strong><span>شعر را با صدای مرورگر بشنو.</span></button></li><li><button type="button" data-yalda-action="reader"><strong>مطالعهٔ یک غزل کامل</strong><span>یک شعر را در حالت خواندن دنبال کن.</span></button></li><li><button type="button" data-yalda-action="story"><strong>قصهٔ شب</strong><span>یک قصهٔ کوتاه برای جمع پیدا کن.</span></button></li><li><button type="button" data-yalda-action="proverbs"><strong>ضرب‌المثل‌های فارسی</strong><span>مثل‌های آشنا و ریشه‌دار را مرور کن.</span></button></li><li><button type="button" data-yalda-action="quiz"><strong>مسابقهٔ ادبی</strong><span>بازی کوتاه شب‌نشینی را شروع کن.</span></button></li><li><button type="button" data-yalda-action="memory"><strong>کارت خاطره‌گویی</strong><span>یک پرسش برای شروع گفت‌وگو بردار.</span></button></li><li><button type="button" data-yalda-action="star"><strong>روشن‌کردن ستاره</strong><span>یک ستاره به آسمان اضافه کن.</span></button></li><li><button type="button" data-yalda-action="plan"><strong>برنامهٔ شب یلدا</strong><span>ترتیب دورهمی را مرور کن.</span></button></li><li><button type="button" data-yalda-action="card"><strong>کارت تبریک تصادفی</strong><span>کارت تازه بساز و به اشتراک بگذار.</span></button></li></ol></details>
+</nav>
+</section>
+<section class="night-panel pomegranate-panel" id="pomegranate-section" aria-labelledby="pomegranate-title">
+<div class="panel-copy"><p class="eyebrow">یک دانه، یک آرزو</p><h2 id="pomegranate-title">انار را باز کن</h2><p>برای شروع، روی انار بزن. دانه‌ها که پیدا شوند، یک بیت برای این شب همراهت می‌آید.</p>
+<div class="pomegranate-reveal" id="pomegranate-reveal" hidden>دوش وقتِ سحر از غصّه نجاتم دادند<br>واندر آن ظلمتِ شب، آبِ حیاتم دادند<br><a class="source-link" href="https://ganjoor.net/hafez/ghazal/sh183" target="_blank" rel="noopener noreferrer">حافظ · غزل ۱۸۳ ↗</a></div>
+<button class="button button-yalda" id="open-pomegranate" type="button" aria-expanded="false">گشودن انار</button></div>
+<button class="pomegranate-button" id="pomegranate" type="button" aria-label="باز کردن انار"><svg viewBox="0 0 220 210" role="img" aria-hidden="true">
+<path class="pomegranate-leaf" d="M108 32 C82 6 62 12 55 23 C76 28 88 39 96 48Z"/><path class="pomegranate-leaf" d="M112 32 C136 6 158 12 164 24 C141 28 128 39 119 48Z"/>
+<path class="pomegranate-crown" d="M95 46 L83 22 L104 35 L112 9 L120 35 L141 22 L129 48Z"/>
+<path class="pomegranate-left" d="M109 51 C77 38 37 61 34 107 C30 151 62 184 105 190 C111 147 115 94 109 51Z"/>
+<path class="pomegranate-right" d="M116 51 C148 38 188 61 191 107 C195 151 163 184 120 190 C114 147 110 94 116 51Z"/>
+<g class="pomegranate-seeds"><circle cx="72" cy="99" r="5"/><circle cx="91" cy="121" r="5"/><circle cx="70" cy="145" r="5"/><circle cx="94" cy="162" r="5"/><circle cx="146" cy="99" r="5"/><circle cx="129" cy="121" r="5"/><circle cx="151" cy="145" r="5"/><circle cx="128" cy="162" r="5"/></g>
+<path class="pomegranate-crack" d="M112 51 L105 85 L117 105 L106 132 L119 157 L112 190"/></svg></button>
+</section>
+<section class="night-panel group-panel" id="group-faal" aria-labelledby="group-title">
+<div class="section-heading"><p class="eyebrow">حافظ در جمع شما</p><h2 id="group-title">فال گروهی</h2><p>اسم‌ها را بنویسید؛ هر بار یک نفر نیت می‌کند و غزل خودش را می‌گیرد.</p></div>
+<div class="group-setup" id="group-setup"><label for="group-names">نام همراهان <span>نام‌ها را با ویرگول جدا کن</span></label><textarea id="group-names" rows="2" placeholder="مثلاً: سارا، امیر، نازنین، علی"></textarea><button class="button button-yalda" id="start-group" type="button">شروع فال گروهی</button></div>
+<div class="group-session" id="group-session" hidden><div class="group-turn"><span class="mini-label">نوبت نیت</span><strong id="group-current-name">—</strong><span id="group-turn-count"></span></div>
+<div class="book-stage" id="group-book"><div class="book-cover"><span>✳</span><b>فال حافظ</b><small>نقطه‌مکث</small></div>
+<article class="group-poem" id="group-poem" aria-live="polite"><p class="group-poem-title" id="group-poem-title">غزل این نوبت</p><blockquote id="group-poem-text">برای گشودن فال، نیت کن.</blockquote><aside class="poem-interpretation" id="group-poem-interpretation" hidden></aside><a id="group-poem-source" href="https://ganjoor.net" target="_blank" rel="noopener noreferrer">منبع در گنجور ↗</a><a class="yalda-donate" id="group-donate" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer" hidden>حمایت از نقطه‌مکث ☕</a></article></div>
+<div class="group-actions"><button class="button button-yalda" id="next-person" type="button">فال نفر بعدی</button><button class="button button-outline" id="share-group" type="button">کپی نتیجهٔ جمع</button><button class="button button-outline" id="reset-group" type="button">شروع دوباره</button></div><p class="group-status" id="group-status" role="status" aria-live="polite"></p></div>
+</section>
+<section class="night-panel reading-panel" id="shahnameh" aria-labelledby="shahnameh-title"><div class="section-heading"><p class="eyebrow">از دفتر حماسه</p><h2 id="shahnameh-title">چند بیت شاهنامه</h2><p>هر بار چند بیت تازه از شاهنامه؛ برای شنیدن صدای دیگری از فردوسی، گزیده را عوض کن.</p></div>
+<blockquote class="classic-verse" id="shahnameh-lines" aria-live="polite">در حال گشودن دفتر شاهنامه…</blockquote>
+<a class="source-link" id="shahnameh-source" href="https://ganjoor.net/ferdousi/shahname/aghaz/sh1" target="_blank" rel="noopener noreferrer">منبع این گزیده در گنجور ↗</a>
+<div class="xp-row"><button class="button button-outline" id="next-shahnameh" type="button">چند بیت دیگر</button></div></section>
+<section class="night-panel stories-panel" id="night-stories" aria-labelledby="stories-title">
+<div class="section-heading"><p class="eyebrow">قصه‌ای برای امشب</p><h2 id="stories-title">چراغ قصه را روشن کن</h2><p>حکایت‌های کوتاه از گلستان سعدی و مثنوی؛ برای خواندن آرام و بلندخوانی کنار هم.</p></div>
+<div class="story-grid">
+<article class="story-card"><span class="story-number">۱ · گلستان سعدی</span><h3>ارزش خرد، نه قامت</h3><p>پادشاهی به پسر کوتاه‌قد خود کم‌اعتنا بود. پسر گفت: «کوتاهِ خردمند بِه که نادانِ بلند.» پدر دریافت که ارزش آدمی را نه قامت، که خرد و کردار او روشن می‌کند.</p><a class="source-link" href="https://ganjoor.net/saadi/golestan/gbab1/sh3/" target="_blank" rel="noopener noreferrer">متن حکایت در گنجور ↗</a></article>
+<article class="story-card"><span class="story-number">۲ · مثنوی مولانا</span><h3>پادشاه و کنیزک</h3><p>مولانا قصهٔ پادشاهی را آغاز می‌کند که دل‌باختهٔ کنیزکی می‌شود؛ اما بیماری کنیزک، پادشاه را با ناتوانی خود روبه‌رو می‌کند و او را به جست‌وجوی درمانی عمیق‌تر می‌کشاند.</p><blockquote>بشنوید ای دوستان این داستان<br>خود حقیقت نقدِ حالِ ماست آن</blockquote><a class="source-link" href="https://ganjoor.net/moulavi/masnavi/daftar1/sh2" target="_blank" rel="noopener noreferrer">خواندن داستان در گنجور ↗</a></article>
+<article class="story-card"><span class="story-number">۳ · گلستان سعدی</span><h3>دادگری و دل مردم</h3><p>سعدی از فرمانروایی می‌گوید که خانهٔ مردم را ویران می‌کرد تا خزانه‌اش را آباد کند؛ حکایتی دربارهٔ این‌که آسایش مردم را نمی‌توان با ستم به دست آورد.</p><blockquote>آتشِ سوزان نکند با سپند<br>آنچه کند دودِ دلِ دردمند</blockquote><a class="source-link" href="https://ganjoor.net/saadi/golestan/gbab1/sh20" target="_blank" rel="noopener noreferrer">متن حکایت در گنجور ↗</a></article>
+</div></section>
+
+<section class="night-panel stories-panel" id="yalda-proverbs" aria-labelledby="yalda-proverbs-title">
+<div class="section-heading"><p class="eyebrow">حافظهٔ زبان</p><h2 id="yalda-proverbs-title">چند مثل برای شب بلند</h2><p>چهار مثل فارسی برای مکث، قصه‌گویی و گفت‌وگو در جمع؛ بدون نسبت‌دادن آن‌ها به شاعر یا نویسنده‌ای که منبع مشخص نکرده است.</p></div>
+<div class="story-grid">
+<article class="story-card"><span class="story-number">مثل فارسی · شب‌نشینی</span><h3>شب دراز است و قلندر بیدار.</h3><p>برداشت ادبی نقطه‌مکث: شب طولانی‌تر از آن است که با عجله از آن عبور کنیم؛ می‌شود آن را با قصه، شعر و همراهی پُر کرد.</p></article>
+<article class="story-card"><span class="story-number">مثل فارسی · پایان قصه</span><h3>شاهنامه آخرش خوشه.</h3><p>برداشت ادبی نقطه‌مکث: پیش از رسیدن به پایان، دربارهٔ سرنوشت داستان حکم نده؛ روایت هنوز ادامه دارد.</p></article>
+<article class="story-card"><span class="story-number">مثل فارسی · انار</span><h3>یک انار و صد بیمار.</h3><p>برداشت ادبی نقطه‌مکث: یک دانه یا یک میوه می‌تواند بهانه‌ای برای جمع‌شدن و شریک‌شدن در یک خاطره باشد.</p></article>
+<article class="story-card"><span class="story-number">مثل فارسی · روشنایی</span><h3>هیچ چراغی تا به صبح نمی‌سوزه.</h3><p>برداشت ادبی نقطه‌مکث: روشنایی هم به مراقبت نیاز دارد؛ در بلندترین شب، بودن کنار هم خودش می‌تواند چراغ باشد.</p></article>
+</div>
+<p class="story-number">منبع گزیده‌ها: صفحهٔ «ضرب‌المثل‌های فارسی» در ویکی‌گفتاورد. انتخاب و صفحه‌آرایی این چهار مورد در نقطه‌مکث انجام شده است.</p>
+<p><a class="source-link" href="https://fa.wikiquote.org/wiki/ضرب‌المثل‌های_فارسی" target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحهٔ منبع در ویکی‌گفتاورد ↗</a></p>
+<p class="story-number">این مجموعهٔ گزیده و چیدمان آن تحت مجوز CC BY-SA 4.0 منتشر می‌شود؛ با انتساب به منبع و انتشار تغییرات تحت همین مجوز.</p>
+<p><a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa" target="_blank" rel="noopener noreferrer">شرایط مجوز CC BY-SA 4.0 ↗</a></p>
+</section>
+
+<section class="night-panel greeting-panel" id="yalda-card" aria-labelledby="greeting-title">
+<div class="section-heading"><p class="eyebrow">یک یادگاری برای فرستادن</p><h2 id="greeting-title">کارت تبریک یلدایی بساز</h2><p>نام دوستت را بنویس؛ با هر بار ساخت کارت، شعر، فونت و رنگ‌بندی تازه‌ای می‌گیری.</p></div>
+<div class="greeting-builder"><div class="greeting-fields"><label for="recipient-name">برای</label><input id="recipient-name" maxlength="28" placeholder="نام دوستت">
+<p class="greeting-hint">متن و طرح به‌صورت تصادفی انتخاب می‌شوند؛ می‌توانی چند بار کارت تازه بسازی.</p>
+<button class="button button-yalda" id="make-greeting" type="button">ساخت کارت تصادفی</button><div class="greeting-actions"><button class="button button-outline" id="download-greeting" type="button">ذخیرهٔ تصویر</button><button class="button button-outline" id="share-greeting" type="button">اشتراک‌گذاری</button><a class="yalda-donate" id="card-donate" href="https://www.coffeebede.com/amiralisatvati" target="_blank" rel="noopener noreferrer" hidden>حمایت از نقطه‌مکث ☕</a></div></div>
+<div class="greeting-preview"><canvas id="yalda-canvas" width="540" height="675" aria-label="پیش‌نمایش کارت تبریک یلدا"></canvas></div></div>
+</section>
+<footer class="yalda-footer"><p>بلندترین شب هم می‌گذرد؛ قصه و کلمه می‌مانند.</p><a href="resources.html">منابع و حقوق ↗</a> · <a href="./">بازگشت به دفتر نقطه‌مکث ↗</a></footer>
+</main><script type="module" src="js/yalda.js"></script><script type="module" src="js/yalda-extras.js"></script><script type="module" src="js/yalda-plus.js"></script><script src="js/yalda-wishes-config.js"></script><script type="module" src="js/yalda-wishes.js"></script></body></html>

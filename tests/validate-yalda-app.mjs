@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const required = [
+  "yalda-app/yalda.html",
+  "yalda-app/src/main.tsx",
+  "yalda-app/src/App.tsx",
+  "yalda-app/src/components/GroupFaalSection.tsx",
+  "yalda-app/src/components/WishSkySection.tsx",
+  "yalda-app/src/components/SofrehSection.tsx",
+  "yalda-app/src/components/PomegranateSection.tsx",
+  "yalda-app/src/components/GreetingCardSection.tsx",
+  "yalda-app/src/utils/ganjoorClient.ts",
+  "yalda-app/src/utils/persianAmbientAudio.ts",
+  "yalda-app/src/data/yaldaData.ts",
+  "yalda-app/vite.config.ts",
+  "legacy/yalda.html",
+];
+
+for (const file of required) {
+  assert.ok(existsSync(file), `Missing imported Yalda file: ${file}`);
+}
+
+const config = readFileSync("yalda-app/vite.config.ts", "utf8");
+assert.match(config, /base:\s*["']\.\/["']/);
+assert.match(config, /yalda\.html/);
+const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
+assert.ok(scripts["build:site"]);
+assert.ok(scripts["build:yalda"]);
+console.log("Modern Yalda app integration files validated.");
