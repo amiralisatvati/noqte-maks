@@ -97,7 +97,7 @@ assert.ok(mobileNavbar.includes("hidden lg:flex"), "Tablet navigation must remai
 assert.ok(mobileNavbar.includes("lg:hidden"), "The menu button and drawer must remain available below desktop width.");
 assert.ok(literature.includes("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"), "Story cards must use two columns on tablets.");
 assert.match(mobileNavbar, /aria-label=\{candleOn \?/);
-assert.match(audioPlayer, /max-w-\[calc\(100vw-2rem\)\]/);
+assert.ok(audioPlayer.includes("max-w-[calc(100vw-1.5rem)]"), "Audio player must fit within narrow mobile screens.");
 assert.match(appCss, /main > section h2\.font-poetry \{\s*line-height: 1\.25;/);
 assert.match(appCss, /:focus-visible \{/);
 assert.match(appCss, /@media \(prefers-reduced-motion: reduce\)/);
