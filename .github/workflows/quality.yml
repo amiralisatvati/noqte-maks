@@ -25,7 +25,9 @@ jobs:
         run: npm test
       - name: Check JavaScript and build scripts
         run: npm run check
-      - name: Build the React Yalda page
-        run: npm run build:yalda
+      - name: Build the complete GitHub Pages artifact
+        run: npm run build:site
+      - name: Validate the staged Pages artifact
+        run: test -s site-build/yalda.html && test -s site-build/index.html && test -s site-build/yalda-legacy.html
       - name: Type-check the React Yalda page
         run: npm run typecheck:yalda
