@@ -42,3 +42,7 @@ assert.ok(js.includes("اتصال پایگاه دادهٔ مشترک تنظیم 
 assert.ok(js.includes("skyCount")&&js.includes("آرزو در این آسمان ثبت شده است")&&js.includes("yalda-wishes-public-names.sql"),"live total must be reflected in the sky and SQL permission failures must show the exact migration");
 
 assert.ok(migration.includes('drop policy if exists "Wishes become public on Yalda"')&&migration.includes('grant select (id, display_name, created_at)')&&migration.includes('using (true)'),"migration must remove the old reveal gate and expose only public name columns");
+
+assert.ok(js.includes("section.querySelector('.xp-wish-total')")&&!js.includes("section.querySelector('.xp-sky-count')"),"database total must use a separate counter from locally lit stars");
+assert.ok(js.includes("order=created_at.desc"),"newest wish names must remain visible when the public list reaches its row limit");
+assert.ok(css.includes(".xp-wish-total")&&css.includes(".xp-sky-count"),"global registered total and local star counter must be styled separately");
