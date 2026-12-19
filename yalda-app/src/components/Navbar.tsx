@@ -65,14 +65,15 @@ export function Navbar({ candleOn, onToggleCandle }: NavbarProps) {
             type="button"
             onClick={onToggleCandle}
             aria-pressed={candleOn}
-            className={`px-4 py-2 text-xs md:text-sm font-medium rounded-lg border transition-all duration-200 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${
+            aria-label={candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}
+            className={`px-3 sm:px-4 py-2 text-xs md:text-sm font-medium rounded-lg border transition-all duration-200 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AE68] ${
               candleOn
                 ? 'bg-[#D6AE68] text-[#090D16] border-[#D6AE68] hover:bg-[#E2BF7D]'
                 : 'bg-[#F4EFE6]/5 text-[#F4EFE6] border-[#F4EFE6]/20 hover:border-[#D6AE68]/70 hover:text-[#D6AE68]'
             }`}
           >
             <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}</span>
+            <span className="hidden sm:inline">{candleOn ? 'خاموش کردن شمع' : 'روشن کردن شمع'}</span>
           </button>
 
           <button
