@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, RefreshCw, Send } from 'lucide-react';
 import { playYaldaSound } from '../utils/yaldaHelpers';
+import { copyTextSafely } from '../utils/shareHelper';
 
 interface YaldaTraditionsSectionProps {
   soundEnabled: boolean;
@@ -71,14 +72,12 @@ export function YaldaTraditionsSection({
     typeof window !== 'undefined' ? window.location.href.split('#')[0] : 'https://amiralisatvati.github.io/noqte-maks/yalda.html';
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullQuote);
+    const ok = await copyTextSafely(fullQuote);
+    if (ok) {
       setCopied(true);
       playYaldaSound('success', soundEnabled);
       window.setTimeout(() => setCopied(false), 2000);
       onAfterShare?.('بیت برگزیده برای ارسال کپی شد');
-    } catch {
-      // ignore clipboard refusal
     }
   };
 
