@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Loader2, RefreshCw, Volume2, VolumeX } from 'lucide-react';
+import { Loader2, RefreshCw, Volume2, VolumeX } from 'lucide-react';
 import {
   NIGHT_STORIES,
   PERSIAN_PROVERBS,
@@ -50,7 +50,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
       >
         <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
           <p className="text-xs text-[#D6AE68] mb-3">
-            ۰۴ · از دفتر حماسه {currentShahnameh.isLive ? '· گنجور' : ''}
+            ۰۴ · از دفتر حماسه 
           </p>
           <h2
             id="shahnameh-title"
@@ -59,7 +59,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
             چند بیت شاهنامه
           </h2>
           <p className="text-sm sm:text-base text-[#B7B0A3] max-w-xl mx-auto mb-12 leading-relaxed">
-            هر بار چند بیت تازه مستقیم از شاهنامهٔ فردوسی در گنجور؛ برای شنیدن صدایی دیگر از خرد و حماسه، گزیده را عوض کن.
+            هر بار چند بیت تازه از شاهنامهٔ فردوسی؛ برای شنیدن صدایی دیگر از خرد و حماسه، گزیده را عوض کن.
           </p>
 
           <div
@@ -96,7 +96,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
               className="px-5 py-2.5 rounded-lg bg-[#141C2E] hover:bg-[#1E2942] border border-[#F4EFE6]/15 text-sm text-[#F4EFE6] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              <span>گزیدهٔ دیگر از گنجور</span>
+              <span>گزیدهٔ تازه</span>
             </button>
             <button
               type="button"
@@ -110,15 +110,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
               )}
               <span>{isSpeaking ? 'توقف خوانش' : 'بلندخوانی'}</span>
             </button>
-            <a
-              href={currentShahnameh.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 text-sm text-[#B7B0A3] hover:text-[#D6AE68] inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>منبع در گنجور</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+
           </div>
         </div>
       </section>
@@ -150,10 +142,10 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                 key={story.id}
                 className="flex flex-col pt-6 border-t border-[#F4EFE6]/15"
               >
-                <p className="text-xs text-[#B7B0A3] mb-3 flex items-center gap-2">
+                <p className="text-xs text-[#B7B0A3] mb-3">
                   <span className="text-[#D6AE68] tabular-nums">{story.indexLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{story.source}</span>
+                  <span aria-hidden="true"> · </span>
+                  <span>حکایت ادبی</span>
                 </p>
                 <h3 className="font-poetry text-2xl font-bold text-[#F4EFE6] mb-4">
                   {story.title}
@@ -168,15 +160,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                     {story.verse[1]}
                   </blockquote>
                 )}
-                <a
-                  href={story.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 text-xs text-[#D6AE68] hover:text-[#F4EFE6] inline-flex items-center gap-1.5 transition-colors self-start"
-                >
-                  <span>{story.linkLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+
               </article>
             ))}
           </div>
@@ -189,7 +173,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
                 چند مثل برای شب بلند
               </h3>
               <p className="text-sm text-[#B7B0A3] leading-[1.85]">
-                چهار مثل فارسی برای مکث، قصه‌گویی و گفت‌وگو در جمع؛ بدون نسبت‌دادن به شاعری که منبع مشخص نکرده است.
+                چهار مثل فارسی برای مکث، قصه‌گویی و گفت‌وگو در جمع.
               </p>
             </div>
 
@@ -210,26 +194,7 @@ export function LiteratureSection({ soundEnabled }: LiteratureSectionProps) {
               ))}
             </div>
 
-            <p className="mt-6 text-xs text-[#8E887C] leading-relaxed flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>منبع گزیده‌ها: صفحهٔ «ضرب‌المثل‌های فارسی» در ویکی‌گفتاورد (CC BY-SA 4.0)</span>
-              <a
-                href="https://fa.wikiquote.org/wiki/%D8%B6%D8%B1%D8%A8%E2%80%8C%D8%A7%D9%84%D9%85%D8%AB%D9%84%E2%80%8C%D9%87%D8%A7%DB%8C_%D9%81%D8%A7%D8%B1%D8%B3%DB%8C"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4"
-              >
-                مشاهدهٔ منبع
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href="https://creativecommons.org/licenses/by-sa/4.0/deed.fa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#B7B0A3] hover:text-[#D6AE68] underline underline-offset-4"
-              >
-                شرایط مجوز
-              </a>
-            </p>
+
           </div>
         </div>
       </section>
