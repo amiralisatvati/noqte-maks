@@ -75,17 +75,17 @@ const mobileReadableSources = [
   wishSky,
 ];
 for (const source of mobileReadableSources) {
-  assert.doesNotMatch(source, /text-\\[(?:10|11)px\\]/, "Active Yalda text must be at least 12px.");
+  assert.doesNotMatch(source, /text-\[(?:10|11)px\]/, "Active Yalda text must be at least 12px.");
 }
 assert.match(mobileNavbar, /<span className="hidden sm:inline">/);
-assert.match(mobileNavbar, /aria-label=\\{candleOn \\?/);
-assert.match(audioPlayer, /max-w-\\[calc\\(100vw-2rem\\)\\]/);
-assert.match(appCss, /main > section h2\\.font-poetry \\{\\s*line-height: 1\\.25;/);
-assert.match(appCss, /:focus-visible \\{/);
-assert.match(appCss, /@media \\(prefers-reduced-motion: reduce\\)/);
-assert.match(wishSky, /role="button"[\\s\\S]*aria-label=/);
-assert.match(wishForOthers, /role="img"[\\s\\S]*aria-label="پیش‌نمایش کارت آرزو برای دیگران"/);
-assert.match(greetingCard, /role="img"[\\s\\S]*aria-label="پیش‌نمایش کارت تبریک یلدا"/);
-assert.match(shareModal, /role="img"[\\s\\S]*aria-label="پیش‌نمایش تصویر اشتراک‌گذاری فال"/);
+assert.match(mobileNavbar, /aria-label=\{candleOn \?/);
+assert.match(audioPlayer, /max-w-\[calc\(100vw-2rem\)\]/);
+assert.match(appCss, /main > section h2\.font-poetry \{\s*line-height: 1\.25;/);
+assert.match(appCss, /:focus-visible \{/);
+assert.match(appCss, /@media \(prefers-reduced-motion: reduce\)/);
+assert.match(wishSky, /role="button"[\s\S]*aria-label=/);
+assert.match(wishForOthers, /role="img"[\s\S]*aria-label="پیش‌نمایش کارت آرزو برای دیگران"/);
+assert.match(greetingCard, /role="img"[\s\S]*aria-label="پیش‌نمایش کارت تبریک یلدا"/);
+assert.match(shareModal, /role="img"[\s\S]*aria-label="پیش‌نمایش تصویر اشتراک‌گذاری فال"/);
 
 console.log("Synced Yalda app, wish sharing, audio pomegranate reveal and end-of-page references validated.");
