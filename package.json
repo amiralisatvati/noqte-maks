@@ -9,7 +9,7 @@
     "check": "node --check js/app.js && node --check js/site-mood.js && node --check js/yalda.js && node --check js/yalda-extras.js && node --check js/data.js && node --check js/hafez.js && node --check js/share.js && node --check js/storage.js && node --check js/profile.js && node --check js/discover.js && node --check js/discover-utils.js && node --check scripts/build-pages.mjs && node --check js/yalda-wishes.js && node --check js/yalda-wishes-config.js",
     "build:pages": "node scripts/build-pages.mjs",
     "build:yalda": "vite build --config yalda-app/vite.config.ts",
-    "build:site": "node scripts/build-pages.mjs && node scripts/prepare-site.mjs && vite build --config yalda-app/vite.config.ts",
+    "build:site": "node scripts/build-pages.mjs && node scripts/prepare-site.mjs && vite build --config yalda-app/vite.config.ts && vite build --config babanoel/vite.config.ts",
     "typecheck:yalda": "tsc --noEmit -p yalda-app/tsconfig.json"
   },
   "dependencies": {

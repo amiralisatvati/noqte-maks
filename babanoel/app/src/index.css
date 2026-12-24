@@ -1,0 +1,586 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --color-midnight: #060B19;
+  --color-pine: #0B1D16;
+  --color-amber-gold: #FFB703;
+  --color-crimson: #D90429;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: #060B19;
+    color: #F8FAFC;
+    direction: rtl;
+    min-height: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid rgba(255, 183, 3, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+/* Frost glassmorphism panel */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 28, 48, 0.74), rgba(9, 20, 22, 0.78));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 183, 3, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(155deg, rgba(40, 30, 12, 0.78), rgba(16, 21, 30, 0.84));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 183, 3, 0.55);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(255, 183, 3, 0.16),
+    inset 0 1px 0 rgba(255, 232, 163, 0.35);
+}
+
+/* Animated Northern Lights (Aurora Borealis) */
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(-6%, 0%, 0) skewX(-8deg) scaleY(1);
+    opacity: 0.46;
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) skewX(6deg) scaleY(1.16);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-6%, 0%, 0) skewX(-8deg) scaleY(1);
+    opacity: 0.46;
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(8%, 2%, 0) skewX(10deg) scaleY(1.08);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-7%, -2%, 0) skewX(-6deg) scaleY(0.94);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(8%, 2%, 0) skewX(10deg) scaleY(1.08);
+    opacity: 0.34;
+  }
+}
+
+.aurora-wave-a {
+  animation: auroraDriftA 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-wave-b {
+  animation: auroraDriftB 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Twinkling stars */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star-twinkle {
+  animation: starTwinkle var(--tw-dur, 3.6s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+/* Snow cap resting on top edge of primary buttons */
+.snow-btn {
+  position: relative;
+  overflow: visible;
+}
+
+.snow-btn .snow-cap {
+  position: absolute;
+  top: -6px;
+  left: 8px;
+  right: 8px;
+  height: 11px;
+  pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+  transform-origin: top center;
+}
+
+.snow-btn .snow-drip {
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+  transform-origin: top center;
+}
+
+.snow-btn:hover .snow-cap {
+  transform: scaleY(0.72) translateY(2px);
+  opacity: 0.82;
+}
+
+.snow-btn:hover .snow-drip-1 {
+  transform: translateY(7px) scaleY(1.4);
+  opacity: 0;
+}
+
+.snow-btn:hover .snow-drip-2 {
+  transform: translateY(10px) scaleY(1.55);
+  opacity: 0;
+}
+
+.snow-btn:active {
+  transform: scale(0.97);
+}
+
+/* Gift box glow & stage animations */
+@keyframes giftPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 22px rgba(255, 183, 3, 0.38)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.6));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(255, 183, 3, 0.68)) drop-shadow(0 24px 34px rgba(0, 0, 0, 0.65));
+    transform: translateY(-6px);
+  }
+}
+
+.gift-idle-float {
+  animation: giftPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes giftBounceTap1 {
+  0% { transform: scale(1) translateY(0); }
+  25% { transform: scale(1.08, 0.91) translateY(6px); }
+  55% { transform: scale(0.95, 1.07) translateY(-18px); }
+  78% { transform: scale(1.03, 0.97) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.gift-tap-bounce {
+  animation: giftBounceTap1 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes giftTremble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-5px, -2px) rotate(-2.5deg); }
+  30% { transform: translate(5px, 1px) rotate(2.8deg); }
+  45% { transform: translate(-6px, 2px) rotate(-3deg); }
+  60% { transform: translate(6px, -2px) rotate(3deg); }
+  75% { transform: translate(-4px, 1px) rotate(-2deg); }
+  90% { transform: translate(4px, -1px) rotate(1.8deg); }
+}
+
+.gift-tremble {
+  animation: giftTremble 0.34s ease-in-out infinite;
+}
+
+@keyframes giftBurstLid {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  40% { transform: translateY(-88px) rotate(-18deg) scale(1.08); opacity: 1; }
+  100% { transform: translateY(-210px) rotate(-42deg) scale(0.75); opacity: 0; }
+}
+
+.gift-lid-burst {
+  animation: giftBurstLid 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ribbonSlideOff {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  35% { transform: translate(12px, -24px) rotate(8deg); opacity: 1; }
+  100% { transform: translate(90px, 65px) rotate(34deg) scale(0.8); opacity: 0; }
+}
+
+.ribbon-untie-off {
+  animation: ribbonSlideOff 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes beamShimmer {
+  0%, 100% { opacity: 0.42; transform: scaleX(0.95); }
+  50% { opacity: 0.85; transform: scaleX(1.08); }
+}
+
+.light-beam {
+  animation: beamShimmer 2.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Rising fireflies */
+@keyframes fireflyRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--ff-x, 18px), -95px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.firefly {
+  animation: fireflyRise var(--ff-dur, 3.2s) ease-out var(--ff-delay, 0s) infinite;
+}
+
+/* Santa gentle breathing & hat easter egg */
+@keyframes santaBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3.5px); }
+}
+
+.santa-breath {
+  animation: santaBreath 3.8s ease-in-out infinite;
+}
+
+@keyframes hatWiggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-10deg) translateY(-6px); }
+  60% { transform: rotate(8deg) translateY(-3px); }
+}
+
+.hat-wiggle {
+  animation: hatWiggle 0.42s ease-out;
+  transform-origin: 110px 76px;
+}
+
+@keyframes hatPopVip {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  32% { transform: translateY(-62px) rotate(-24deg) scale(1.12); }
+  55% { transform: translateY(-48px) rotate(14deg) scale(1.06); }
+  78% { transform: translateY(-16px) rotate(-6deg) scale(1.02); }
+  100% { transform: translateY(-12px) rotate(-4deg) scale(1); }
+}
+
+.hat-pop-vip {
+  animation: hatPopVip 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 110px 76px;
+}
+
+/* Steam curling off Iranian Santa tea cup */
+@keyframes steamRise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  30% { opacity: 0.72; }
+  100% { transform: translateY(-18px) scaleX(1.35); opacity: 0; }
+}
+
+.tea-steam {
+  animation: steamRise 2.4s ease-out infinite;
+}
+
+/* Fingerprint scanner laser sweep */
+@keyframes scanSweep {
+  0% { transform: translateY(-68px); opacity: 0.15; }
+  50% { transform: translateY(68px); opacity: 1; }
+  100% { transform: translateY(-68px); opacity: 0.15; }
+}
+
+.scanner-laser {
+  animation: scanSweep 1.35s ease-in-out infinite;
+}
+
+/* Holographic card metallic shimmer text */
+.gold-emboss {
+  background: linear-gradient(110deg, #FFE8A3 0%, #FFB703 30%, #FFF4D1 50%, #D98A00 72%, #FFE082 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(36px) rotateY(-24deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px) rotateY(0deg);
+  }
+}
+
+.card-enter {
+  animation: cardEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle frost shine on locked boxes */
+@keyframes frostShimmer {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.75; }
+}
+
+.frost-chain-glow {
+  animation: frostShimmer 3.2s ease-in-out infinite;
+}
+
+/* Gentle toast pop */
+@keyframes toastIn {
+  0% { opacity: 0; transform: translate(-50%, 16px) scale(0.95); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.toast-in {
+  animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes speechIn {
+  0% { opacity: 0; transform: translateY(6px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.speech-in {
+  animation: speechIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Nova expansion on box burst */
+@keyframes novaExpand {
+  0% { transform: scale(0.2); opacity: 0.95; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+
+.nova-ring {
+  animation: novaExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cinematic Ken Burns breathing motion on generated backdrop */
+@keyframes kenBurnsGlobe {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+.backdrop-breathe {
+  animation: kenBurnsGlobe 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Shooting stars streaking across the aurora sky */
+@keyframes shootStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-26deg) scaleX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(-40px, 20px, 0) rotate(-26deg) scaleX(1);
+  }
+  32% {
+    opacity: 0;
+    transform: translate3d(-380px, 190px, 0) rotate(-26deg) scaleX(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-380px, 190px, 0) rotate(-26deg) scaleX(0);
+  }
+}
+
+.shooting-star {
+  animation: shootStar var(--ss-dur, 7s) ease-out var(--ss-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Rotating celestial rune ring under the active gift box */
+@keyframes spinSlow {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+.magic-rune-ring {
+  animation: spinSlow 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spinSlowReverse {
+  from { transform: rotateX(72deg) rotateZ(360deg); }
+  to { transform: rotateX(72deg) rotateZ(0deg); }
+}
+
+.magic-rune-ring-rev {
+  animation: spinSlowReverse 24s linear infinite;
+  will-change: transform;
+}
+
+/* Metallic sheen sweep across cards and hero boxes */
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.45; }
+  60% { opacity: 0.12; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.foil-sweep {
+  animation: sheenSweep 4.8s ease-in-out infinite;
+}
+
+/* Soft pulsing glow ring for AI thinking & biometric radar */
+@keyframes radarPulse {
+  0% { transform: scale(0.86); opacity: 0.85; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.radar-ring {
+  animation: radarPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Floating golden glow aura behind 3D Santa artwork */
+@keyframes santaAura {
+  0%, 100% { transform: scale(0.96); opacity: 0.52; }
+  50% { transform: scale(1.09); opacity: 0.85; }
+}
+
+.santa-aura {
+  animation: santaAura 4.2s ease-in-out infinite;
+}
+
+/* Luxury 3D gift hover levitation */
+@keyframes boxFloatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.9deg); }
+}
+
+.box-levitate {
+  animation: boxFloatSlow 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Feathered circular mask so pitch-black isolated 3D renders melt seamlessly into the snow globe */
+.render-blend {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 58%, transparent 100%);
+}
+
+.santa-blend {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 50% 48%, #000 62%, transparent 99%);
+  mask-image: radial-gradient(ellipse 74% 80% at 50% 48%, #000 62%, transparent 99%);
+}
+
+/* Intense burst flash overlay */
+@keyframes flashBurst {
+  0% { opacity: 0; }
+  18% { opacity: 0.82; }
+  100% { opacity: 0; }
+}
+
+.flash-burst {
+  animation: flashBurst 0.9s ease-out forwards;
+}
+
+/* Subtle bouncing dots for AI Santa thinking */
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-5px); opacity: 1; }
+}
+
+.ai-dot-1 { animation: dotBounce 1.1s ease-in-out 0s infinite; }
+.ai-dot-2 { animation: dotBounce 1.1s ease-in-out 0.18s infinite; }
+.ai-dot-3 { animation: dotBounce 1.1s ease-in-out 0.36s infinite; }
+
+/* Intro sleigh sweeping diagonally across the aurora sky */
+@keyframes introSleighFly {
+  0% { transform: translate3d(-240px, 110px, 0) rotate(-8deg) scale(0.72); opacity: 0; }
+  14% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(calc(100vw + 220px), -70px, 0) rotate(-4deg) scale(1.12); opacity: 0; }
+}
+
+.intro-sleigh {
+  animation: introSleighFly 2.2s cubic-bezier(0.22, 0.72, 0.38, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes introSantaPop {
+  0% { transform: scale(0.62) translateY(34px); opacity: 0; }
+  55% { transform: scale(1.06) translateY(-8px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.intro-santa-pop {
+  animation: introSantaPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Joyful bounce when clicking directly on Santa */
+@keyframes santaHappyHop {
+  0% { transform: scale(1) translateY(0) rotate(0deg); }
+  22% { transform: scale(1.08, 0.9) translateY(6px) rotate(-3deg); }
+  50% { transform: scale(0.95, 1.08) translateY(-18px) rotate(4deg); }
+  76% { transform: scale(1.03, 0.97) translateY(2px) rotate(-1.5deg); }
+  100% { transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+.santa-happy-hop {
+  animation: santaHappyHop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Biometric holographic scanner rotating rings */
+@keyframes scannerOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scanner-orbit {
+  animation: scannerOrbitSpin 2.6s linear infinite;
+  will-change: transform;
+}
+
+.scanner-orbit-slow {
+  animation: scannerOrbitSpin 12s linear infinite;
+  will-change: transform;
+}
+
+/* Slam-down official stamp animation */
+@keyframes stampSlam {
+  0% { transform: scale(2.4) rotate(-28deg); opacity: 0; }
+  65% { transform: scale(0.92) rotate(-12deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-14deg); opacity: 1; }
+}
+
+.stamp-slam {
+  animation: stampSlam 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-wave-a,
+  .aurora-wave-b,
+  .star-twinkle,
+  .gift-idle-float,
+  .santa-breath,
+  .firefly,
+  .tea-steam,
+  .light-beam,
+  .backdrop-breathe,
+  .shooting-star,
+  .magic-rune-ring,
+  .magic-rune-ring-rev,
+  .box-levitate,
+  .foil-sweep,
+  .radar-ring,
+  .scanner-orbit,
+  .scanner-orbit-slow {
+    animation: none !important;
+  }
+}
